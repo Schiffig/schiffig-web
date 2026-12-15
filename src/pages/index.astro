@@ -4,180 +4,225 @@ import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import Datum from '../components/Datum.astro';
 import Cover from '../components/Cover.astro';
-import AusgabeBand from '../components/AusgabeBand.astro';
+import Seekarte from '../components/Seekarte.astro';
 import { alleArtikel, alleAusgaben } from '../lib';
 
-const artikel = await alleArtikel();
-const lead = artikel.find((a) => a.data.lead) ?? artikel[0];
-const [haupt, ...neben] = artikel.filter((a) => a.id !== lead?.id).slice(0, 4);
 const ausgaben = await alleAusgaben();
 const [aktuell, ...frueher] = ausgaben;
+const a = aktuell?.data;
+const imHeft = a ? a.inhalt.filter((z) => z.rubrik !== 'Editorial').slice(0, 6) : [];
+
+const artikel = await alleArtikel();
+const lead = artikel.find((x) => x.data.lead) ?? artikel[0];
+const weitere = artikel.filter((x) => x.id !== lead?.id).slice(0, 3);
+
 const debatten = (await getCollection('debatte', ({ data }) => data.status === 'offen'))
-  .sort((a, b) => b.data.eroeffnet.valueOf() - a.data.eroeffnet.valueOf()).slice(0, 3);
-const [debHaupt, ...debWeitere] = debatten;
+  .sort((x, y) => y.data.eroeffnet.valueOf() - x.data.eroeffnet.valueOf()).slice(0, 3);
+const [frage, ...fragen] = debatten;
 const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
 ---
-<Base suchbar={false}>
-  <div class="wrap">
-    {lead && (
+<Base suchbar={false} kopfDunkel>
+  {aktuell && a && (
+    <section class="held" aria-labelledby="held-titel">
+      <div class="held-karte" aria-hidden="true"><Seekarte seed="held" variante="dunkel" verhaeltnis={1.9} label={false} dichte={0.6} /></div>
+      <div class="wrap held-innen">
+        <div class="held-text">
+          <p class="kicker hell">Die aktuelle Ausgabe · {a.saison}</p>
+          <p class="nummer" aria-hidden="true"><span class="no">Nº</span>{a.nummer}</p>
+          <h1 id="held-titel">{a.titel}</h1>
+          <p class="zitat">«{a.editorial.zitat}»</p>
+          <div class="knoepfe">
+            <a class="button invers" href="/ausgabe">Ausgabe ansehen</a>
+            <a class="button rand" href="/abonnieren">Abonnieren</a>
+          </div>
+        </div>
+        <a class="held-cover" href="/ausgabe" tabindex="-1" aria-hidden="true">
+          <Cover ausgabe={aktuell} breite={520} eager />
+        </a>
+      </div>
+    </section>
+  )}
+
+  {aktuell && (
+    <section class="wrap abschnitt" aria-labelledby="k1">
+      <div class="kapitel"><span class="k-nr">01</span><h2 id="k1">Im Heft</h2><span class="k-linie"></span><a href="/ausgabe">Ganzes Inhaltsverzeichnis</a></div>
+      <ol class="toc">
+        {imHeft.map((z) => (
+          <li>
+            <a href="/ausgabe">
+              <span class="t-seite">S. {z.seite}</span>
+              <span class="t-rubrik">{z.rubrik}</span>
+              <span class="t-titel">{z.titel}</span>
+              <span class="t-autor">{z.autor}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {lead && (
+    <section class="wrap abschnitt" aria-labelledby="k2">
+      <div class="kapitel"><span class="k-nr">02</span><h2 id="k2">Zwischen den Ausgaben</h2><span class="k-linie"></span><a href="/blog">Zum Blog</a></div>
       <article class="lead">
         <a href={`/blog/${lead.id}`} class="lead-bild" tabindex="-1" aria-hidden="true">
-          <Foto bild={lead.data.bild} alt={lead.data.bildAlt} seed={lead.id} breite={1100} eager verhaeltnis={4 / 3} zoom />
+          <Foto bild={lead.data.bild} alt="" seed={lead.id} breite={1000} verhaeltnis={5 / 4} zoom />
         </a>
         <div class="lead-text">
           <p class="kicker strich">{lead.data.rubrik}</p>
-          <h1><a href={`/blog/${lead.id}`}>{lead.data.titel}</a></h1>
+          <h3><a href={`/blog/${lead.id}`}>{lead.data.titel}</a></h3>
           <p class="deck">{lead.data.teaser}</p>
           <p class="byline"><strong>{lead.data.autor}</strong> · <Datum datum={lead.data.datum} /></p>
-          <a class="weiter" href={`/blog/${lead.id}`}>Weiterlesen<span class="sr-only">: {lead.data.titel}</span></a>
         </div>
       </article>
-    )}
-
-    <section class="abschnitt" aria-labelledby="neu">
-      <div class="abschnitt-titel"><h2 id="neu">Neu im Blog</h2><a href="/blog">Alle Artikel</a></div>
-      <div class="blog-raster">
-        {haupt && (
-          <article class="haupt">
-            <a href={`/blog/${haupt.id}`} tabindex="-1" aria-hidden="true">
-              <Foto bild={haupt.data.bild} alt="" seed={haupt.id} breite={800} variante="papier" zoom />
-            </a>
-            <p class="kicker strich">{haupt.data.rubrik}</p>
-            <h3><a href={`/blog/${haupt.id}`}>{haupt.data.titel}</a></h3>
-            <p class="deck">{haupt.data.teaser}</p>
-            <p class="byline"><strong>{haupt.data.autor}</strong> · <Datum datum={haupt.data.datum} /></p>
+      <div class="drei">
+        {weitere.map((x) => (
+          <article>
+            <p class="kicker">{x.data.rubrik} <span class="meta">· <Datum datum={x.data.datum} /></span></p>
+            <h3><a href={`/blog/${x.id}`}>{x.data.titel}</a></h3>
+            <p class="kurz">{x.data.teaser}</p>
           </article>
-        )}
-        <ol class="neben">
-          {neben.map((a, i) => (
-            <li>
-              <span class="nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <article>
-                <p class="kicker">{a.data.rubrik}</p>
-                <h3><a href={`/blog/${a.id}`}>{a.data.titel}</a></h3>
-                <p class="kurz">{a.data.teaser}</p>
-                <p class="byline"><Datum datum={a.data.datum} /></p>
-              </article>
-            </li>
-          ))}
-        </ol>
+        ))}
       </div>
     </section>
-  </div>
+  )}
 
-  {debHaupt && (
-    <section class="debatte" aria-labelledby="deb">
-      <div class="wrap deb-innen">
-        <div class="deb-kopf">
-          <h2 id="deb" class="kicker">Zur Debatte</h2>
-          <p class="byline">Jeden Monat stellt die Redaktion Fragen. Sie diskutieren mit.</p>
+  {frage && (
+    <section class="debatte" aria-labelledby="k3">
+      <div class="wrap">
+        <div class="kapitel"><span class="k-nr">03</span><h2 id="k3">Zur Debatte</h2><span class="k-linie"></span><a href="/debatte">Alle Fragen</a></div>
+        <p class="frage"><a href={`/debatte/${frage.id}`}>{frage.data.frage}</a></p>
+        <div class="deb-fuss">
+          <a class="button" href={`/debatte/${frage.id}`}>Mitdiskutieren</a>
+          <span class="byline">{n(frage.data.beitraege.length)} · Abonnentinnen und Abonnenten diskutieren, die Redaktion moderiert.</span>
         </div>
-        <div class="deb-haupt">
-          <p class="frage"><a href={`/debatte/${debHaupt.id}`}>{debHaupt.data.frage}</a></p>
-          <p class="byline">{n(debHaupt.data.beitraege.length)} · seit <Datum datum={debHaupt.data.eroeffnet} /></p>
-          <a class="button" href={`/debatte/${debHaupt.id}`}>Mitdiskutieren</a>
-        </div>
-        {debWeitere.length > 0 && (
-          <ul class="deb-weitere">
-            {debWeitere.map((d) => (
-              <li>
-                <a href={`/debatte/${d.id}`}>{d.data.frage}</a>
-                <span class="byline">{n(d.data.beitraege.length)}</span>
-              </li>
+        {fragen.length > 0 && (
+          <ul class="fragen">
+            {fragen.map((d) => (
+              <li><span class="meta">Ebenfalls offen</span><a href={`/debatte/${d.id}`}>{d.data.frage}</a></li>
             ))}
-            <li><a class="weiter" href="/debatte">Alle Fragen</a></li>
           </ul>
         )}
       </div>
     </section>
   )}
 
-  {aktuell && <AusgabeBand ausgabe={aktuell} />}
-
   {frueher.length > 0 && (
-    <div class="wrap">
-      <section class="abschnitt" aria-labelledby="arch">
-        <div class="abschnitt-titel"><h2 id="arch">Aus dem Archiv</h2><a href="/archiv">Alle {ausgaben.length} Ausgaben</a></div>
-        <ul class="archiv-leiste">
-          {frueher.slice(0, 5).map((a) => (
-            <li>
-              <a href={`/archiv/${a.data.nummer}`}>
-                <Cover ausgabe={a} breite={240} />
-                <span class="meta">Nr. {a.data.nummer} · {a.data.saison}</span>
-                <span class="a-titel">{a.data.titel}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+    <section class="abschnitt archiv" aria-labelledby="k4">
+      <div class="wrap">
+        <div class="kapitel"><span class="k-nr">04</span><h2 id="k4">Archiv</h2><span class="k-linie"></span><a href="/archiv">Alle {ausgaben.length} Ausgaben</a></div>
+      </div>
+      <ul class="leiste" tabindex="0" aria-label="Frühere Ausgaben, seitlich scrollbar">
+        {frueher.map((x) => (
+          <li>
+            <a href={`/archiv/${x.data.nummer}`}>
+              <Cover ausgabe={x} breite={300} />
+              <span class="meta">Nº {x.data.nummer} · {x.data.saison}</span>
+              <span class="l-titel">{x.data.titel}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   )}
 </Base>
 
 <style>
-  /* Lead: Bild gross, Textkarte überlappt */
-  .lead { display: grid; grid-template-columns: 1fr; padding-top: clamp(28px, 4vw, 48px); }
-  .lead h1 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); font-weight: 560; letter-spacing: -0.028em; line-height: 1.0; margin: 14px 0 18px; }
-  .lead h1 a, .haupt h3 a, .neben h3 a { color: var(--blau); text-decoration: none; }
-  .lead h1 a:hover, .haupt h3 a:hover, .neben h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .lead .deck { font-size: clamp(1.15rem, 1.6vw, 1.35rem); }
-  .lead-text { padding-top: 22px; }
+  /* ---------- Einstieg: aktuelle Ausgabe ---------- */
+  .held { position: relative; background: var(--blau); color: #fff; overflow: hidden; }
+  .held-karte { position: absolute; inset: 0; opacity: 0.5; }
+  .held-karte :global(svg) { width: 100%; height: 100%; }
+  .held-innen {
+    position: relative; display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center;
+    min-height: min(calc(100svh - 68px), 900px); padding-top: 40px; padding-bottom: 72px;
+  }
+  @media (min-width: 900px) { .held-innen { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 72px; padding-bottom: 56px; } }
+  .hell { color: var(--hellblau); }
+  .nummer {
+    margin: 8px 0 0; font-family: var(--serif); font-weight: 200; color: var(--hellblau);
+    font-size: clamp(7rem, 19vw, 15rem); line-height: 0.8; letter-spacing: -0.05em; font-variation-settings: 'opsz' 60;
+  }
+  .no { font-size: 0.28em; font-style: italic; font-weight: 400; letter-spacing: 0; margin-right: 0.12em; vertical-align: 0.95em; }
+  h1 {
+    color: #fff; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 520; letter-spacing: -0.03em; line-height: 0.98;
+    margin: 24px 0 24px; max-width: 13ch;
+  }
+  .zitat { font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; color: #dbe6f0; max-width: 40ch; margin-bottom: 32px; }
+  .knoepfe { display: flex; gap: 12px; flex-wrap: wrap; }
+  .rand { background: transparent; border-color: var(--hellblau); }
+  .rand:hover { background: rgba(255, 255, 255, 0.08); }
+  .held-cover { display: block; width: 100%; max-width: 300px; justify-self: center; transform: rotate(3deg); transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .held-cover:hover { transform: rotate(0deg) translateY(-6px); }
+  @media (min-width: 900px) { .held-cover { max-width: 420px; } }
+  .held-cover :global(.schatten) { box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.2); }
+
+  /* ---------- 01 Im Heft ---------- */
+  .toc { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc a {
+    display: grid; grid-template-columns: 70px 130px minmax(0, 1fr) auto; gap: 20px; align-items: baseline;
+    padding: 20px 0; border-top: 1px solid var(--linie); color: var(--text); text-decoration: none;
+    transition: padding-left 0.25s, background 0.2s;
+  }
+  .toc li:last-child a { border-bottom: 1px solid var(--linie); }
+  .toc a:hover { padding-left: 14px; background: var(--papier-2); }
+  .toc a:hover .t-titel { color: var(--blau); }
+  .t-seite { font-family: var(--sans); font-size: 0.84rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .t-rubrik { font-family: var(--sans); font-size: 0.7rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blau); }
+  .t-titel { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 450; letter-spacing: -0.02em; line-height: 1.1; }
+  .t-autor { font-family: var(--sans); font-size: 0.84rem; color: var(--text-2); padding-right: 8px; }
+  @media (max-width: 720px) {
+    .toc a { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
+    .t-rubrik { grid-column: 2; grid-row: 1; }
+    .t-seite { grid-row: 1 / span 2; }
+    .t-titel { grid-column: 2; }
+    .t-autor { display: none; }
+  }
+
+  /* ---------- 02 Blog ---------- */
+  .lead { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 900px) { .lead { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; } }
   .lead-bild { display: block; }
-  @media (min-width: 960px) {
-    .lead { grid-template-columns: repeat(12, 1fr); align-items: end; }
-    .lead-bild { grid-column: 1 / 9; grid-row: 1; }
-    .lead-text {
-      grid-column: 7 / 13; grid-row: 1; background: var(--papier); position: relative;
-      padding: 36px 0 4px 40px; margin-bottom: -1px; border-top: 4px solid var(--blau);
-    }
-  }
+  .lead h3 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 520; letter-spacing: -0.03em; line-height: 1; margin: 16px 0 20px; }
+  .lead h3 a, .drei h3 a { color: var(--blau); text-decoration: none; }
+  .lead h3 a:hover, .drei h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .lead .deck { font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+  .drei { display: grid; gap: 32px; grid-template-columns: 1fr; margin-top: clamp(40px, 5vw, 64px); }
+  @media (min-width: 760px) { .drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } }
+  .drei article { border-top: 2px solid var(--blau); padding-top: 16px; }
+  .drei .meta { font-weight: 400; }
+  .drei h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 520; margin: 10px 0 10px; line-height: 1.12; }
+  .kurz { font-size: 1rem; color: var(--text-2); margin: 0; }
 
-  /* Blog: ein Hauptartikel, daneben nummerierte Liste mit Spaltenlinie */
-  .blog-raster { display: grid; gap: 40px; grid-template-columns: 1fr; }
-  @media (min-width: 860px) {
-    .blog-raster { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; }
-    .haupt { padding-right: 40px; border-right: 1px solid var(--linie); }
-    .neben { padding-left: 40px; }
+  /* ---------- 03 Debatte ---------- */
+  .debatte { background: var(--papier-2); margin-top: clamp(72px, 9vw, 128px); padding: clamp(48px, 6vw, 88px) 0; }
+  .frage {
+    font-size: clamp(2.2rem, 5.6vw, 5.4rem); font-style: italic; font-weight: 380; line-height: 1.04; letter-spacing: -0.035em;
+    margin: 0 0 36px; max-width: 20ch; text-wrap: balance;
   }
-  .haupt .kicker { margin-top: 20px; }
-  .haupt h3 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); margin: 10px 0 12px; font-weight: 560; }
-  .haupt .deck { font-size: 1.12rem; }
-  .neben { list-style: none; margin: 0; padding: 0; }
-  .neben li { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--linie); }
-  .neben li:first-child { padding-top: 0; }
-  .neben li:last-child { border-bottom: 0; }
-  @media (max-width: 600px) { .neben li { grid-template-columns: 44px 1fr; } .nr { font-size: 2rem; } }
-  @media (max-width: 699px) { .archiv-leiste li:nth-child(5) { display: none; } }
-  .nr { font-family: var(--serif); font-size: 2.6rem; font-weight: 300; color: #5f7f9e; line-height: 0.9; font-variant-numeric: lining-nums; }
-  .neben h3 { font-size: 1.4rem; margin: 6px 0 8px; font-weight: 600; }
-  .kurz { font-size: 1rem; color: var(--text-2); margin-bottom: 8px; }
-
-  /* Debatte: grosses Zitat */
-  .debatte { background: var(--papier-2); margin-top: clamp(64px, 8vw, 112px); border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); }
-  .deb-innen { display: grid; gap: 28px; padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); grid-template-columns: 1fr; }
-  @media (min-width: 960px) {
-    .deb-innen { grid-template-columns: 220px minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
-  }
-  .deb-kopf .kicker { font-size: 0.74rem; margin-bottom: 10px; }
-  .frage { font-size: clamp(1.9rem, 3.8vw, 3.1rem); font-style: italic; font-weight: 420; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 18px; text-wrap: balance; }
   .frage a { color: var(--blau); text-decoration: none; }
-  .frage a::before { content: '«'; }
+  .frage a::before { content: '«'; margin-left: -0.45em; }
   .frage a::after { content: '»'; }
-  .frage a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .deb-haupt .button { margin-top: 8px; }
-  .deb-weitere { list-style: none; margin: 0; padding: 0; }
-  .deb-weitere li { padding: 16px 0; border-top: 1px solid var(--linie); display: grid; gap: 4px; }
-  .deb-weitere a:not(.weiter) { font-size: 1.15rem; font-weight: 600; text-decoration: none; line-height: 1.3; }
-  .deb-weitere a:not(.weiter):hover { text-decoration: underline; }
+  @media (max-width: 700px) { .frage a::before { margin-left: 0; } }
+  .frage a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+  .deb-fuss { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+  .fragen { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 0 40px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .fragen { grid-template-columns: 1fr 1fr; } }
+  .fragen li { border-top: 1px solid var(--linie); padding: 16px 0; display: grid; gap: 6px; }
+  .fragen a { font-size: 1.25rem; font-weight: 520; text-decoration: none; line-height: 1.25; }
+  .fragen a:hover { text-decoration: underline; }
 
-  /* Archiv-Leiste */
-  .archiv-leiste { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 700px) { .archiv-leiste { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1000px) { .archiv-leiste { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-  .archiv-leiste a { display: grid; gap: 6px; text-decoration: none; color: var(--text); }
-  .archiv-leiste a > :first-child { transition: transform 0.25s; }
-  .archiv-leiste a:hover > :first-child { transform: translateY(-4px); }
-  .archiv-leiste .meta { margin-top: 10px; }
-  .a-titel { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--blau); line-height: 1.2; }
-  .archiv-leiste a:hover .a-titel { text-decoration: underline; }
+  /* ---------- 04 Archiv: seitlich scrollen ---------- */
+  .leiste {
+    list-style: none; margin: 0; display: flex; gap: clamp(16px, 2vw, 28px);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--rand);
+    padding: 8px max(var(--rand), calc((100vw - var(--breit)) / 2 + var(--rand))) 24px;
+    scrollbar-width: thin; scrollbar-color: var(--hellblau) transparent;
+  }
+  .leiste li { flex: 0 0 clamp(180px, 22vw, 250px); scroll-snap-align: start; }
+  .leiste a { display: grid; gap: 6px; color: var(--text); text-decoration: none; }
+  .leiste a > :first-child { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .leiste a:hover > :first-child { transform: translateY(-6px) rotate(-1deg); }
+  .leiste .meta { margin-top: 12px; }
+  .l-titel { font-family: var(--serif); font-size: 1.15rem; font-weight: 550; color: var(--blau); line-height: 1.2; }
+  .leiste:focus-visible { outline-offset: -3px; }
 </style>

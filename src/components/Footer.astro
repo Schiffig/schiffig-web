@@ -1,94 +1,83 @@
 ---
 import { getCollection } from 'astro:content';
-import { NAV, NAV_SERVICE } from '../site';
+import { NAV, NAV_SERVICE, ABOS } from '../site';
 const herausgeber = (await getCollection('herausgeber')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 const newsletterAction = import.meta.env.PUBLIC_NEWSLETTER_ACTION;
+const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
 ---
 <footer class="fuss" data-pagefind-ignore>
-  <div class="wrap raster">
-    <section class="newsletter" aria-labelledby="nl-titel">
-      <p class="kicker hell">Newsletter</p>
-      <h2 id="nl-titel">Wenn das neue Heft da ist, wissen Sie es zuerst.</h2>
-      <form method="post" action={newsletterAction || undefined} data-aktiv={newsletterAction ? 'ja' : 'nein'}>
-        <label for="nl-mail" class="sr-only">E-Mail-Adresse</label>
-        <div class="zeile">
-          <input id="nl-mail" name="EMAIL" type="email" autocomplete="email" placeholder="Ihre E-Mail-Adresse" required />
-          <button class="button invers" type="submit">Anmelden</button>
-        </div>
-        <p class="klein">
-          Einmal pro Ausgabe. Abmeldung jederzeit. <a href="/datenschutz">Datenschutz</a>
-          {!newsletterAction && <span> · Anmeldung öffnet mit dem Start des Newsletters.</span>}
-        </p>
-      </form>
-    </section>
-
-    <nav aria-label="Magazin">
-      <h2>Magazin</h2>
-      <ul>{NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-    </nav>
-    <nav aria-label="Service im Fuss">
-      <h2>Service</h2>
-      <ul>
-        {NAV_SERVICE.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li><a href="/suche">Suche</a></li>
-        <li><a href="/rss.xml">RSS-Feed</a></li>
-      </ul>
-    </nav>
-    <div>
-      <h2>Herausgeber</h2>
-      <ul>{herausgeber.map((h) => <li><a href={`/herausgeber#${h.id}`}>{h.data.kurz}</a></li>)}</ul>
+  <div class="wrap abo">
+    <p class="satz">Vier Mal im Jahr.<br /><em>Auf Papier.</em></p>
+    <div class="abo-rechts">
+      <p>SCHIFFIG erscheint viermal jährlich{jahresAbo && <> – im Jahres-Abo für CHF {jahresAbo.preis}.–</>}. Für Mitglieder der Trägerorganisationen inbegriffen.</p>
+      <a class="button invers" href="/abonnieren">Abonnieren</a>
     </div>
   </div>
 
-  <div class="wrap">
-    <p class="wortmarke" aria-hidden="true"></p>
-    <div class="unten">
-      <span>© {new Date().getFullYear()} SCHIFFIG – Das Schweizer Schiffsmagazin · Produziert von Weber Verlag AG, Thun</span>
-      <span><a href="/kontakt#impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span>
-    </div>
+  <div class="wrap mitte">
+    <form class="newsletter" method="post" action={newsletterAction || undefined} data-aktiv={newsletterAction ? 'ja' : 'nein'}>
+      <label for="nl-mail">Newsletter – einmal pro Ausgabe</label>
+      <div class="zeile">
+        <input id="nl-mail" name="EMAIL" type="email" autocomplete="email" placeholder="Ihre E-Mail-Adresse" required />
+        <button type="submit">Anmelden →</button>
+      </div>
+      <p class="klein">Abmeldung jederzeit. <a href="/datenschutz">Datenschutz</a>{!newsletterAction && <> · Anmeldung öffnet mit dem Start des Newsletters.</>}</p>
+    </form>
+    <nav aria-label="Fussnavigation" class="links">
+      <ul>{[...NAV, ...NAV_SERVICE].map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+  </div>
+
+  <div class="wrap unten">
+    <span>Herausgegeben von {herausgeber.filter((h) => h.id !== 'weber-verlag').map((h, i, arr) => (
+      <><a href={`/herausgeber#${h.id}`}>{h.data.kurz}</a>{i < arr.length - 2 ? ', ' : i === arr.length - 2 ? ' und ' : ''}</>
+    ))}. Produziert von Weber Verlag AG, Thun.</span>
+    <span><a href="/kontakt#impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="/rss.xml">RSS</a></span>
   </div>
 </footer>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('.newsletter form[data-aktiv="nein"]');
+  const form = document.querySelector<HTMLFormElement>('.newsletter[data-aktiv="nein"]');
   form?.addEventListener('submit', (e) => e.preventDefault());
 </script>
 
 <style>
-  .fuss { background: var(--blau-tief); color: #dbe6f0; font-family: var(--sans); font-size: 0.9rem; overflow: hidden; }
+  .fuss { background: var(--blau-tief); color: #dbe6f0; font-family: var(--sans); font-size: 0.9rem; }
   .fuss a { color: #fff; text-decoration: none; }
   .fuss a:hover { text-decoration: underline; }
-  .raster { display: grid; gap: 40px 32px; padding-top: 72px; padding-bottom: 32px; grid-template-columns: 1fr 1fr; }
-  .newsletter { grid-column: 1 / -1; }
-  @media (min-width: 760px) { .raster { grid-template-columns: 1fr 1fr 1fr; } }
-  @media (min-width: 1080px) { .raster { grid-template-columns: 2.2fr 1fr 1fr 1fr; } .newsletter { grid-column: auto; padding-right: 48px; } }
-  .hell { color: var(--hellblau); }
-  .newsletter h2 {
-    font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 500; letter-spacing: -0.015em;
-    text-transform: none; color: #fff; margin: 10px 0 24px; line-height: 1.15;
+  .abo {
+    display: grid; gap: 32px; grid-template-columns: 1fr; align-items: end;
+    padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(48px, 6vw, 72px);
+    border-bottom: 1px solid rgba(151, 177, 203, 0.25);
   }
-  .zeile { display: flex; gap: 0; flex-wrap: wrap; border-bottom: 1px solid var(--hellblau); }
-  .zeile input { flex: 1 1 200px; border: 0; color: #fff; font-size: 1rem; padding: 14px 0; }
-  .zeile input::placeholder { color: #9fb3c6; }
+  @media (min-width: 900px) { .abo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; } }
+  .satz {
+    margin: 0; font-family: var(--serif); color: #fff; font-weight: 480;
+    font-size: clamp(3rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.04em;
+  }
+  .satz em { color: var(--hellblau); font-weight: 380; }
+  .abo-rechts p { font-size: 1rem; line-height: 1.55; color: #c3d2e0; max-width: 36ch; }
+  .fuss .button.invers { color: var(--blau); }
+  .fuss .button.invers:hover { text-decoration: none; }
+  .mitte {
+    display: grid; gap: 40px; grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 40px;
+  }
+  @media (min-width: 900px) { .mitte { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; } }
+  label { color: var(--hellblau); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .zeile { display: flex; border-bottom: 1px solid var(--hellblau); }
+  .zeile input { flex: 1; border: 0; color: #fff; padding: 14px 0; font-size: 1.05rem; }
+  .zeile input::placeholder { color: #8ea6bd; }
   .zeile input:focus { box-shadow: none; }
-  .zeile .button { padding: 10px 18px; margin: 6px 0; }
-  .klein { font-size: 0.78rem; margin-top: 12px; color: #9fb3c6; }
+  .zeile button { background: none; border: 0; color: #fff; font: inherit; font-weight: 600; cursor: pointer; padding: 0 0 0 16px; }
+  .klein { font-size: 0.78rem; color: #8ea6bd; margin-top: 12px; }
   .klein a { text-decoration: underline; color: #dbe6f0; }
-  nav h2, div > h2 {
-    color: var(--hellblau); font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.16em;
-    text-transform: uppercase; margin-bottom: 16px; font-weight: 600;
-  }
-  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
-  ul a { display: inline-block; padding: 4px 0; }
-  .wortmarke::before { content: 'SCHIFFIG'; }
-  .wortmarke {
-    margin: 24px 0 0; font-family: var(--serif); font-weight: 760; color: var(--blau);
-    font-size: clamp(4.5rem, 21vw, 18.5rem); line-height: 0.74; letter-spacing: -0.035em; text-align: center;
-    font-variation-settings: 'opsz' 60; user-select: none; white-space: nowrap;
-  }
+  .links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .links a { display: inline-block; padding: 4px 0; font-size: 0.95rem; }
+  @media (min-width: 900px) { .links ul { justify-content: flex-end; padding-top: 22px; } }
   .unten {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-    border-top: 1px solid rgba(151, 177, 203, 0.3); padding: 18px 0 28px; color: #9fb3c6; font-size: 0.78rem;
-    position: relative;
+    border-top: 1px solid rgba(151, 177, 203, 0.25); padding-top: 20px; padding-bottom: 32px;
+    color: #8ea6bd; font-size: 0.8rem;
   }
+  .unten a { color: #dbe6f0; text-decoration: underline; text-decoration-color: rgba(219, 230, 240, 0.4); }
 </style>

@@ -10,8 +10,10 @@ interface Props {
   verhaeltnis?: number; // Breite / Höhe
   label?: string | false;
   class?: string;
+  /** 0–1: weniger Linien = kleineres HTML */
+  dichte?: number;
 }
-const { seed, variante = 'hell', verhaeltnis = 3 / 2, label = 'Foto folgt', class: klasse } = Astro.props;
+const { seed, variante = 'hell', verhaeltnis = 3 / 2, label = 'Foto folgt', class: klasse, dichte = 1 } = Astro.props;
 
 function zufall(text: string) {
   let h = 1779033703 ^ text.length;
@@ -64,8 +66,8 @@ const zentren = Array.from({ length: r() > 0.45 ? 2 : 1 }, () => ({
   x: B * (0.2 + r() * 0.6),
   y: H * (0.25 + r() * 0.5),
   harm: [2, 3, 5].map((f) => ({ a: (0.05 + r() * 0.12) / (f / 2), f, p: r() * Math.PI * 2 })),
-  ringe: 9 + Math.floor(r() * 6),
-  schritt: 22 + r() * 16,
+  ringe: Math.max(4, Math.round((9 + Math.floor(r() * 6)) * dichte)),
+  schritt: (22 + r() * 16) / Math.max(dichte, 0.5),
 }));
 
 const pfade = zentren.flatMap((z) =>
@@ -100,8 +102,8 @@ const id = `sk-${Math.floor(r() * 1e9).toString(36)}`;
         stroke-opacity={p.stark ? 0.55 : 0.22} stroke-width={p.stark ? 1.3 : 0.8} />
     ))}
   </g>
-  <text x="16" y={H - 16} fill={farben.text} fill-opacity="0.75"
-    font-family="Inter Variable, Inter, sans-serif" font-size="11" letter-spacing="1.4">{koord}</text>
+  {label !== false && <text x="16" y={H - 16} fill={farben.text} fill-opacity="0.75"
+    font-family="Inter Variable, Inter, sans-serif" font-size="11" letter-spacing="1.4">{koord}</text>}
   {label && (
     <text x={B - 16} y={H - 16} text-anchor="end" fill={farben.text} fill-opacity="0.75"
       font-family="Inter Variable, Inter, sans-serif" font-size="11" letter-spacing="1.6">{label.toUpperCase()}</text>
