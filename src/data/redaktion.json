@@ -32,7 +32,8 @@
       "rolle": "Redaktion",
       "bio": "Präsident des Schweizer Schiffs-Modell-Verbands SSMV und seit 2025 in der Redaktion. Bringt die Sicht des Modellbaus ins Heft.",
       "email": "redaktion@schiffig.ch",
-      "reihenfolge": 4
+      "reihenfolge": 4,
+      "foto": "../assets/redaktion/thomas-kessler.jpg"
     },
     {
       "id": "juerg-meister",
