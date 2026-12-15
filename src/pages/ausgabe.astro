@@ -27,7 +27,7 @@ const teaser = a.inhalt.filter((z) => z.teaser);
         <Cover ausgabe={aktuell} breite={520} eager />
         {a.coverLegende && <p class="byline"><strong>Titelbild</strong> {a.coverLegende}</p>}
         <p class="byline">Erschienen am <Datum datum={a.erschienen} /></p>
-        <a class="button" href={a.bestellUrl ?? ABO_SHOP}>Diese Ausgabe bestellen</a>
+        <a class="button" href={ABO_SHOP}>SCHIFFIG abonnieren</a>
         <p class="byline">Für Mitglieder der Trägerorganisationen ist SCHIFFIG im Beitrag inbegriffen.</p>
       </div>
       <section class="rechts" aria-labelledby="iv-titel">

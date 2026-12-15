@@ -54,7 +54,6 @@ collections:
           - { name: titel, label: Titel, widget: string }
           - { name: autor, label: Autor, widget: string }
           - { name: teaser, label: "Teaser (optional, 2–3 Sätze – nie den ganzen Artikel!)", widget: text, required: false }
-      - { name: bestellUrl, label: "Bestell-Link Weber Verlag (leer = SCHIFFIG-Seite im Weber-Shop)", widget: string, required: false }
       - { name: volltext, label: "Ganze Ausgabe (PDF) – wird automatisch erst 2 Jahre nach Erscheinen veröffentlicht", widget: file, required: false, media_folder: /volltexte, public_folder: "" }
       - { name: entwurf, label: "Entwurf (nicht anzeigen)", widget: boolean, default: false }
       - { name: body, label: Beschreibung, widget: markdown, required: false }

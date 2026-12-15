@@ -23,11 +23,8 @@ export const NAV_SERVICE = [
 ];
 
 /** Abo-Preise gemäss Impressum (Stand 4/2026). Abo-Verwaltung: Weber Verlag AG, Thun. */
-/** Shop-Seite des Weber Verlags: Abos und Einzelhefte werden dort bestellt. */
+/** Abo-Seite beim Weber Verlag. Alle Bestell- und Abo-Buttons führen hierhin. */
 export const ABO_SHOP = 'https://weberverlag.ch/pages/schiffig';
-// Pro Abo kann ein eigener Link in den Weber-Shop stehen, damit dort gleich das
-// richtige Produkt ausgewählt ist (Produktlink, bei Varianten mit «?variant=…»).
-// Solange keiner eingetragen ist, führt der Button auf die SCHIFFIG-Übersicht im Shop.
 export const ABOS = [
   { name: 'Jahres-Abo Schweiz und Deutschland', preis: 45, einheit: 'pro Jahr', text: 'Vier Ausgaben, nach Hause geliefert.', url: ABO_SHOP },
   { name: 'Jahres-Abo übrige Länder', preis: 60, einheit: 'pro Jahr', text: 'Vier Ausgaben, Versand ins Ausland inbegriffen.', url: ABO_SHOP },

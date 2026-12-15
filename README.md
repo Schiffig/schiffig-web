@@ -54,9 +54,8 @@ Nach dem Publizieren ist die Seite nach ca. 1 Minute online.
 4. Editorial-Zitat eintragen
 5. Inhaltsverzeichnis: pro Artikel Seite, Rubrik, Titel, Autor. Für Artikel, die im Archiv
    angeteasert werden sollen, zusätzlich einen Teaser
-6. Bestell-Link: leer lassen = SCHIFFIG-Seite im Weber-Shop. Nur ausfüllen, wenn es eine eigene Produktseite für das Heft gibt
-7. Optional: PDF der ganzen Ausgabe hochladen (siehe unten)
-8. Speichern → *Zur Prüfung* → Chefredaktion publiziert
+6. Optional: PDF der ganzen Ausgabe hochladen (siehe unten)
+7. Speichern → *Zur Prüfung* → Chefredaktion publiziert
 
 Die neueste Ausgabe (höchste Nummer) erscheint automatisch als «Aktuelle Ausgabe» und im Band auf der Startseite.
 
@@ -67,7 +66,7 @@ Titelbild, Editorial-Zitat, Inhaltsverzeichnis und kurze Anrisse (2–3 Sätze, 
 Die **ganze Ausgabe** wird erst **zwei Jahre nach dem Erscheinungsdatum** frei. Das läuft automatisch:
 - Das PDF kann jederzeit im Feld «Ganze Ausgabe (PDF)» hochgeladen werden. Es liegt im
   nicht öffentlichen Ordner `volltexte/` und wird erst nach Ablauf der Frist veröffentlicht.
-- Bis dahin steht auf der Ausgabeseite «Online frei lesbar ab …» und der Bestell-Link.
+- Bis dahin steht auf der Ausgabeseite «Online frei lesbar ab …» und der Abo-Button.
 - Die Seite wird am 1. jedes Monats automatisch neu gebaut (`.github/workflows/monatlich-neu-bauen.yml`),
   damit fällige Ausgaben ohne Zutun freigeschaltet werden.
 - Die Frist steht in `src/lib.ts` (`SPERRFRIST_JAHRE`) und `src/integrations/volltexte.mjs`.
