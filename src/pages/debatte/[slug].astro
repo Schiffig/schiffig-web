@@ -9,7 +9,6 @@ export async function getStaticPaths() {
 }
 const { eintrag } = Astro.props;
 const d = eintrag.data;
-const api = import.meta.env.PUBLIC_DEBATTE_API;
 const beitraege = [...d.beitraege].sort((a, b) => a.datum.valueOf() - b.datum.valueOf());
 ---
 <Base titel={d.frage} beschreibung={d.einleitung}>
@@ -36,11 +35,14 @@ const beitraege = [...d.beitraege].sort((a, b) => a.datum.valueOf() - b.datum.va
     {d.status === 'offen' ? (
       <section class="schreiben" aria-labelledby="sc" data-pagefind-ignore>
         <h2 id="sc">Ihr Beitrag</h2>
-        {!api && <p class="hinweis">Das Mitdiskutieren wird in Kürze freigeschaltet. Bis dahin können Sie die Debatte hier mitlesen.</p>}
-        <form id="beitrag" method="post" action={api ? `${api}/beitraege` : undefined} novalidate>
-          <fieldset disabled={!api}>
+        <p>Mitdiskutieren können Abonnentinnen und Abonnenten. Die Redaktion prüft jeden Beitrag und schaltet ihn frei.</p>
+        <!-- Netlify Forms: Einsendungen erscheinen in Netlify unter «Forms» → «debatte» -->
+        <form id="beitrag" name="debatte" method="post" action="/danke/?art=debatte" data-netlify="true" netlify-honeypot="website" novalidate>
+          <input type="hidden" name="form-name" value="debatte" />
+          <fieldset>
             <legend class="sr-only">Anmeldung und Beitrag</legend>
             <input type="hidden" name="debatte" value={eintrag.id} />
+            <input type="hidden" name="frage" value={d.frage} />
             <div class="zwei">
               <div><label for="abo">Abo-Nummer</label><input id="abo" name="abo" type="text" inputmode="numeric" autocomplete="off" required /></div>
               <div><label for="mail">E-Mail</label><input id="mail" name="mail" type="email" autocomplete="email" required /></div>
@@ -59,7 +61,7 @@ const beitraege = [...d.beitraege].sort((a, b) => a.datum.valueOf() - b.datum.va
               <label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
             <button class="button" type="submit">Beitrag zur Freigabe senden</button>
-            <p class="byline">Ihr Beitrag erscheint nach Prüfung durch die Redaktion.</p>
+            <p class="byline">Ihr Beitrag erscheint nach Prüfung durch die Redaktion. Veröffentlicht werden nur Name, Ort, Datum und Text. <a href="/datenschutz">Datenschutz</a></p>
           </fieldset>
         </form>
       </section>

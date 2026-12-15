@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titel="Danke" beschreibung="Ihre Nachricht ist angekommen.">
+  <div class="wrap-text">
+    <header class="seitenkopf">
+      <span class="kicker">Danke</span>
+      <h1 id="titel">Ihre Nachricht ist angekommen.</h1>
+      <p class="lead" id="text">Die Redaktion meldet sich bei Ihnen, falls nötig.</p>
+    </header>
+    <p><a class="button" href="/" id="zurueck">Zur Startseite</a></p>
+  </div>
+</Base>
+
+<script>
+  // Text je nach Formular anpassen (?art=debatte oder ?art=kontakt)
+  const art = new URLSearchParams(location.search).get('art');
+  if (art === 'debatte') {
+    document.getElementById('titel')!.textContent = 'Danke für Ihren Beitrag.';
+    document.getElementById('text')!.textContent =
+      'Die Redaktion prüft ihn und schaltet ihn frei. Das kann ein paar Tage dauern.';
+    const z = document.getElementById('zurueck') as HTMLAnchorElement;
+    z.href = '/debatte';
+    z.textContent = 'Zurück zur Debatte';
+  }
+</script>

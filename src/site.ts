@@ -7,6 +7,13 @@ export const SITE = {
   url: 'https://schiffig.ch',
 };
 
+/**
+ * Newsletter: Formular-Adresse aus Brevo («Formulare» → Formular → «Einbetten»:
+ * die URL im action-Attribut, z. B. https://xxxx.sibforms.com/serve/…).
+ * Leer = das Anmeldefeld zeigt «öffnet mit dem Start des Newsletters».
+ */
+export const NEWSLETTER_ACTION = '';
+
 export const NAV = [
   { href: '/ausgabe', label: 'Aktuelle Ausgabe' },
   { href: '/archiv', label: 'Archiv' },

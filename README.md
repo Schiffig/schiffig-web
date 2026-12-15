@@ -80,8 +80,9 @@ Auch Blog-Beiträge zu Heftartikeln sind gekürzte Fassungen, nicht der ganze He
 ### Debatte führen
 - **Frage öffnen:** *Debatte* → *Neue Frage*, Status «offen»
 - **Frage schliessen:** Status auf «geschlossen» setzen. Die Debatte bleibt lesbar
-- **Beiträge freigeben:** siehe «Offene Punkte», bis dahin trägt die Redaktion freigegebene
-  Beiträge unter *Freigegebene Beiträge* ein
+- **Beiträge freigeben:** Eingesandte Beiträge landen in Netlify unter *Forms → debatte*
+  (und per Mail, wenn dort eine Benachrichtigung eingerichtet ist). Abo-Nummer prüfen,
+  dann den Beitrag im CMS bei der Debatte unter *Freigegebene Beiträge* eintragen
 
 ### Rollen
 | Rolle | Rechte im GitHub-Repository |
@@ -102,8 +103,10 @@ Auch Blog-Beiträge zu Heftartikeln sind gekürzte Fassungen, nicht der ganze He
 - Repository-Name in `public/admin/config.yml` (`repo:`) prüfen
 
 ### Umgebungsvariablen (siehe `.env.example`)
-- `PUBLIC_NEWSLETTER_ACTION` – Formular-URL von Brevo/Mailchimp. Leer = Formular inaktiv
-- `PUBLIC_DEBATTE_API` – Backend für Debatten-Beiträge. Leer = Debatte nur lesbar
+- Newsletter: Formular-URL von Brevo in `src/site.ts` (`NEWSLETTER_ACTION`) eintragen.
+  Leer = Formular inaktiv
+- Kontaktformular und Debatte laufen über **Netlify Forms** (in Netlify unter *Forms*
+  die Formularerkennung aktivieren und eine Mail-Benachrichtigung einrichten)
 
 ### Datenschutz
 Keine externen Schriften (Source Serif 4 und Inter werden selbst ausgeliefert), kein Tracking,
@@ -132,18 +135,10 @@ Accessibility, Best Practices und SEO überall 100
 **Inhalte, die noch fehlen** (im Code als `[…]` markiert):
 Die 12 Ausgaben 1/2024–4/2026, Redaktion, Herausgeber, Abo- und Inseratepreise stammen aus der
 OneDrive (Web-PDFs, Impressum, Preisliste 11/2026). Noch offen:
-- Titelbilder für 1/2024, 4/2024, 3/2025 und 2/2026 (dort steht die Seekarte als Platzhalter)
 - Inhaltsverzeichnisse der älteren Ausgaben: aus den PDFs übernommen, Rubrik-Zuordnung bitte
   kurz prüfen; bei 1/2024 und 1/2025 sind einige Themen ohne Seitenzahl aufgeführt
-- Portraitfotos der Redaktion, Webseiten von VSD-ASV und USN
+- Porträtfotos von Thomas Schmid und Ellin Anderegg
 - Datenschutzerklärung juristisch prüfen
-- Blog-Artikel und Debatten sind noch **Beispielinhalte**
-
-**Debatte – Backend für Login und Moderation:**
-Die Oberfläche steht (Formular mit Abo-Nummer + Mail, mind. 50 Zeichen, Honeypot, Regeln).
-Isso/Commento bieten keinen Login per Abo-Nummer. Vorschlag: eine kleine Serverless-Funktion
-(Netlify/Cloudflare), die die Abo-Nummer prüft (Liste von Weber Verlag) und Beiträge als
-Entwurf ins Repository schreibt. Die Redaktion gibt sie dann im CMS frei.
-Danach `PUBLIC_DEBATTE_API` setzen.
+- Die Debatten-Fragen sind noch **Beispielinhalte**
 
 **Phase 2** (laut Briefing): Mitglieder-Login, PDF-Download der Ausgaben.

@@ -29,6 +29,33 @@ import { MEDIADATEN } from '../site';
       </section>
     </div>
 
+    <section class="abschnitt formular" aria-labelledby="kf" data-pagefind-ignore>
+      <div class="abschnitt-titel"><h2 id="kf">Nachricht an die Redaktion</h2></div>
+      <!-- Netlify Forms: Einsendungen erscheinen in Netlify unter «Forms» → «kontakt» -->
+      <form name="kontakt" method="post" action="/danke/?art=kontakt" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="kontakt" />
+        <div class="zwei">
+          <div><label for="k-name">Name</label><input id="k-name" name="name" type="text" autocomplete="name" required /></div>
+          <div><label for="k-mail">E-Mail</label><input id="k-mail" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <div>
+          <label for="k-thema">Worum geht es?</label>
+          <select id="k-thema" name="thema">
+            <option>Themenvorschlag</option>
+            <option>Leserbrief</option>
+            <option>Frage zum Inhalt</option>
+            <option>Werbung / Inserat</option>
+            <option>Anderes</option>
+          </select>
+          <p class="byline">Für Abo-Bestellungen, Adressänderungen und Rechnungen bitte direkt an den <a href="mailto:schiffig@weberverlag.ch">Weber Verlag</a>.</p>
+        </div>
+        <div><label for="k-text">Nachricht</label><textarea id="k-text" name="nachricht" required></textarea></div>
+        <div class="honig" aria-hidden="true"><label for="k-web">Website</label><input id="k-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <button class="button" type="submit">Nachricht senden</button>
+        <p class="byline">Ihre Angaben verwenden wir nur, um Ihre Nachricht zu beantworten. <a href="/datenschutz">Datenschutz</a></p>
+      </form>
+    </section>
+
     <section id="impressum" class="abschnitt impressum" aria-labelledby="imp">
       <div class="abschnitt-titel"><h2 id="imp">Impressum</h2></div>
       <dl>
@@ -54,6 +81,12 @@ import { MEDIADATEN } from '../site';
   .bloecke section { border-top: 3px solid var(--blau); padding: 14px 0 32px; }
   .bloecke h2 { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
   address { font-style: normal; font-size: 1.15rem; line-height: 1.5; margin-bottom: 12px; }
+  .formular form { display: grid; gap: 18px; max-width: 760px; }
+  .zwei { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .zwei { grid-template-columns: 1fr 1fr; } }
+  .formular .byline { margin: 6px 0 0; }
+  .formular button { justify-self: start; cursor: pointer; }
+  .honig { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .impressum dl { display: grid; grid-template-columns: 1fr; gap: 2px 32px; margin: 0; max-width: 860px; }
   @media (min-width: 640px) { .impressum dl { grid-template-columns: 220px 1fr; } }
   .impressum dt { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); padding-top: 12px; }

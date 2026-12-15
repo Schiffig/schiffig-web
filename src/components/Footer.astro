@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import { NAV, NAV_SERVICE, ABOS } from '../site';
+import { NAV, NAV_SERVICE, ABOS, NEWSLETTER_ACTION } from '../site';
 const herausgeber = (await getCollection('herausgeber')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
-const newsletterAction = import.meta.env.PUBLIC_NEWSLETTER_ACTION;
+const newsletterAction = NEWSLETTER_ACTION || import.meta.env.PUBLIC_NEWSLETTER_ACTION;
 const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
 ---
 <footer class="fuss" data-pagefind-ignore>
