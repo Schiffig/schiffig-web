@@ -5,7 +5,7 @@
 #   Autor: schreibt Entwürfe, Publikation nach Review
 backend:
   name: github
-  repo: SCHIFFIG-KONTO/schiffig-web # eigenes SCHIFFIG-Konto auf GitHub, Name nach dem Anlegen eintragen
+  repo: Schiffig/schiffig-web
   branch: main
   # base_url: https://<oauth-proxy>   # für Netlify/Cloudflare: OAuth-Proxy, siehe README
 
