@@ -7,7 +7,9 @@ backend:
   name: github
   repo: Schiffig/schiffig-web
   branch: main
-  # base_url: https://<oauth-proxy>   # für Netlify/Cloudflare: OAuth-Proxy, siehe README
+  # Anmeldung über den GitHub-Login von Netlify (OAuth-Provider im Netlify-Projekt eingerichtet)
+  base_url: https://api.netlify.com
+  site_domain: schiffig-web.netlify.app
 
 publish_mode: editorial_workflow # Entwurf → Zur Prüfung → Bereit → Publiziert
 locale: de
