@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import Inhaltsverzeichnis from '../../components/Inhaltsverzeichnis.astro';
 import Datum from '../../components/Datum.astro';
-import { alleAusgaben } from '../../lib';
+import { alleAusgaben, istFrei, freigabeDatum } from '../../lib';
 
 export async function getStaticPaths() {
   const ausgaben = await alleAusgaben();
@@ -17,6 +17,8 @@ const { ausgabe, neuer, aelter } = Astro.props;
 const a = ausgabe.data;
 const { Content } = await render(ausgabe);
 const teaser = a.inhalt.filter((z) => z.teaser);
+const frei = istFrei(a.erschienen);
+const pdf = frei && a.volltext ? `/volltexte/${a.volltext.split('/').pop()}` : undefined;
 ---
 <Base titel={`Nr. ${a.label} · ${a.titel}`} beschreibung={`SCHIFFIG Nr. ${a.label}, ${a.saison}: ${a.coverZeile ?? a.titel}`} bild={a.cover?.src}>
   <div class="wrap">
@@ -30,7 +32,14 @@ const teaser = a.inhalt.filter((z) => z.teaser);
       <div class="links">
         <Cover ausgabe={ausgabe} breite={520} eager />
         {a.coverLegende && <p class="byline legende"><strong>Titelbild</strong> {a.coverLegende}</p>}
-        <a class="button hell" href={a.bestellUrl ?? '/abonnieren'}>Ausgabe bestellen</a>
+        {pdf ? (
+          <a class="button" href={pdf} download>Ganze Ausgabe lesen (PDF)</a>
+        ) : (
+          <a class="button hell" href={a.bestellUrl ?? '/abonnieren'}>Ausgabe bestellen</a>
+        )}
+        {!frei && (
+          <p class="byline hinweis">Die ganze Ausgabe gibt es im Heft. Online frei lesbar ab <Datum datum={freigabeDatum(a.erschienen)} />.</p>
+        )}
       </div>
       <div>
         <blockquote class="editorial">{a.editorial.titel && <p class="kicker">Editorial · {a.editorial.titel}</p>}<p>«{a.editorial.zitat}»</p><footer>{a.editorial.autor}</footer></blockquote>
@@ -64,6 +73,7 @@ const teaser = a.inhalt.filter((z) => z.teaser);
   .editorial { margin: 0 0 24px; }
   .editorial .kicker { font-style: normal; font-size: 0.75rem; }
   .legende { margin: 0; }
+  .hinweis { margin: 0; }
   .editorial p { font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blau); margin-bottom: 8px; }
   .editorial footer { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); }
   .teaser-block { border-top: 1px solid var(--linie); padding-top: 20px; margin-top: 24px; }

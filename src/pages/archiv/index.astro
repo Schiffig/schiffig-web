@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
-import { alleAusgaben } from '../../lib';
+import { alleAusgaben, istFrei } from '../../lib';
 const ausgaben = await alleAusgaben();
 const jahre = [...new Set(ausgaben.map((a) => a.data.jahr))];
 ---
@@ -10,7 +10,7 @@ const jahre = [...new Set(ausgaben.map((a) => a.data.jahr))];
     <header class="seitenkopf">
       <span class="kicker">Archiv</span>
       <h1>Alle Ausgaben</h1>
-      <p class="lead">{ausgaben.length} Ausgaben seit der Gründung 2024. Vier Hefte pro Jahr.</p>
+      <p class="lead">{ausgaben.length} Ausgaben seit der Gründung 2024. Vier Hefte pro Jahr. Zwei Jahre nach Erscheinen wird jede Ausgabe hier ganz lesbar.</p>
     </header>
     {jahre.map((jahr) => (
       <section class="jahr" aria-labelledby={`j${jahr}`}>
@@ -21,6 +21,7 @@ const jahre = [...new Set(ausgaben.map((a) => a.data.jahr))];
               <a href={`/archiv/${a.data.slug}`} class="eintrag">
                 <Cover ausgabe={a} breite={300} eager={a.id === ausgaben[0].id} />
                 <span class="meta">Nr. {a.data.label} · {a.data.saison}</span>
+                {istFrei(a.data.erschienen) && a.data.volltext && <span class="frei">Ganz lesbar</span>}
                 <span class="titel">{a.data.titel}</span>
               </a>
             </li>
@@ -37,6 +38,7 @@ const jahre = [...new Set(ausgaben.map((a) => a.data.jahr))];
   @media (min-width: 720px) { .raster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .eintrag { display: grid; gap: 8px; text-decoration: none; color: var(--text); }
   .eintrag .meta { margin-top: 6px; }
+  .frei { justify-self: start; font-family: var(--sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blau); border: 1px solid currentColor; padding: 2px 8px; border-radius: 99px; }
   .titel { font-family: var(--titel); font-weight: 650; font-size: 1.05rem; line-height: 1.25; color: var(--blau); }
   .eintrag:hover .titel { text-decoration: underline; }
 </style>

@@ -5,7 +5,7 @@
 #   Autor: schreibt Entwürfe, Publikation nach Review
 backend:
   name: github
-  repo: szrag/schiffig-web # anpassen, falls das Repository anders heisst
+  repo: SCHIFFIG-KONTO/schiffig-web # eigenes SCHIFFIG-Konto auf GitHub, Name nach dem Anlegen eintragen
   branch: main
   # base_url: https://<oauth-proxy>   # für Netlify/Cloudflare: OAuth-Proxy, siehe README
 
@@ -26,17 +26,22 @@ collections:
     summary: "Nr. {{nummer}} · {{saison}} · {{titel}}"
     sortable_fields: [nummer, erschienen]
     fields:
-      - { name: nummer, label: Nummer, widget: number, value_type: int }
+      - { name: nummer, label: "Laufnummer (fortlaufend seit 1/2024)", widget: number, value_type: int }
+      - { name: heft, label: "Heft im Jahrgang (1–4)", widget: number, value_type: int, min: 1, max: 4 }
+      - { name: jahr, label: Jahr, widget: number, value_type: int }
       - { name: titel, label: Titelthema, widget: string }
       - { name: erschienen, label: Erscheinungsdatum, widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
       - { name: saison, label: "Saison (z.B. Frühling 2027)", widget: string }
       - { name: cover, label: Cover, widget: image, required: false }
       - { name: coverAlt, label: "Cover – Bildbeschreibung", widget: string, required: false }
+      - { name: coverLegende, label: "Cover – Legende mit Bildnachweis", widget: string, required: false }
+      - { name: coverZeile, label: "Themenzeile auf dem Titelblatt", widget: string, required: false }
       - { name: coverHell, label: "Helles Titelbild (Schrift oben abdunkeln)", widget: boolean, default: false, required: false }
       - name: editorial
         label: Editorial
         widget: object
         fields:
+          - { name: titel, label: "Titel des Editorials", widget: string, required: false }
           - { name: zitat, label: Zitat, widget: text }
           - { name: autor, label: Autor, widget: string, default: Chefredaktion }
       - name: inhalt
@@ -48,8 +53,9 @@ collections:
           - { name: rubrik, label: Rubrik, widget: string }
           - { name: titel, label: Titel, widget: string }
           - { name: autor, label: Autor, widget: string }
-          - { name: teaser, label: "Teaser (optional, erscheint im Archiv)", widget: text, required: false }
+          - { name: teaser, label: "Teaser (optional, 2–3 Sätze – nie den ganzen Artikel!)", widget: text, required: false }
       - { name: bestellUrl, label: "Bestell-Link Weber Verlag", widget: string, required: false }
+      - { name: volltext, label: "Ganze Ausgabe (PDF) – wird automatisch erst 2 Jahre nach Erscheinen veröffentlicht", widget: file, required: false, media_folder: /volltexte, public_folder: "" }
       - { name: entwurf, label: "Entwurf (nicht anzeigen)", widget: boolean, default: false }
       - { name: body, label: Beschreibung, widget: markdown, required: false }
 

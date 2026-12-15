@@ -49,15 +49,30 @@ Nach dem Publizieren ist die Seite nach ca. 1 Minute online.
 
 ### Neue Ausgabe aufnehmen
 1. *Ausgaben* → *Neue Ausgabe*
-2. Nummer, Titelthema, Erscheinungsdatum, Saison (z.B. «Frühling 2027») eintragen
+2. Laufnummer, Heft (1–4), Jahr, Titelthema, Erscheinungsdatum, Saison (z.B. «Frühling 2027») eintragen
 3. Cover hochladen und kurz beschreiben (für Screenreader)
 4. Editorial-Zitat eintragen
 5. Inhaltsverzeichnis: pro Artikel Seite, Rubrik, Titel, Autor. Für Artikel, die im Archiv
    angeteasert werden sollen, zusätzlich einen Teaser
 6. Bestell-Link zu Weber Verlag einfügen
-7. Speichern → *Zur Prüfung* → Chefredaktion publiziert
+7. Optional: PDF der ganzen Ausgabe hochladen (siehe unten)
+8. Speichern → *Zur Prüfung* → Chefredaktion publiziert
 
 Die neueste Ausgabe (höchste Nummer) erscheint automatisch als «Aktuelle Ausgabe» und im Band auf der Startseite.
+
+### Sperrfrist: ganze Ausgaben erst nach zwei Jahren
+Damit das Heft seinen Wert behält, zeigt die Webseite von neuen Ausgaben **nur Teaser**:
+Titelbild, Editorial-Zitat, Inhaltsverzeichnis und kurze Anrisse (2–3 Sätze, nie ganze Artikel).
+
+Die **ganze Ausgabe** wird erst **zwei Jahre nach dem Erscheinungsdatum** frei. Das läuft automatisch:
+- Das PDF kann jederzeit im Feld «Ganze Ausgabe (PDF)» hochgeladen werden. Es liegt im
+  nicht öffentlichen Ordner `volltexte/` und wird erst nach Ablauf der Frist veröffentlicht.
+- Bis dahin steht auf der Ausgabeseite «Online frei lesbar ab …» und der Bestell-Link.
+- Die Seite wird am 1. jedes Monats automatisch neu gebaut (`.github/workflows/monatlich-neu-bauen.yml`),
+  damit fällige Ausgaben ohne Zutun freigeschaltet werden.
+- Die Frist steht in `src/lib.ts` (`SPERRFRIST_JAHRE`) und `src/integrations/volltexte.mjs`.
+
+Auch Blog-Beiträge zu Heftartikeln sind gekürzte Fassungen, nicht der ganze Heftartikel.
 
 ### Blog-Artikel schreiben
 *Blog* → *Neuer Artikel*. Rubrik wählen, Teaser in zwei Sätzen, Bild mit Beschreibung und Legende.

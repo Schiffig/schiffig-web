@@ -32,6 +32,9 @@ const ausgaben = defineCollection({
           }),
         ),
         bestellUrl: z.string().url().optional(),
+        // Ganze Ausgabe als PDF im Ordner volltexte/. Wird erst nach der
+        // Sperrfrist (2 Jahre) veröffentlicht, auch wenn die Datei schon da ist.
+        volltext: z.string().optional(),
         entwurf: z.boolean().default(false),
       })
       .transform((d) => ({ ...d, label: `${d.heft}/${d.jahr}`, slug: `${d.jahr}-${d.heft}` })),

@@ -1,0 +1,20 @@
+# Baut die Webseite am 1. jedes Monats neu, auch wenn niemand etwas geändert hat.
+# Grund: Ganze Ausgaben werden 2 Jahre nach Erscheinen automatisch frei. Damit das
+# ohne Zutun passiert, muss die Seite regelmässig neu gebaut werden.
+# Einrichtung: In Netlify unter Site configuration → Build hooks einen Hook anlegen
+# und dessen URL in GitHub als Secret NETLIFY_BUILD_HOOK speichern.
+name: Monatlich neu bauen
+on:
+  schedule:
+    - cron: '17 4 1 * *'
+  workflow_dispatch:
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Netlify-Build auslösen
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Secret NETLIFY_BUILD_HOOK fehlt"; exit 1; fi
+          curl -fsS -X POST -d '{}' "$HOOK"
