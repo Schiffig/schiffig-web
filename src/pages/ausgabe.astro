@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Inhaltsverzeichnis from '../components/Inhaltsverzeichnis.astro';
+import Datum from '../components/Datum.astro';
+import { alleAusgaben } from '../lib';
+const [aktuell] = await alleAusgaben();
+const a = aktuell.data;
+---
+<Base titel={`Aktuelle Ausgabe: Nr. ${a.nummer}`} beschreibung={`SCHIFFIG Nr. ${a.nummer}, ${a.saison}: ${a.titel}`}>
+  <div class="wrap">
+    <header class="seitenkopf">
+      <span class="kicker">Aktuelle Ausgabe · Nr. {a.nummer} · {a.saison}</span>
+      <h1>{a.titel}</h1>
+      <blockquote class="editorial">
+        <p>«{a.editorial.zitat}»</p>
+        <footer>{a.editorial.autor}</footer>
+      </blockquote>
+    </header>
+    <div class="ausgabe">
+      <div class="links">
+        <Cover ausgabe={aktuell} breite={520} eager />
+        <p class="byline">Erschienen am <Datum datum={a.erschienen} /></p>
+        <a class="button" href={a.bestellUrl ?? '/abonnieren'}>Diese Ausgabe bestellen</a>
+        <p class="byline">Für Mitglieder der Trägerorganisationen ist SCHIFFIG im Beitrag inbegriffen.</p>
+      </div>
+      <section class="rechts" aria-labelledby="iv-titel">
+        <h2 id="iv-titel" class="meta">Inhalt</h2>
+        <Inhaltsverzeichnis ausgabe={aktuell} />
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .editorial { margin: 24px 0 0; max-width: 52ch; }
+  .editorial p { font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blau); margin-bottom: 8px; }
+  .editorial footer { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); }
+  .ausgabe { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  .links { display: grid; gap: 16px; align-content: start; max-width: 360px; }
+  .links .button { justify-self: start; }
+  @media (min-width: 900px) {
+    .ausgabe { grid-template-columns: 360px 1fr; gap: 64px; }
+    .links { position: sticky; top: 24px; }
+  }
+  .rechts h2 { margin-bottom: 8px; }
+</style>

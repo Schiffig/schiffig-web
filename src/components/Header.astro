@@ -1,0 +1,74 @@
+---
+import { NAV, NAV_SERVICE, SITE } from '../site';
+const pfad = Astro.url.pathname.replace(/\/$/, '') || '/';
+const aktiv = (href: string) => pfad === href || pfad.startsWith(href + '/');
+---
+<header class="kopf" data-pagefind-ignore>
+  <div class="wrap servicezeile">
+    <span class="meta">{SITE.untertitel}</span>
+    <nav aria-label="Service">
+      <ul>
+        {NAV_SERVICE.map((l) => (
+          <li><a href={l.href} aria-current={aktiv(l.href) ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+        <li><a href="/suche">Suche</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap masthead">
+    <a href="/" class="logo" aria-label="SCHIFFIG – zur Startseite">SCHIFFIG</a>
+  </div>
+  <nav class="hauptnav" aria-label="Hauptnavigation">
+    <div class="wrap">
+      <ul>
+        {NAV.map((l) => (
+          <li><a href={l.href} aria-current={aktiv(l.href) ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .servicezeile {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--linie);
+  }
+  .servicezeile ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+  .servicezeile a {
+    font-family: var(--sans); font-size: 0.82rem; color: var(--text-2); text-decoration: none;
+    display: inline-block; padding: 4px 0;
+  }
+  .servicezeile a:hover, .servicezeile a[aria-current] { color: var(--blau); text-decoration: underline; }
+  @media (max-width: 640px) {
+    .servicezeile > .meta { display: none; }
+    .servicezeile { justify-content: center; }
+  }
+
+  .masthead { text-align: center; padding-top: clamp(18px, 3vw, 30px); padding-bottom: clamp(14px, 2.4vw, 24px); }
+  .logo {
+    font-family: var(--serif); font-weight: 700; color: var(--blau); text-decoration: none;
+    font-size: clamp(2.6rem, 9vw, 5rem); letter-spacing: 0.14em; line-height: 1;
+    /* optischer Ausgleich für das letter-spacing rechts */
+    padding-left: 0.14em;
+  }
+  .logo:hover { color: var(--blau-tief); }
+
+  .hauptnav { border-top: 3px double var(--blau); border-bottom: 1px solid var(--blau); }
+  .hauptnav ul {
+    display: flex; justify-content: center; gap: clamp(14px, 2.6vw, 34px);
+    list-style: none; margin: 0; padding: 0;
+    overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+  }
+  .hauptnav ul::-webkit-scrollbar { display: none; }
+  .hauptnav a {
+    display: block; padding: 13px 0 11px;
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 500; color: var(--text); text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+  .hauptnav a:hover { color: var(--blau); border-bottom-color: var(--hellblau); }
+  .hauptnav a[aria-current] { color: var(--blau); border-bottom-color: var(--blau); font-weight: 600; }
+  @media (max-width: 900px) {
+    .hauptnav ul { justify-content: flex-start; }
+  }
+</style>

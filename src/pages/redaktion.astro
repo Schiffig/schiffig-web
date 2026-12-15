@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const team = (await getCollection('redaktion')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+---
+<Base titel="Redaktion" beschreibung="Die Redaktion von SCHIFFIG – Das Schweizer Schiffsmagazin.">
+  <div class="wrap">
+    <header class="seitenkopf">
+      <span class="kicker">Redaktion</span>
+      <h1>Wer SCHIFFIG macht</h1>
+      <p class="lead">Fünf Menschen, eine Leidenschaft für die Schweizer Schifffahrt.</p>
+    </header>
+    <ul class="team">
+      {team.map((p) => (
+        <li id={p.id}>
+          <div class="portrait" role="img" aria-label={`Portrait ${p.data.name} folgt`}>Portrait folgt</div>
+          <div>
+            <p class="kicker">{p.data.rolle}</p>
+            <h2>{p.data.name}</h2>
+            <p class="bio">{p.data.bio}</p>
+            <p class="byline"><a href={`mailto:${p.data.email}`}>{p.data.email}</a></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .team { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 48px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .team { grid-template-columns: 1fr 1fr; } }
+  .team li { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--linie); }
+  @media (min-width: 560px) { .team li { grid-template-columns: 160px 1fr; gap: 28px; } }
+  .portrait {
+    aspect-ratio: 4 / 5; background: var(--hellblau-fl); border: 1px solid #d3dee9;
+    display: grid; place-items: center; text-align: center; padding: 8px;
+    font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blau);
+  }
+  h2 { font-size: 1.6rem; margin: 6px 0 10px; }
+  .bio { font-size: 1.05rem; }
+</style>

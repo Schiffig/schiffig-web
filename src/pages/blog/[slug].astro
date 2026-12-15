@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import Datum from '../../components/Datum.astro';
+import { alleArtikel } from '../../lib';
+
+export async function getStaticPaths() {
+  const artikel = await alleArtikel();
+  return artikel.map((eintrag) => ({ params: { slug: eintrag.id }, props: { eintrag } }));
+}
+const { eintrag } = Astro.props;
+const a = eintrag.data;
+const { Content } = await render(eintrag);
+---
+<Base titel={a.titel} beschreibung={a.teaser} typ="article" bild={a.bild?.src}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={a.datum.toISOString()} />
+    <meta property="article:section" content={a.rubrik} />
+  </Fragment>
+  <article>
+    <header class="wrap-text kopf">
+      <p class="kicker"><a href="/blog">Blog</a> · {a.rubrik}</p>
+      <h1>{a.titel}</h1>
+      <p class="lead">{a.teaser}</p>
+      <p class="byline">Von {a.autor} · <Datum datum={a.datum} /></p>
+    </header>
+    <div class="wrap bild"><Foto bild={a.bild} alt={a.bildAlt} legende={a.bildLegende} breite={1240} eager verhaeltnis="16 / 9" /></div>
+    <div class="wrap-text fliesstext"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .kopf { padding-top: 48px; padding-bottom: 32px; }
+  .kopf .kicker a { text-decoration: none; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: -0.01em; margin: 10px 0 18px; }
+  .lead { font-size: 1.3rem; line-height: 1.5; color: var(--text-2); }
+  .bild { max-width: 1000px; margin-bottom: 40px; }
+</style>

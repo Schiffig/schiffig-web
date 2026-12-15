@@ -1,0 +1,56 @@
+---
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-400-italic.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/source-serif-4/latin-700.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../site';
+
+interface Props {
+  titel?: string;
+  beschreibung?: string;
+  bild?: string;
+  typ?: 'website' | 'article';
+  /** false = Seite nicht im Suchindex (Übersichten, Suche, 404) */
+  suchbar?: boolean;
+}
+const { titel, beschreibung = SITE.beschreibung, bild = '/og-default.png', typ = 'website', suchbar = true } = Astro.props;
+const vollerTitel = titel ? `${titel} · ${SITE.name}` : `${SITE.name} – ${SITE.untertitel}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogBild = new URL(bild, Astro.site);
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{vollerTitel}</title>
+    <meta name="description" content={beschreibung} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="SCHIFFIG Blog" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#063D64" />
+
+    <meta property="og:type" content={typ} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:title" content={vollerTitel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogBild} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <Header />
+    <main id="inhalt" data-pagefind-body={suchbar ? '' : undefined}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

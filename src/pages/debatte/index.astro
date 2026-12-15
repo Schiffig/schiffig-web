@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Datum from '../../components/Datum.astro';
+const alle = (await getCollection('debatte')).sort((a, b) => b.data.eroeffnet.valueOf() - a.data.eroeffnet.valueOf());
+const offen = alle.filter((d) => d.data.status === 'offen');
+const geschlossen = alle.filter((d) => d.data.status === 'geschlossen');
+---
+<Base suchbar={false} titel="Debatte" beschreibung="Die Redaktion stellt jeden Monat zwei bis drei Fragen zur Debatte. Abonnentinnen und Abonnenten diskutieren mit.">
+  <div class="wrap">
+    <header class="seitenkopf">
+      <span class="kicker">Debatte</span>
+      <h1>Fragen zur Debatte</h1>
+      <p class="lead">Jeden Monat stellt die Redaktion zwei bis drei Fragen. Abonnentinnen und Abonnenten diskutieren mit, die Redaktion moderiert.</p>
+    </header>
+    <div class="spalten">
+      <section aria-labelledby="offen">
+        <div class="abschnitt-titel"><h2 id="offen">Offen</h2></div>
+        <ul class="fragen">
+          {offen.map((d) => (
+            <li>
+              <p class="meta">Seit <Datum datum={d.data.eroeffnet} /> · {d.data.beitraege.length} {d.data.beitraege.length === 1 ? 'Beitrag' : 'Beiträge'}</p>
+              <h3><a href={`/debatte/${d.id}`}>{d.data.frage}</a></h3>
+              <p class="kurz">{d.data.einleitung}</p>
+            </li>
+          ))}
+        </ul>
+        {geschlossen.length > 0 && (
+          <>
+            <div class="abschnitt-titel abstand"><h2>Zum Nachlesen</h2></div>
+            <ul class="fragen geschlossen">
+              {geschlossen.map((d) => (
+                <li>
+                  <p class="meta"><Datum datum={d.data.eroeffnet} /> · geschlossen</p>
+                  <h3><a href={`/debatte/${d.id}`}>{d.data.frage}</a></h3>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+      <aside class="regeln" aria-labelledby="regeln">
+        <h2 id="regeln">So funktioniert die Debatte</h2>
+        <ol>
+          <li>Mitdiskutieren können Abonnentinnen, Abonnenten und Mitglieder der Trägerorganisationen. Anmeldung mit Abo-Nummer und E-Mail.</li>
+          <li>Beiträge erscheinen mit Name und Ort, nach Freigabe durch die Redaktion.</li>
+          <li>Ein Beitrag hat mindestens 50 Zeichen. Sachlich, respektvoll, zum Thema.</li>
+          <li>Die Redaktion kann Beiträge kürzen oder entfernen.</li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .spalten { display: grid; gap: 48px; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { .spalten { grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; } }
+  .fragen { list-style: none; padding: 0; margin: 0; }
+  .fragen li { padding: 20px 0 24px; border-bottom: 1px solid var(--linie); }
+  .fragen li:first-child { padding-top: 4px; }
+  .fragen h3 { font-size: 1.6rem; margin: 8px 0 10px; line-height: 1.2; }
+  .fragen h3 a { text-decoration: none; }
+  .fragen h3 a:hover { text-decoration: underline; }
+  .geschlossen h3 { font-size: 1.2rem; }
+  .kurz { color: var(--text-2); margin: 0; }
+  .abstand { margin-top: 48px; }
+  .regeln { background: var(--papier-dunkel); padding: 24px; align-self: start; font-family: var(--sans); font-size: 0.92rem; }
+  .regeln h2 { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .regeln ol { padding-left: 1.2em; margin: 0; display: grid; gap: 10px; }
+</style>

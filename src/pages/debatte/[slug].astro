@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Datum from '../../components/Datum.astro';
+
+export async function getStaticPaths() {
+  const alle = await getCollection('debatte');
+  return alle.map((eintrag) => ({ params: { slug: eintrag.id }, props: { eintrag } }));
+}
+const { eintrag } = Astro.props;
+const d = eintrag.data;
+const api = import.meta.env.PUBLIC_DEBATTE_API;
+const beitraege = [...d.beitraege].sort((a, b) => a.datum.valueOf() - b.datum.valueOf());
+---
+<Base titel={d.frage} beschreibung={d.einleitung}>
+  <div class="wrap-text">
+    <header class="kopf">
+      <p class="kicker"><a href="/debatte">Debatte</a> · {d.status === 'offen' ? 'Offen' : 'Geschlossen'} · seit <Datum datum={d.eroeffnet} /></p>
+      <h1>{d.frage}</h1>
+      <p class="lead">{d.einleitung}</p>
+    </header>
+
+    <section aria-labelledby="bt">
+      <h2 id="bt" class="meta">{beitraege.length} {beitraege.length === 1 ? 'Beitrag' : 'Beiträge'}</h2>
+      {beitraege.length === 0 && <p class="leer">Noch keine Beiträge. Machen Sie den Anfang.</p>}
+      <ol class="beitraege">
+        {beitraege.map((b) => (
+          <li>
+            <p class="byline"><strong>{b.name}</strong>{b.ort && `, ${b.ort}`} · <Datum datum={b.datum} /></p>
+            <p>{b.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {d.status === 'offen' ? (
+      <section class="schreiben" aria-labelledby="sc" data-pagefind-ignore>
+        <h2 id="sc">Ihr Beitrag</h2>
+        {!api && <p class="hinweis">Das Mitdiskutieren wird in Kürze freigeschaltet. Bis dahin können Sie die Debatte hier mitlesen.</p>}
+        <form id="beitrag" method="post" action={api ? `${api}/beitraege` : undefined} novalidate>
+          <fieldset disabled={!api}>
+            <legend class="sr-only">Anmeldung und Beitrag</legend>
+            <input type="hidden" name="debatte" value={eintrag.id} />
+            <div class="zwei">
+              <div><label for="abo">Abo-Nummer</label><input id="abo" name="abo" type="text" inputmode="numeric" autocomplete="off" required /></div>
+              <div><label for="mail">E-Mail</label><input id="mail" name="mail" type="email" autocomplete="email" required /></div>
+            </div>
+            <div class="zwei">
+              <div><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required /></div>
+              <div><label for="ort">Ort</label><input id="ort" name="ort" type="text" autocomplete="address-level2" /></div>
+            </div>
+            <div>
+              <label for="text">Beitrag <span class="byline">(mindestens 50 Zeichen)</span></label>
+              <textarea id="text" name="text" minlength="50" required aria-describedby="zaehler"></textarea>
+              <p id="zaehler" class="byline" aria-live="polite">0 / 50 Zeichen</p>
+            </div>
+            <!-- Honeypot gegen Spam: für Menschen unsichtbar -->
+            <div class="honig" aria-hidden="true">
+              <label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <button class="button" type="submit">Beitrag zur Freigabe senden</button>
+            <p class="byline">Ihr Beitrag erscheint nach Prüfung durch die Redaktion.</p>
+          </fieldset>
+        </form>
+      </section>
+    ) : (
+      <p class="hinweis">Diese Debatte ist geschlossen. <a href="/debatte">Zu den offenen Fragen</a></p>
+    )}
+  </div>
+</Base>
+
+<script>
+  const text = document.querySelector<HTMLTextAreaElement>('#text');
+  const zaehler = document.querySelector('#zaehler');
+  text?.addEventListener('input', () => {
+    const n = text.value.trim().length;
+    if (zaehler) zaehler.textContent = n >= 50 ? `${n} Zeichen` : `${n} / 50 Zeichen`;
+  });
+  document.querySelector<HTMLFormElement>('#beitrag')?.addEventListener('submit', (e) => {
+    const form = e.currentTarget as HTMLFormElement;
+    if (!form.checkValidity() || (text && text.value.trim().length < 50)) {
+      e.preventDefault();
+      form.reportValidity();
+    }
+  });
+</script>
+
+<style>
+  .kopf { padding: 48px 0 32px; border-bottom: 1px solid var(--blau); margin-bottom: 32px; }
+  .kopf .kicker a { text-decoration: none; }
+  h1 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); margin: 10px 0 18px; }
+  .lead { font-size: 1.2rem; color: var(--text-2); }
+  .beitraege { list-style: none; padding: 0; margin: 12px 0 0; }
+  .beitraege li { padding: 20px 0; border-bottom: 1px solid var(--linie); }
+  .beitraege li p:last-child { margin: 8px 0 0; }
+  .leer { color: var(--text-2); }
+  .schreiben { margin-top: 48px; }
+  .schreiben h2 { font-size: 1.5rem; margin-bottom: 16px; }
+  form { margin-top: 20px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 18px; }
+  fieldset[disabled] { opacity: 0.55; }
+  .zwei { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .zwei { grid-template-columns: 1fr 1fr; } }
+  .honig { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  button { justify-self: start; cursor: pointer; }
+  #zaehler { margin: 6px 0 0; }
+</style>

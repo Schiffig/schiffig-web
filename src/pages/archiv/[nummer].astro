@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Inhaltsverzeichnis from '../../components/Inhaltsverzeichnis.astro';
+import Datum from '../../components/Datum.astro';
+import { alleAusgaben } from '../../lib';
+
+export async function getStaticPaths() {
+  const ausgaben = await alleAusgaben();
+  return ausgaben.map((ausgabe, i) => ({
+    params: { nummer: String(ausgabe.data.nummer) },
+    props: { ausgabe, neuer: ausgaben[i - 1], aelter: ausgaben[i + 1] },
+  }));
+}
+const { ausgabe, neuer, aelter } = Astro.props;
+const a = ausgabe.data;
+const { Content } = await render(ausgabe);
+const teaser = a.inhalt.filter((z) => z.teaser);
+---
+<Base titel={`Nr. ${a.nummer} · ${a.titel}`} beschreibung={`SCHIFFIG Nr. ${a.nummer}, ${a.saison}: ${a.titel}`}>
+  <div class="wrap">
+    <p class="zurueck byline"><a href="/archiv">← Archiv</a></p>
+    <header class="seitenkopf">
+      <span class="kicker">Nr. {a.nummer} · {a.saison}</span>
+      <h1>{a.titel}</h1>
+      <p class="byline">Erschienen am <Datum datum={a.erschienen} /></p>
+    </header>
+    <div class="ausgabe">
+      <div class="links">
+        <Cover ausgabe={ausgabe} breite={520} eager />
+        <a class="button hell" href={a.bestellUrl ?? '/abonnieren'}>Ausgabe bestellen</a>
+      </div>
+      <div>
+        <blockquote class="editorial"><p>«{a.editorial.zitat}»</p><footer>{a.editorial.autor}</footer></blockquote>
+        <div class="fliesstext"><Content /></div>
+        {teaser.map((z) => (
+          <article class="teaser-block">
+            <p class="kicker">{z.rubrik} · Seite {z.seite}</p>
+            <h2>{z.titel}</h2>
+            <p>{z.teaser}</p>
+            <p class="byline">{z.autor}</p>
+          </article>
+        ))}
+        <h2 class="meta iv-titel">Inhalt</h2>
+        <Inhaltsverzeichnis ausgabe={ausgabe} />
+      </div>
+    </div>
+    <nav class="blaettern" aria-label="Weitere Ausgaben">
+      {aelter ? <a href={`/archiv/${aelter.data.nummer}`}>← Nr. {aelter.data.nummer}</a> : <span />}
+      {neuer && <a href={`/archiv/${neuer.data.nummer}`}>Nr. {neuer.data.nummer} →</a>}
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .zurueck { margin: 24px 0 0; }
+  .zurueck + .seitenkopf { padding-top: 20px; }
+  .ausgabe { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  .links { display: grid; gap: 16px; align-content: start; max-width: 320px; }
+  .links .button { justify-self: start; }
+  @media (min-width: 900px) { .ausgabe { grid-template-columns: 320px 1fr; gap: 64px; } }
+  .editorial { margin: 0 0 24px; }
+  .editorial p { font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blau); margin-bottom: 8px; }
+  .editorial footer { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); }
+  .teaser-block { border-top: 1px solid var(--linie); padding-top: 20px; margin-top: 24px; }
+  .teaser-block h2 { font-size: 1.6rem; margin: 6px 0 10px; }
+  .iv-titel { margin: 40px 0 8px; }
+  .blaettern { display: flex; justify-content: space-between; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--blau); font-family: var(--sans); }
+</style>

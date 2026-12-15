@@ -1,0 +1,190 @@
+/* SCHIFFIG – globales Stylesheet
+   Magazin-Ästhetik: Papier, Linien, Serifen. Keine Verläufe, keine Schatten. */
+
+:root {
+  --blau: #063d64;
+  --blau-tief: #042b47;
+  --hellblau: #97b1cb;
+  --hellblau-fl: #e6edf4;
+  --papier: #fbfaf7;
+  --papier-dunkel: #f1efe9;
+  --text: #16232e;
+  --text-2: #4a5763;
+  --linie: #d6d3cb;
+
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --breit: 1240px;
+  --text-breit: 680px;
+  --rand: clamp(16px, 4vw, 40px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--blau); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--blau-tief); text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; }
+
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--blau); line-height: 1.15; margin: 0; font-weight: 700; }
+
+p { margin: 0 0 1em; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; left: var(--rand); top: -100px; z-index: 10;
+  background: var(--blau); color: #fff; padding: 10px 16px; font-family: var(--sans); font-size: 0.9rem;
+}
+.skip:focus { top: 8px; }
+
+/* ---------- Layout ---------- */
+
+.wrap { max-width: var(--breit); margin: 0 auto; padding: 0 var(--rand); }
+.wrap-text { max-width: var(--text-breit); margin: 0 auto; padding: 0 var(--rand); }
+
+main { padding-bottom: 72px; }
+
+/* ---------- Meta-Typografie (Sans) ---------- */
+
+.meta,
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  font-weight: 500;
+}
+.kicker { color: var(--blau); font-weight: 600; }
+
+.byline { font-family: var(--sans); font-size: 0.875rem; color: var(--text-2); }
+
+/* ---------- Seitenkopf ---------- */
+
+.seitenkopf {
+  padding: 48px 0 28px;
+  border-bottom: 1px solid var(--blau);
+  margin-bottom: 40px;
+}
+.seitenkopf h1 { font-size: clamp(2.1rem, 5vw, 3.25rem); letter-spacing: -0.01em; }
+.seitenkopf .lead { margin-top: 14px; font-size: 1.25rem; color: var(--text-2); max-width: 46ch; }
+.seitenkopf .kicker { display: block; margin-bottom: 10px; }
+
+/* ---------- Linien & Abschnitte ---------- */
+
+.abschnitt { margin-top: 56px; }
+.abschnitt-titel {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  border-top: 3px solid var(--blau);
+  padding-top: 10px; margin-bottom: 24px;
+}
+.abschnitt-titel h2 {
+  font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700;
+}
+.abschnitt-titel a { font-family: var(--sans); font-size: 0.875rem; }
+
+hr { border: 0; border-top: 1px solid var(--linie); margin: 32px 0; }
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-block;
+  font-family: var(--sans); font-weight: 600; font-size: 0.95rem;
+  padding: 12px 22px;
+  background: var(--blau); color: #fff; text-decoration: none;
+  border: 1px solid var(--blau); border-radius: 2px;
+}
+.button:hover { background: var(--blau-tief); color: #fff; }
+.button.hell { background: transparent; color: var(--blau); }
+.button.hell:hover { background: var(--hellblau-fl); color: var(--blau); }
+.button.invers { background: var(--papier); color: var(--blau); border-color: var(--papier); }
+.button.invers:hover { background: #fff; color: var(--blau-tief); }
+
+/* ---------- Bild-Platzhalter ---------- */
+
+.foto {
+  margin: 0;
+}
+.foto .flaeche {
+  aspect-ratio: 3 / 2;
+  background: var(--hellblau-fl);
+  display: grid; place-items: center;
+  color: var(--blau); opacity: 0.85;
+  font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1px solid #d3dee9;
+}
+.foto img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.foto figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--text-2); margin-top: 8px; }
+
+/* ---------- Fliesstext (Artikel) ---------- */
+
+.fliesstext { font-size: 1.1875rem; line-height: 1.65; }
+.fliesstext h2 { font-size: 1.5rem; margin: 1.8em 0 0.6em; }
+.fliesstext h3 { font-size: 1.2rem; margin: 1.6em 0 0.5em; }
+.fliesstext blockquote {
+  margin: 1.6em 0; padding: 0 0 0 20px;
+  border-left: 3px solid var(--hellblau);
+  font-style: italic; font-size: 1.35rem; line-height: 1.45; color: var(--blau);
+}
+.fliesstext ul, .fliesstext ol { padding-left: 1.2em; }
+
+/* ---------- Tabellen ---------- */
+
+.tabelle { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.95rem; }
+.tabelle th {
+  text-align: left; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-2); padding: 10px 12px 10px 0; border-bottom: 2px solid var(--blau);
+}
+.tabelle td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
+.tabelle td.zahl, .tabelle th.zahl { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabelle td.titel { font-family: var(--serif); font-size: 1.08rem; color: var(--text); }
+
+/* ---------- Formulare ---------- */
+
+label { font-family: var(--sans); font-size: 0.875rem; font-weight: 500; display: block; margin-bottom: 6px; }
+input[type='text'], input[type='email'], textarea {
+  width: 100%; font: inherit; font-family: var(--sans); font-size: 1rem;
+  padding: 11px 12px; border: 1px solid #b9b5ab; border-radius: 2px; background: #fff; color: var(--text);
+}
+textarea { min-height: 140px; resize: vertical; font-family: var(--serif); font-size: 1.05rem; }
+input:focus, textarea:focus { outline: 2px solid var(--blau); outline-offset: 0; border-color: var(--blau); }
+
+.hinweis {
+  font-family: var(--sans); font-size: 0.9rem; line-height: 1.5;
+  background: var(--hellblau-fl); border-left: 3px solid var(--blau); padding: 14px 16px; color: var(--text);
+}
+
+/* ---------- Pagefind-Suche ---------- */
+
+.pagefind-ui {
+  --pagefind-ui-font: var(--sans);
+  --pagefind-ui-primary: var(--blau);
+  --pagefind-ui-text: var(--text);
+  --pagefind-ui-background: #fff;
+  --pagefind-ui-border: #b9b5ab;
+  --pagefind-ui-tag: var(--hellblau-fl);
+  --pagefind-ui-border-radius: 2px;
+}
+.pagefind-ui mark { background: var(--hellblau-fl); color: var(--blau); font-weight: 600; }

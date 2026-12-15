@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+interface Props { ausgabe: CollectionEntry<'ausgaben'> }
+const { ausgabe } = Astro.props;
+const a = ausgabe.data;
+---
+<section class="band" aria-labelledby="band-titel">
+  <div class="wrap innen">
+    <div class="cover-spalte"><Cover ausgabe={ausgabe} breite={360} /></div>
+    <div class="text">
+      <p class="meta hell">Aktuelle Ausgabe · Nr. {a.nummer} · {a.saison}</p>
+      <h2 id="band-titel">{a.titel}</h2>
+      <blockquote>
+        <p>«{a.editorial.zitat}»</p>
+        <footer>{a.editorial.autor}</footer>
+      </blockquote>
+      <div class="knoepfe">
+        <a class="button invers" href="/ausgabe">Zur Ausgabe</a>
+        <a class="button hell-invers" href="/abonnieren">Abonnieren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band { background: var(--blau); color: #fff; margin-top: 72px; margin-bottom: -72px; border-bottom: 1px solid rgba(151, 177, 203, 0.4); }
+  /* Cover hebt sich vom gleichfarbigen Band ab */
+  .cover-spalte :global(.cover), .cover-spalte :global(.cover-bild) { border: 1px solid var(--hellblau); }
+  .innen {
+    display: grid; gap: 32px; padding-top: 56px; padding-bottom: 56px; align-items: center;
+    grid-template-columns: 1fr;
+  }
+  .cover-spalte { max-width: 260px; }
+  @media (min-width: 760px) {
+    .innen { grid-template-columns: 300px 1fr; gap: 64px; }
+    .cover-spalte { max-width: none; }
+  }
+  .hell { color: var(--hellblau); }
+  h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 10px 0 24px; }
+  blockquote { margin: 0 0 32px; border-left: 3px solid var(--hellblau); padding-left: 20px; max-width: 40ch; }
+  blockquote p { font-style: italic; font-size: 1.3rem; line-height: 1.45; margin: 0 0 10px; }
+  blockquote footer { font-family: var(--sans); font-size: 0.85rem; color: var(--hellblau); }
+  .knoepfe { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hell-invers {
+    display: inline-block; font-family: var(--sans); font-weight: 600; font-size: 0.95rem; padding: 12px 22px;
+    color: #fff; border: 1px solid var(--hellblau); text-decoration: none; border-radius: 2px;
+  }
+  .hell-invers:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+</style>

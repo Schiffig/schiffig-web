@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import Datum from '../../components/Datum.astro';
+import { RUBRIKEN } from '../../content.config';
+import { alleArtikel } from '../../lib';
+const artikel = await alleArtikel();
+---
+<Base suchbar={false} titel="Blog" beschreibung="News, Portraits, Kommentare und Reportagen aus der Redaktion von SCHIFFIG.">
+  <div class="wrap">
+    <header class="seitenkopf">
+      <span class="kicker">Blog</span>
+      <h1>Aus der Redaktion</h1>
+      <p class="lead">Zwischen den Ausgaben: aktuelle Nachrichten, Portraits, Kommentare und Reportagen.</p>
+    </header>
+    <div class="filter" role="group" aria-label="Nach Rubrik filtern">
+      <button type="button" aria-pressed="true" data-rubrik="">Alle</button>
+      {RUBRIKEN.map((r) => <button type="button" aria-pressed="false" data-rubrik={r}>{r}</button>)}
+    </div>
+    <ol class="liste">
+      {artikel.map((a) => (
+        <li data-rubrik={a.data.rubrik}>
+          <article class="eintrag">
+            <a href={`/blog/${a.id}`} class="bild" tabindex="-1" aria-hidden="true">
+              <Foto bild={a.data.bild} alt="" breite={480} />
+            </a>
+            <div>
+              <p class="kicker">{a.data.rubrik} <span class="meta">· <Datum datum={a.data.datum} /></span></p>
+              <h2><a href={`/blog/${a.id}`}>{a.data.titel}</a></h2>
+              <p class="kurz">{a.data.teaser}</p>
+              <p class="byline">{a.data.autor}</p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+    <p class="byline rss"><a href="/rss.xml">Blog als RSS-Feed abonnieren</a></p>
+  </div>
+</Base>
+
+<script>
+  // Filter ist reine Verbesserung: ohne JavaScript sind alle Artikel sichtbar.
+  const knoepfe = document.querySelectorAll<HTMLButtonElement>('.filter button');
+  const eintraege = document.querySelectorAll<HTMLElement>('.liste > li');
+  knoepfe.forEach((k) =>
+    k.addEventListener('click', () => {
+      knoepfe.forEach((x) => x.setAttribute('aria-pressed', String(x === k)));
+      const r = k.dataset.rubrik;
+      eintraege.forEach((e) => (e.hidden = !!r && e.dataset.rubrik !== r));
+    }),
+  );
+</script>
+
+<style>
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filter button {
+    font-family: var(--sans); font-size: 0.85rem; font-weight: 500; padding: 8px 14px; cursor: pointer;
+    background: transparent; color: var(--text); border: 1px solid #b9b5ab; border-radius: 2px;
+  }
+  .filter button[aria-pressed='true'] { background: var(--blau); border-color: var(--blau); color: #fff; }
+  .liste { list-style: none; padding: 0; margin: 0; }
+  .eintrag { display: grid; gap: 16px 28px; padding: 28px 0; border-bottom: 1px solid var(--linie); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .eintrag { grid-template-columns: 240px 1fr; } }
+  .eintrag h2 { font-size: 1.55rem; margin: 6px 0 10px; }
+  .eintrag h2 a { text-decoration: none; }
+  .eintrag h2 a:hover { text-decoration: underline; }
+  .kicker .meta { font-weight: 400; }
+  .kurz { color: var(--text-2); }
+  .rss { margin-top: 32px; }
+</style>

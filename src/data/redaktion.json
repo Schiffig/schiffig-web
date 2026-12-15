@@ -1,0 +1,44 @@
+{
+  "personen": [
+    {
+      "id": "thomas-schmid",
+      "name": "Thomas Schmid",
+      "rolle": "Chefredaktor",
+      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "email": "redaktion@schiffig.ch",
+      "reihenfolge": 1
+    },
+    {
+      "id": "heinz-amstad",
+      "name": "Heinz Amstad",
+      "rolle": "Redaktor",
+      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "email": "redaktion@schiffig.ch",
+      "reihenfolge": 2
+    },
+    {
+      "id": "selina-frigerio",
+      "name": "Selina Frigerio",
+      "rolle": "Digital & Community",
+      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "email": "redaktion@schiffig.ch",
+      "reihenfolge": 3
+    },
+    {
+      "id": "thomas-kessler",
+      "name": "Thomas Kessler",
+      "rolle": "Redaktor",
+      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "email": "redaktion@schiffig.ch",
+      "reihenfolge": 4
+    },
+    {
+      "id": "juerg-meister",
+      "name": "Jürg Meister",
+      "rolle": "Lektorat & Historie",
+      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "email": "redaktion@schiffig.ch",
+      "reihenfolge": 5
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+---
+interface Props { datum: Date; class?: string }
+const { datum, class: klasse } = Astro.props;
+const text = datum.toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<time datetime={datum.toISOString().slice(0, 10)} class={klasse}>{text}</time>

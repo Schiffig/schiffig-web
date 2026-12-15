@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { ausgabe: CollectionEntry<'ausgaben'> }
+const { inhalt, nummer } = Astro.props.ausgabe.data;
+---
+<table class="tabelle iv">
+  <caption class="sr-only">Inhaltsverzeichnis SCHIFFIG Nr. {nummer}</caption>
+  <thead>
+    <tr><th class="zahl" scope="col">Seite</th><th scope="col">Rubrik</th><th scope="col">Titel</th><th scope="col">Autor</th></tr>
+  </thead>
+  <tbody>
+    {inhalt.map((z) => (
+      <tr>
+        <td class="zahl">{z.seite}</td>
+        <td class="rubrik">{z.rubrik}</td>
+        <td class="titel">{z.titel}{z.teaser && <span class="teaser">{z.teaser}</span>}</td>
+        <td class="autor">{z.autor}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .iv .rubrik { color: var(--blau); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .iv .autor { color: var(--text-2); }
+  .iv .teaser { display: block; font-size: 0.98rem; color: var(--text-2); margin-top: 4px; }
+  /* Schmal: Rubrik und Autor unter den Titel */
+  @media (max-width: 560px) {
+    .iv thead { display: none; }
+    .iv tr {
+      display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px;
+      grid-template-areas: 's r' 's t' 's a'; border-bottom: 1px solid var(--linie); padding: 14px 0;
+    }
+    .iv td { border: 0; padding: 0; }
+    .iv td.zahl { grid-area: s; }
+    .iv .rubrik { grid-area: r; }
+    .iv td.titel { grid-area: t; margin: 2px 0 4px; }
+    .iv .autor { grid-area: a; font-size: 0.85rem; }
+  }
+</style>

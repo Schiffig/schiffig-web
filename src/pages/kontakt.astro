@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { MEDIADATEN } from '../site';
+---
+<Base titel="Kontakt" beschreibung="Kontakt zur Redaktion, zum Abonnement und zur Werbung von SCHIFFIG. Impressum.">
+  <div class="wrap">
+    <header class="seitenkopf">
+      <span class="kicker">Kontakt</span>
+      <h1>So erreichen Sie uns</h1>
+    </header>
+    <div class="bloecke">
+      <section aria-labelledby="k1">
+        <h2 id="k1">Redaktion</h2>
+        <address>Sekretariat VSD-ASV<br />Bachstrasse 69<br />5436 Würenlos</address>
+        <p><a href="mailto:redaktion@schiffig.ch">redaktion@schiffig.ch</a></p>
+        <p class="byline">Themenvorschläge, Leserbriefe, Fragen zum Inhalt.</p>
+      </section>
+      <section aria-labelledby="k2">
+        <h2 id="k2">Abonnement</h2>
+        <address>Weber Verlag AG<br />Gwattstrasse 144<br />3645 Thun</address>
+        <p><a href="https://www.weberverlag.ch" rel="noopener">weberverlag.ch</a></p>
+        <p class="byline">Bestellungen, Adressänderungen, Rechnungen.</p>
+      </section>
+      <section aria-labelledby="k3">
+        <h2 id="k3">Werbung</h2>
+        <address>[Ansprechperson Inserate]<br />[Adresse]</address>
+        <p><a href={`mailto:${MEDIADATEN.kontakt}`}>{MEDIADATEN.kontakt}</a></p>
+        <p class="byline">Inserate, Mediadaten, Beilagen. <a href="/werben">Mehr</a></p>
+      </section>
+    </div>
+
+    <section id="impressum" class="abschnitt impressum" aria-labelledby="imp">
+      <div class="abschnitt-titel"><h2 id="imp">Impressum</h2></div>
+      <dl>
+        <dt>Titel</dt><dd>SCHIFFIG – Das Schweizer Schiffsmagazin</dd>
+        <dt>Herausgeber</dt><dd>VSD-ASV, USN, SSMV, Schiffs-Agentur</dd>
+        <dt>Produktion &amp; Verlag</dt><dd>Weber Verlag AG, Gwattstrasse 144, 3645 Thun</dd>
+        <dt>Chefredaktion</dt><dd>Thomas Schmid</dd>
+        <dt>Redaktion</dt><dd>Heinz Amstad, Thomas Kessler, Jürg Meister (Lektorat/Historie), Selina Frigerio (Digital/Community)</dd>
+        <dt>Redaktionsadresse</dt><dd>Sekretariat VSD-ASV, Bachstrasse 69, 5436 Würenlos</dd>
+        <dt>Erscheinungsweise</dt><dd>4 × jährlich</dd>
+        <dt>Verantwortlich für die Webseite</dt><dd>[Name, Adresse]</dd>
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .bloecke { display: grid; gap: 0 40px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .bloecke { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .bloecke section { border-top: 3px solid var(--blau); padding: 14px 0 32px; }
+  .bloecke h2 { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+  address { font-style: normal; font-size: 1.15rem; line-height: 1.5; margin-bottom: 12px; }
+  .impressum dl { display: grid; grid-template-columns: 1fr; gap: 2px 32px; margin: 0; max-width: 860px; }
+  @media (min-width: 640px) { .impressum dl { grid-template-columns: 220px 1fr; } }
+  .impressum dt { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); padding-top: 12px; }
+  .impressum dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--linie); }
+  @media (max-width: 639px) { .impressum dd { padding-top: 0; } }
+</style>

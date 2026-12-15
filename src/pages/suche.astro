@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base suchbar={false} titel="Suche" beschreibung="Suche in Ausgaben, Blog und Herausgeber-Seiten von SCHIFFIG.">
+  <Fragment slot="head"><link href="/pagefind/pagefind-ui.css" rel="stylesheet" /></Fragment>
+  <div class="wrap-text">
+    <header class="seitenkopf">
+      <span class="kicker">Suche</span>
+      <h1>Suchen</h1>
+      <p class="lead">In allen Ausgaben, im Blog, in der Debatte und bei den Herausgebern.</p>
+    </header>
+    <div id="suche" data-pagefind-ignore>
+      <noscript><p class="hinweis">Die Suche benötigt JavaScript.</p></noscript>
+    </div>
+  </div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.PagefindUI) {
+        document.getElementById('suche').innerHTML = '<p class="hinweis">Der Suchindex wird beim Build erstellt (npm run build).</p>';
+        return;
+      }
+      const ui = new PagefindUI({
+        element: '#suche', showSubResults: true, showImages: false,
+        translations: { placeholder: 'Suchbegriff eingeben', zero_results: 'Keine Treffer für [SEARCH_TERM]', many_results: '[COUNT] Treffer für [SEARCH_TERM]', one_result: '1 Treffer für [SEARCH_TERM]', load_more: 'Weitere Treffer', clear_search: 'Löschen' },
+      });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+</Base>

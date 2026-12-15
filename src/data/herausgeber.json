@@ -1,0 +1,44 @@
+{
+  "organisationen": [
+    {
+      "id": "vsd-asv",
+      "kurz": "VSD-ASV",
+      "name": "[Offizielle Bezeichnung VSD-ASV]",
+      "text": "[Ein Absatz zur Organisation folgt.]",
+      "url": "#",
+      "reihenfolge": 1
+    },
+    {
+      "id": "usn",
+      "kurz": "USN",
+      "name": "[Offizielle Bezeichnung USN]",
+      "text": "[Ein Absatz zur Organisation folgt.]",
+      "url": "#",
+      "reihenfolge": 2
+    },
+    {
+      "id": "ssmv",
+      "kurz": "SSMV",
+      "name": "[Offizielle Bezeichnung SSMV]",
+      "text": "[Ein Absatz zur Organisation folgt.]",
+      "url": "#",
+      "reihenfolge": 3
+    },
+    {
+      "id": "schiffs-agentur",
+      "kurz": "Schiffs-Agentur",
+      "name": "[Offizielle Bezeichnung Schiffs-Agentur]",
+      "text": "[Ein Absatz zur Organisation folgt.]",
+      "url": "#",
+      "reihenfolge": 4
+    },
+    {
+      "id": "weber-verlag",
+      "kurz": "Weber Verlag",
+      "name": "Weber Verlag AG, Thun",
+      "text": "Produziert SCHIFFIG und betreut die Abonnemente. [Ausführlicher Absatz folgt.]",
+      "url": "https://www.weberverlag.ch",
+      "reihenfolge": 5
+    }
+  ]
+}

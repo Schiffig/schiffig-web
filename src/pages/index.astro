@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Datum from '../components/Datum.astro';
+import AusgabeBand from '../components/AusgabeBand.astro';
+import { alleArtikel, alleAusgaben } from '../lib';
+
+const artikel = await alleArtikel();
+const lead = artikel.find((a) => a.data.lead) ?? artikel[0];
+const weitere = artikel.filter((a) => a.id !== lead?.id).slice(0, 3);
+const [aktuell] = await alleAusgaben();
+const debatten = (await getCollection('debatte', ({ data }) => data.status === 'offen')).slice(0, 3);
+---
+<Base suchbar={false}>
+  <div class="wrap">
+    {lead && (
+      <article class="lead">
+        <a href={`/blog/${lead.id}`} class="lead-bild" tabindex="-1" aria-hidden="true">
+          <Foto bild={lead.data.bild} alt={lead.data.bildAlt} breite={1100} eager />
+        </a>
+        <div class="lead-text">
+          <p class="kicker">{lead.data.rubrik}</p>
+          <h1><a href={`/blog/${lead.id}`}>{lead.data.titel}</a></h1>
+          <p class="teaser">{lead.data.teaser}</p>
+          <p class="byline">{lead.data.autor} · <Datum datum={lead.data.datum} /></p>
+          {lead.data.bildLegende && <p class="legende">{lead.data.bildLegende}</p>}
+        </div>
+      </article>
+    )}
+
+    <section class="abschnitt" aria-labelledby="neu">
+      <div class="abschnitt-titel"><h2 id="neu">Neu im Blog</h2><a href="/blog">Alle Artikel</a></div>
+      <div class="dreier">
+        {weitere.map((a) => (
+          <article class="karte">
+            <Foto bild={a.data.bild} alt={a.data.bildAlt} breite={600} />
+            <p class="kicker">{a.data.rubrik}</p>
+            <h3><a href={`/blog/${a.id}`}>{a.data.titel}</a></h3>
+            <p class="kurz">{a.data.teaser}</p>
+            <p class="byline">{a.data.autor} · <Datum datum={a.data.datum} /></p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {debatten.length > 0 && (
+      <section class="abschnitt" aria-labelledby="deb">
+        <div class="abschnitt-titel"><h2 id="deb">Zur Debatte</h2><a href="/debatte">Alle Fragen</a></div>
+        <ol class="fragen">
+          {debatten.map((d) => (
+            <li>
+              <a href={`/debatte/${d.id}`}>{d.data.frage}</a>
+              <span class="byline">{d.data.beitraege.length} {d.data.beitraege.length === 1 ? 'Beitrag' : 'Beiträge'}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+  </div>
+
+  {aktuell && <AusgabeBand ausgabe={aktuell} />}
+</Base>
+
+<style>
+  .lead { display: grid; gap: 24px; padding-top: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) {
+    .lead { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .lead-text { border-top: 3px solid var(--blau); padding-top: 14px; }
+  }
+  .lead h1 { font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: -0.01em; margin: 8px 0 16px; }
+  .lead h1 a, .karte h3 a { color: var(--blau); text-decoration: none; }
+  .lead h1 a:hover, .karte h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .teaser { font-size: 1.2rem; color: var(--text); }
+  .lead-bild { display: block; text-decoration: none; }
+  .legende { font-family: var(--sans); font-size: 0.8rem; color: var(--text-2); margin-top: 20px; }
+
+  .dreier { display: grid; gap: 36px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .dreier { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+  .karte .kicker { margin-top: 14px; margin-bottom: 6px; }
+  .karte h3 { font-size: 1.4rem; margin-bottom: 10px; }
+  .kurz { font-size: 1.02rem; color: var(--text-2); }
+
+  .fragen { list-style: none; padding: 0; margin: 0; counter-reset: f; }
+  .fragen li {
+    counter-increment: f; display: grid; grid-template-columns: 2.2rem 1fr; gap: 4px 12px;
+    padding: 16px 0; border-bottom: 1px solid var(--linie);
+  }
+  .fragen li::before {
+    content: counter(f); grid-row: span 2; font-family: var(--serif); font-size: 1.7rem; color: var(--hellblau); line-height: 1;
+  }
+  .fragen a { font-size: 1.3rem; font-weight: 600; text-decoration: none; line-height: 1.3; }
+  .fragen a:hover { text-decoration: underline; }
+</style>

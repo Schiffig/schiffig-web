@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import { NAV, NAV_SERVICE, SITE } from '../site';
+const herausgeber = (await getCollection('herausgeber')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+const newsletterAction = import.meta.env.PUBLIC_NEWSLETTER_ACTION;
+---
+<footer class="fuss" data-pagefind-ignore>
+  <div class="wrap raster">
+    <section class="newsletter" aria-labelledby="nl-titel">
+      <h2 id="nl-titel">Newsletter</h2>
+      <p>Einmal pro Ausgabe: was im neuen Heft steht und welche Fragen gerade debattiert werden.</p>
+      <form method="post" action={newsletterAction || undefined} data-aktiv={newsletterAction ? 'ja' : 'nein'}>
+        <label for="nl-mail">E-Mail-Adresse</label>
+        <div class="zeile">
+          <input id="nl-mail" name="EMAIL" type="email" autocomplete="email" required />
+          <button class="button invers" type="submit">Anmelden</button>
+        </div>
+        <p class="klein">Abmeldung jederzeit möglich. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+        {!newsletterAction && <p class="klein" role="note">Die Anmeldung wird mit dem Start des Newsletters freigeschaltet.</p>}
+      </form>
+    </section>
+
+    <nav aria-label="Magazin">
+      <h2>Magazin</h2>
+      <ul>{NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Service im Fuss">
+      <h2>Service</h2>
+      <ul>
+        {NAV_SERVICE.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/rss.xml">RSS-Feed</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Herausgeber</h2>
+      <ul>{herausgeber.map((h) => <li><a href={`/herausgeber#${h.id}`}>{h.data.kurz}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="wrap unten">
+    <span>© {new Date().getFullYear()} {SITE.name} – {SITE.untertitel}</span>
+    <span><a href="/kontakt#impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script>
+  // Ohne konfigurierten Anbieter: kein Versand, nur Hinweis.
+  const form = document.querySelector<HTMLFormElement>('.newsletter form[data-aktiv="nein"]');
+  form?.addEventListener('submit', (e) => e.preventDefault());
+</script>
+
+<style>
+  .fuss { background: var(--blau); color: #e9eff5; font-family: var(--sans); font-size: 0.92rem; margin-top: 0; }
+  .fuss a { color: #fff; text-decoration: none; }
+  .fuss a:hover { text-decoration: underline; }
+  .raster {
+    display: grid; gap: 40px; padding-top: 56px; padding-bottom: 40px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .newsletter { grid-column: 1 / -1; }
+  @media (min-width: 720px) { .raster { grid-template-columns: 1fr 1fr 1fr; } }
+  @media (min-width: 1040px) { .raster { grid-template-columns: 2fr 1fr 1fr 1fr; } .newsletter { grid-column: auto; } }
+  h2 {
+    color: var(--hellblau); font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 14px; font-weight: 600;
+  }
+  .newsletter h2 { font-family: var(--serif); font-size: 1.5rem; letter-spacing: 0; text-transform: none; color: #fff; }
+  .newsletter p { color: #c9d6e3; max-width: 44ch; }
+  .newsletter label { color: #fff; }
+  .zeile { display: flex; gap: 8px; flex-wrap: wrap; }
+  .zeile input { flex: 1 1 220px; border-color: var(--papier); }
+  .klein { font-size: 0.8rem; margin-top: 10px; }
+  .klein a { text-decoration: underline; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  ul a { display: inline-block; padding: 4px 0; }
+  .unten {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    border-top: 1px solid rgba(151, 177, 203, 0.4); padding-top: 18px; padding-bottom: 28px;
+    color: #c9d6e3; font-size: 0.82rem;
+  }
+</style>

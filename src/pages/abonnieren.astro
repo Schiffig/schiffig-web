@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { ABOS } from '../site';
+---
+<Base titel="Abonnieren" beschreibung="SCHIFFIG abonnieren: Einzelausgabe CHF 15, Jahres-Abo Schweiz CHF 45, Jahres-Abo Ausland CHF 60.">
+  <div class="wrap">
+    <header class="seitenkopf">
+      <span class="kicker">Abonnieren</span>
+      <h1>SCHIFFIG lesen</h1>
+      <p class="lead">Vier Ausgaben pro Jahr. Bestellung und Versand über die Weber Verlag AG.</p>
+    </header>
+    <ul class="pakete">
+      {ABOS.map((a) => (
+        <li>
+          <h2>{a.name}</h2>
+          <p class="preis"><span class="chf">CHF</span> {a.preis}.–<span class="einheit"> {a.einheit}</span></p>
+          <p>{a.text}</p>
+          <a class="button" href={a.url} rel="noopener">Bestellen<span class="sr-only">: {a.name}</span> bei Weber Verlag</a>
+        </li>
+      ))}
+    </ul>
+    <p class="hinweis mitglieder">
+      <strong>Mitglied einer Trägerorganisation?</strong> Für Mitglieder von VSD-ASV, USN, SSMV und Schiffs-Agentur ist SCHIFFIG
+      Teil der Vereinsleistung. Ein zusätzliches Abo ist nicht nötig. <a href="/herausgeber">Zu den Herausgebern</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .pakete { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .pakete { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .pakete li { border-top: 3px solid var(--blau); background: #fff; padding: 24px; display: flex; flex-direction: column; gap: 4px; outline: 1px solid var(--linie); outline-offset: -1px; }
+  .pakete h2 { font-size: 1.4rem; }
+  .preis { font-size: 2.6rem; font-weight: 700; color: var(--blau); margin: 12px 0 8px; line-height: 1; font-variant-numeric: lining-nums; }
+  .chf { font-family: var(--sans); font-size: 0.9rem; font-weight: 600; vertical-align: 0.9em; }
+  .einheit { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--text-2); }
+  .pakete .button { margin-top: auto; align-self: flex-start; }
+  .mitglieder { margin-top: 40px; max-width: 760px; }
+</style>

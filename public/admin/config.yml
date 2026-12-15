@@ -1,0 +1,133 @@
+# Decap CMS – Redaktionsoberfläche unter /admin
+# Anmeldung über GitHub. Schreibrechte im Repository = Rollen:
+#   Admin (Chefredaktor): Admin-Rechte im Repo
+#   Redaktor: Schreibrechte, darf publizieren
+#   Autor: schreibt Entwürfe, Publikation nach Review
+backend:
+  name: github
+  repo: szrag/schiffig-web # anpassen, falls das Repository anders heisst
+  branch: main
+  # base_url: https://<oauth-proxy>   # für Netlify/Cloudflare: OAuth-Proxy, siehe README
+
+publish_mode: editorial_workflow # Entwurf → Zur Prüfung → Bereit → Publiziert
+locale: de
+
+media_folder: src/assets/uploads
+public_folder: ../../assets/uploads
+
+collections:
+  - name: ausgaben
+    label: Ausgaben
+    label_singular: Ausgabe
+    folder: src/content/ausgaben
+    create: true
+    slug: "ausgabe-{{fields.nummer}}"
+    identifier_field: titel
+    summary: "Nr. {{nummer}} · {{saison}} · {{titel}}"
+    sortable_fields: [nummer, erschienen]
+    fields:
+      - { name: nummer, label: Nummer, widget: number, value_type: int }
+      - { name: titel, label: Titelthema, widget: string }
+      - { name: erschienen, label: Erscheinungsdatum, widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
+      - { name: saison, label: "Saison (z.B. Frühling 2027)", widget: string }
+      - { name: cover, label: Cover, widget: image, required: false }
+      - { name: coverAlt, label: "Cover – Bildbeschreibung", widget: string, required: false }
+      - name: editorial
+        label: Editorial
+        widget: object
+        fields:
+          - { name: zitat, label: Zitat, widget: text }
+          - { name: autor, label: Autor, widget: string, default: Chefredaktion }
+      - name: inhalt
+        label: Inhaltsverzeichnis
+        widget: list
+        summary: "S. {{fields.seite}} · {{fields.rubrik}} · {{fields.titel}}"
+        fields:
+          - { name: seite, label: Seite, widget: number, value_type: int }
+          - { name: rubrik, label: Rubrik, widget: string }
+          - { name: titel, label: Titel, widget: string }
+          - { name: autor, label: Autor, widget: string }
+          - { name: teaser, label: "Teaser (optional, erscheint im Archiv)", widget: text, required: false }
+      - { name: bestellUrl, label: "Bestell-Link Weber Verlag", widget: string, required: false }
+      - { name: entwurf, label: "Entwurf (nicht anzeigen)", widget: boolean, default: false }
+      - { name: body, label: Beschreibung, widget: markdown, required: false }
+
+  - name: blog
+    label: Blog
+    label_singular: Artikel
+    folder: src/content/blog
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    identifier_field: titel
+    summary: "{{datum | date('DD.MM.YYYY')}} · {{rubrik}} · {{titel}}"
+    sortable_fields: [datum, titel]
+    fields:
+      - { name: titel, label: Titel, widget: string }
+      - { name: teaser, label: Teaser, widget: text }
+      - { name: rubrik, label: Rubrik, widget: select, options: [News, Portrait, Kommentar, Reportage] }
+      - { name: datum, label: Datum, widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
+      - { name: autor, label: Autor, widget: string }
+      - { name: bild, label: Bild, widget: image, required: false }
+      - { name: bildAlt, label: "Bildbeschreibung (für Screenreader)", widget: string, required: false }
+      - { name: bildLegende, label: "Legende / Bildnachweis", widget: string, required: false }
+      - { name: lead, label: "Lead-Story auf der Startseite", widget: boolean, default: false }
+      - { name: entwurf, label: "Entwurf (nicht anzeigen)", widget: boolean, default: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: debatte
+    label: Debatte
+    label_singular: Frage
+    folder: src/content/debatte
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    identifier_field: frage
+    summary: "{{status}} · {{frage}}"
+    fields:
+      - { name: frage, label: Frage, widget: string }
+      - { name: einleitung, label: Einleitung, widget: text }
+      - { name: eroeffnet, label: Eröffnet am, widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
+      - { name: status, label: Status, widget: select, options: [offen, geschlossen], default: offen }
+      - name: beitraege
+        label: Freigegebene Beiträge
+        widget: list
+        required: false
+        summary: "{{fields.name}}: {{fields.text}}"
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: ort, label: Ort, widget: string, required: false }
+          - { name: datum, label: Datum, widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
+          - { name: text, label: Beitrag, widget: text, pattern: ['^[\s\S]{50,}$', 'Mindestens 50 Zeichen'] }
+
+  - name: stammdaten
+    label: Redaktion & Herausgeber
+    files:
+      - name: redaktion
+        label: Redaktion
+        file: src/data/redaktion.json
+        fields:
+          - name: personen
+            label: Personen
+            widget: list
+            summary: "{{fields.name}} – {{fields.rolle}}"
+            fields:
+              - { name: id, label: "Kürzel (für Link)", widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: rolle, label: Rolle, widget: string }
+              - { name: bio, label: Bio, widget: text }
+              - { name: email, label: E-Mail, widget: string }
+              - { name: reihenfolge, label: Reihenfolge, widget: number, value_type: int }
+      - name: herausgeber
+        label: Herausgeber
+        file: src/data/herausgeber.json
+        fields:
+          - name: organisationen
+            label: Organisationen
+            widget: list
+            summary: "{{fields.kurz}}"
+            fields:
+              - { name: id, label: "Kürzel (für Link)", widget: string }
+              - { name: kurz, label: Kurzname, widget: string }
+              - { name: name, label: Offizielle Bezeichnung, widget: string }
+              - { name: text, label: Beschreibung, widget: text }
+              - { name: url, label: Webseite, widget: string }
+              - { name: reihenfolge, label: Reihenfolge, widget: number, value_type: int }
