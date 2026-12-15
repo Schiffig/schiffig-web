@@ -52,8 +52,8 @@ const beitraege = [...d.beitraege].sort((a, b) => a.datum.valueOf() - b.datum.va
               <div><label for="ort">Ort</label><input id="ort" name="ort" type="text" autocomplete="address-level2" /></div>
             </div>
             <div>
-              <label for="text">Beitrag <span class="byline">(mindestens 50 Zeichen)</span></label>
-              <textarea id="text" name="text" minlength="50" required aria-describedby="zaehler"></textarea>
+              <label for="text">Beitrag <span class="byline">(50 bis 2000 Zeichen)</span></label>
+              <textarea id="text" name="text" minlength="50" maxlength="2000" required aria-describedby="zaehler"></textarea>
               <p id="zaehler" class="byline" aria-live="polite">0 / 50 Zeichen</p>
             </div>
             <!-- Honeypot gegen Spam: für Menschen unsichtbar -->
@@ -94,7 +94,7 @@ const beitraege = [...d.beitraege].sort((a, b) => a.datum.valueOf() - b.datum.va
   .lead { font-size: 1.2rem; color: var(--text-2); }
   .beitraege { list-style: none; padding: 0; margin: 12px 0 0; }
   .beitraege li { padding: 20px 0; border-bottom: 1px solid var(--linie); }
-  .beitraege li p:last-child { margin: 8px 0 0; }
+  .beitraege li p:last-child { margin: 8px 0 0; white-space: pre-line; }
   .leer { color: var(--text-2); }
   .schreiben { margin-top: 48px; }
   .schreiben h2 { font-size: 1.5rem; margin-bottom: 16px; }

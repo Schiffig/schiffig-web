@@ -80,9 +80,15 @@ Auch Blog-Beiträge zu Heftartikeln sind gekürzte Fassungen, nicht der ganze He
 ### Debatte führen
 - **Frage öffnen:** *Debatte* → *Neue Frage*, Status «offen»
 - **Frage schliessen:** Status auf «geschlossen» setzen. Die Debatte bleibt lesbar
-- **Beiträge freigeben:** Eingesandte Beiträge landen in Netlify unter *Forms → debatte*
-  (und per Mail, wenn dort eine Benachrichtigung eingerichtet ist). Abo-Nummer prüfen,
-  dann den Beitrag im CMS bei der Debatte unter *Freigegebene Beiträge* eintragen
+- **Beiträge freigeben:** Zu jedem eingesandten Beitrag kommt eine Mail an die Redaktion mit
+  Abo-Nummer und Knopf **«Beitrag freigeben»**. Abo-Nummer prüfen, Knopf klicken, auf der
+  Bestätigungsseite «Jetzt veröffentlichen» – nach 1–2 Minuten ist der Beitrag online.
+  Nicht freigeben = Mail ignorieren. Beiträge lassen sich im CMS unter *Freigegebene Beiträge*
+  auch nachträglich bearbeiten oder löschen.
+- Technik dazu: `netlify/functions/submission-created.mjs` (Mail via Brevo) und
+  `netlify/functions/freigeben.mjs` (schreibt in `src/content/debatte/`). Umgebungsvariablen in
+  Netlify: `BREVO_API_KEY`, `FREIGABE_SECRET`, `MAIL_AN`, `MAIL_VON`, `GITHUB_TOKEN`
+  (Fine-grained Token, nur Repository schiffig-web, Recht «Contents: Read and write»)
 
 ### Rollen
 | Rolle | Rechte im GitHub-Repository |
