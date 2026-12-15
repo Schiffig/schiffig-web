@@ -7,7 +7,7 @@ import { ABOS, MITGLIEDSCHAFTEN, ABO_ADRESSE } from '../site';
     <header class="seitenkopf">
       <span class="kicker">Abonnieren</span>
       <h1>SCHIFFIG lesen</h1>
-      <p class="lead">Vier Ausgaben pro Jahr. Bestellung und Versand über die Weber Verlag AG.</p>
+      <p class="lead">Vier Ausgaben pro Jahr. Abos und Einzelhefte bestellt ihr im Shop der Weber Verlag AG, dort läuft auch der Versand.</p>
     </header>
     <ul class="pakete">
       {ABOS.map((a) => (
@@ -15,7 +15,7 @@ import { ABOS, MITGLIEDSCHAFTEN, ABO_ADRESSE } from '../site';
           <h2>{a.name}</h2>
           <p class="preis"><span class="chf">CHF</span> {a.preis}.–<span class="einheit"> {a.einheit}</span></p>
           <p>{a.text}</p>
-          <a class="button" href={a.url}>Bestellen<span class="sr-only">: {a.name}</span></a>
+          <a class="button" href={a.url} rel="noopener">Beim Weber Verlag bestellen<span class="sr-only">: {a.name}</span></a>
         </li>
       ))}
     </ul>

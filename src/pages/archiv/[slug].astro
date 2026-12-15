@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { ABO_SHOP } from '../../site';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import Inhaltsverzeichnis from '../../components/Inhaltsverzeichnis.astro';
@@ -35,7 +36,7 @@ const pdf = frei && a.volltext ? `/volltexte/${a.volltext.split('/').pop()}` : u
         {pdf ? (
           <a class="button" href={pdf} download>Ganze Ausgabe lesen (PDF)</a>
         ) : (
-          <a class="button hell" href={a.bestellUrl ?? '/abonnieren'}>Ausgabe bestellen</a>
+          <a class="button hell" href={a.bestellUrl ?? ABO_SHOP}>Ausgabe bestellen</a>
         )}
         {!frei && (
           <p class="byline hinweis">Die ganze Ausgabe gibt es im Heft. Online frei lesbar ab <Datum datum={freigabeDatum(a.erschienen)} />.</p>

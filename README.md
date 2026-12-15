@@ -54,7 +54,7 @@ Nach dem Publizieren ist die Seite nach ca. 1 Minute online.
 4. Editorial-Zitat eintragen
 5. Inhaltsverzeichnis: pro Artikel Seite, Rubrik, Titel, Autor. Für Artikel, die im Archiv
    angeteasert werden sollen, zusätzlich einen Teaser
-6. Bestell-Link zu Weber Verlag einfügen
+6. Bestell-Link: leer lassen = SCHIFFIG-Seite im Weber-Shop. Nur ausfüllen, wenn es eine eigene Produktseite für das Heft gibt
 7. Optional: PDF der ganzen Ausgabe hochladen (siehe unten)
 8. Speichern → *Zur Prüfung* → Chefredaktion publiziert
 
@@ -137,7 +137,6 @@ OneDrive (Web-PDFs, Impressum, Preisliste 11/2026). Noch offen:
 - Inhaltsverzeichnisse der älteren Ausgaben: aus den PDFs übernommen, Rubrik-Zuordnung bitte
   kurz prüfen; bei 1/2024 und 1/2025 sind einige Themen ohne Seitenzahl aufgeführt
 - Portraitfotos der Redaktion, Webseiten von VSD-ASV und USN
-- Bestell-Link Weber Verlag (zurzeit E-Mail an schiffig@weberverlag.ch)
 - Datenschutzerklärung juristisch prüfen
 - Blog-Artikel und Debatten sind noch **Beispielinhalte**
 
