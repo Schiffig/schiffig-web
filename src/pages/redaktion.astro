@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import Seekarte from '../components/Seekarte.astro';
 const team = (await getCollection('redaktion')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 ---
@@ -9,12 +10,18 @@ const team = (await getCollection('redaktion')).sort((a, b) => a.data.reihenfolg
     <header class="seitenkopf">
       <span class="kicker">Redaktion</span>
       <h1>Wer SCHIFFIG macht</h1>
-      <p class="lead">Fünf Menschen, eine Leidenschaft für die Schweizer Schifffahrt.</p>
+      <p class="lead">Ein kleines Team, eine Leidenschaft für die Schweizer Schifffahrt.</p>
     </header>
     <ul class="team">
       {team.map((p) => (
         <li id={p.id}>
-          <div class="portrait"><Seekarte seed={p.id} variante="hell" verhaeltnis={0.8} label={false} /></div>
+          <div class="portrait">
+            {p.data.foto ? (
+              <Image src={p.data.foto} alt={`Porträt ${p.data.name}`} widths={[160, 320]} sizes="160px" />
+            ) : (
+              <Seekarte seed={p.id} variante="hell" verhaeltnis={0.8} label={false} />
+            )}
+          </div>
           <div>
             <p class="kicker">{p.data.rolle}</p>
             <h2>{p.data.name}</h2>
@@ -32,7 +39,8 @@ const team = (await getCollection('redaktion')).sort((a, b) => a.data.reihenfolg
   @media (min-width: 860px) { .team { grid-template-columns: 1fr 1fr; } }
   .team li { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--linie); }
   @media (min-width: 560px) { .team li { grid-template-columns: 160px 1fr; gap: 28px; } }
-  .portrait :global(svg) { width: 100%; display: block; }
+  .portrait :global(svg), .portrait :global(img) { width: 100%; height: auto; display: block; }
+  .portrait :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
   h2 { font-size: 2rem; font-weight: 560; margin: 6px 0 10px; }
   .bio { font-size: 1.05rem; }
 </style>

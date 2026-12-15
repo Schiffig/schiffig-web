@@ -71,12 +71,13 @@ const debatte = defineCollection({
 
 const redaktion = defineCollection({
   loader: file('./src/data/redaktion.json', { parser: (t) => JSON.parse(t).personen }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     name: z.string(),
     rolle: z.string(),
     bio: z.string(),
     email: z.string(),
     reihenfolge: z.number(),
+    foto: image().optional(), // Porträt; ohne Foto erscheint eine Seekarten-Grafik
   }),
 });
 

@@ -14,7 +14,8 @@
       "rolle": "Redaktion",
       "bio": "Seit der Erstausgabe dabei. Viele Titelbilder von SCHIFFIG stammen von ihm – und er hat im Editorial von Nr. 2/2024 erklärt, woher der Name kommt.",
       "email": "redaktion@schiffig.ch",
-      "reihenfolge": 2
+      "reihenfolge": 2,
+      "foto": "../assets/redaktion/heinz-amstad.jpg"
     },
     {
       "id": "selina-frigerio",
@@ -22,13 +23,14 @@
       "rolle": "Redaktion · Digitaler Auftritt",
       "bio": "Entwickelt den digitalen Auftritt von SCHIFFIG und betreut Social Media. Seit 2022 bei der Schifffahrtsgesellschaft Züri-Rhy.",
       "email": "redaktion@schiffig.ch",
-      "reihenfolge": 3
+      "reihenfolge": 3,
+      "foto": "../assets/redaktion/selina-frigerio.jpg"
     },
     {
       "id": "thomas-kessler",
       "name": "Thomas Kessler",
       "rolle": "Redaktion",
-      "bio": "Präsident des Schweizerischen Schiffs-Modell-Verbands SSMV und seit 2025 in der Redaktion. Bringt die Sicht des Modellbaus ins Heft.",
+      "bio": "Präsident des Schweizer Schiffs-Modell-Verbands SSMV und seit 2025 in der Redaktion. Bringt die Sicht des Modellbaus ins Heft.",
       "email": "redaktion@schiffig.ch",
       "reihenfolge": 4
     },
@@ -38,7 +40,8 @@
       "rolle": "Lektorat",
       "bio": "Verantwortet Lektorat und Korrektorat und schreibt als Autor über Schifffahrtsgeschichte und Technik – zuletzt über DS Uri und 200 Jahre Dampfschifffahrt auf dem Comersee.",
       "email": "redaktion@schiffig.ch",
-      "reihenfolge": 5
+      "reihenfolge": 5,
+      "foto": "../assets/redaktion/juerg-meister.jpg"
     },
     {
       "id": "ellin-anderegg",
@@ -54,7 +57,8 @@
       "rolle": "Produktion · Weber Verlag",
       "bio": "Betreut die Produktion des Hefts bei der Weber Verlag AG in Thun.",
       "email": "redaktion@schiffig.ch",
-      "reihenfolge": 7
+      "reihenfolge": 7,
+      "foto": "../assets/redaktion/erina-zbinden.jpg"
     }
   ]
 }

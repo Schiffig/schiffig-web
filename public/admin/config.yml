@@ -116,6 +116,7 @@ collections:
               - { name: rolle, label: Rolle, widget: string }
               - { name: bio, label: Bio, widget: text }
               - { name: email, label: E-Mail, widget: string }
+              - { name: foto, label: "Porträtfoto (nur mit Einverständnis der Person)", widget: image, required: false, media_folder: /src/assets/redaktion, public_folder: ../assets/redaktion }
               - { name: reihenfolge, label: Reihenfolge, widget: number, value_type: int }
       - name: herausgeber
         label: Herausgeber
