@@ -6,6 +6,4 @@ datum: 2026-11-24
 autor: "Redaktion SCHIFFIG"
 ---
 
-*Beispielinhalt – wird von der Redaktion ersetzt.*
-
 Text der Reportage.

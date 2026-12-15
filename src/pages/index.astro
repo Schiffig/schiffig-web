@@ -3,92 +3,181 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import Datum from '../components/Datum.astro';
+import Cover from '../components/Cover.astro';
 import AusgabeBand from '../components/AusgabeBand.astro';
 import { alleArtikel, alleAusgaben } from '../lib';
 
 const artikel = await alleArtikel();
 const lead = artikel.find((a) => a.data.lead) ?? artikel[0];
-const weitere = artikel.filter((a) => a.id !== lead?.id).slice(0, 3);
-const [aktuell] = await alleAusgaben();
-const debatten = (await getCollection('debatte', ({ data }) => data.status === 'offen')).slice(0, 3);
+const [haupt, ...neben] = artikel.filter((a) => a.id !== lead?.id).slice(0, 4);
+const ausgaben = await alleAusgaben();
+const [aktuell, ...frueher] = ausgaben;
+const debatten = (await getCollection('debatte', ({ data }) => data.status === 'offen'))
+  .sort((a, b) => b.data.eroeffnet.valueOf() - a.data.eroeffnet.valueOf()).slice(0, 3);
+const [debHaupt, ...debWeitere] = debatten;
+const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
 ---
 <Base suchbar={false}>
   <div class="wrap">
     {lead && (
       <article class="lead">
         <a href={`/blog/${lead.id}`} class="lead-bild" tabindex="-1" aria-hidden="true">
-          <Foto bild={lead.data.bild} alt={lead.data.bildAlt} breite={1100} eager />
+          <Foto bild={lead.data.bild} alt={lead.data.bildAlt} seed={lead.id} breite={1100} eager verhaeltnis={4 / 3} zoom />
         </a>
         <div class="lead-text">
-          <p class="kicker">{lead.data.rubrik}</p>
+          <p class="kicker strich">{lead.data.rubrik}</p>
           <h1><a href={`/blog/${lead.id}`}>{lead.data.titel}</a></h1>
-          <p class="teaser">{lead.data.teaser}</p>
-          <p class="byline">{lead.data.autor} · <Datum datum={lead.data.datum} /></p>
-          {lead.data.bildLegende && <p class="legende">{lead.data.bildLegende}</p>}
+          <p class="deck">{lead.data.teaser}</p>
+          <p class="byline"><strong>{lead.data.autor}</strong> · <Datum datum={lead.data.datum} /></p>
+          <a class="weiter" href={`/blog/${lead.id}`}>Weiterlesen<span class="sr-only">: {lead.data.titel}</span></a>
         </div>
       </article>
     )}
 
     <section class="abschnitt" aria-labelledby="neu">
       <div class="abschnitt-titel"><h2 id="neu">Neu im Blog</h2><a href="/blog">Alle Artikel</a></div>
-      <div class="dreier">
-        {weitere.map((a) => (
-          <article class="karte">
-            <Foto bild={a.data.bild} alt={a.data.bildAlt} breite={600} />
-            <p class="kicker">{a.data.rubrik}</p>
-            <h3><a href={`/blog/${a.id}`}>{a.data.titel}</a></h3>
-            <p class="kurz">{a.data.teaser}</p>
-            <p class="byline">{a.data.autor} · <Datum datum={a.data.datum} /></p>
+      <div class="blog-raster">
+        {haupt && (
+          <article class="haupt">
+            <a href={`/blog/${haupt.id}`} tabindex="-1" aria-hidden="true">
+              <Foto bild={haupt.data.bild} alt="" seed={haupt.id} breite={800} variante="papier" zoom />
+            </a>
+            <p class="kicker strich">{haupt.data.rubrik}</p>
+            <h3><a href={`/blog/${haupt.id}`}>{haupt.data.titel}</a></h3>
+            <p class="deck">{haupt.data.teaser}</p>
+            <p class="byline"><strong>{haupt.data.autor}</strong> · <Datum datum={haupt.data.datum} /></p>
           </article>
-        ))}
-      </div>
-    </section>
-
-    {debatten.length > 0 && (
-      <section class="abschnitt" aria-labelledby="deb">
-        <div class="abschnitt-titel"><h2 id="deb">Zur Debatte</h2><a href="/debatte">Alle Fragen</a></div>
-        <ol class="fragen">
-          {debatten.map((d) => (
+        )}
+        <ol class="neben">
+          {neben.map((a, i) => (
             <li>
-              <a href={`/debatte/${d.id}`}>{d.data.frage}</a>
-              <span class="byline">{d.data.beitraege.length} {d.data.beitraege.length === 1 ? 'Beitrag' : 'Beiträge'}</span>
+              <span class="nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <article>
+                <p class="kicker">{a.data.rubrik}</p>
+                <h3><a href={`/blog/${a.id}`}>{a.data.titel}</a></h3>
+                <p class="kurz">{a.data.teaser}</p>
+                <p class="byline"><Datum datum={a.data.datum} /></p>
+              </article>
             </li>
           ))}
         </ol>
-      </section>
-    )}
+      </div>
+    </section>
   </div>
 
+  {debHaupt && (
+    <section class="debatte" aria-labelledby="deb">
+      <div class="wrap deb-innen">
+        <div class="deb-kopf">
+          <h2 id="deb" class="kicker">Zur Debatte</h2>
+          <p class="byline">Jeden Monat stellt die Redaktion Fragen. Sie diskutieren mit.</p>
+        </div>
+        <div class="deb-haupt">
+          <p class="frage"><a href={`/debatte/${debHaupt.id}`}>{debHaupt.data.frage}</a></p>
+          <p class="byline">{n(debHaupt.data.beitraege.length)} · seit <Datum datum={debHaupt.data.eroeffnet} /></p>
+          <a class="button" href={`/debatte/${debHaupt.id}`}>Mitdiskutieren</a>
+        </div>
+        {debWeitere.length > 0 && (
+          <ul class="deb-weitere">
+            {debWeitere.map((d) => (
+              <li>
+                <a href={`/debatte/${d.id}`}>{d.data.frage}</a>
+                <span class="byline">{n(d.data.beitraege.length)}</span>
+              </li>
+            ))}
+            <li><a class="weiter" href="/debatte">Alle Fragen</a></li>
+          </ul>
+        )}
+      </div>
+    </section>
+  )}
+
   {aktuell && <AusgabeBand ausgabe={aktuell} />}
+
+  {frueher.length > 0 && (
+    <div class="wrap">
+      <section class="abschnitt" aria-labelledby="arch">
+        <div class="abschnitt-titel"><h2 id="arch">Aus dem Archiv</h2><a href="/archiv">Alle {ausgaben.length} Ausgaben</a></div>
+        <ul class="archiv-leiste">
+          {frueher.slice(0, 5).map((a) => (
+            <li>
+              <a href={`/archiv/${a.data.nummer}`}>
+                <Cover ausgabe={a} breite={240} />
+                <span class="meta">Nr. {a.data.nummer} · {a.data.saison}</span>
+                <span class="a-titel">{a.data.titel}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )}
 </Base>
 
 <style>
-  .lead { display: grid; gap: 24px; padding-top: 40px; grid-template-columns: 1fr; }
-  @media (min-width: 900px) {
-    .lead { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-    .lead-text { border-top: 3px solid var(--blau); padding-top: 14px; }
+  /* Lead: Bild gross, Textkarte überlappt */
+  .lead { display: grid; grid-template-columns: 1fr; padding-top: clamp(28px, 4vw, 48px); }
+  .lead h1 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); font-weight: 560; letter-spacing: -0.028em; line-height: 1.0; margin: 14px 0 18px; }
+  .lead h1 a, .haupt h3 a, .neben h3 a { color: var(--blau); text-decoration: none; }
+  .lead h1 a:hover, .haupt h3 a:hover, .neben h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .lead .deck { font-size: clamp(1.15rem, 1.6vw, 1.35rem); }
+  .lead-text { padding-top: 22px; }
+  .lead-bild { display: block; }
+  @media (min-width: 960px) {
+    .lead { grid-template-columns: repeat(12, 1fr); align-items: end; }
+    .lead-bild { grid-column: 1 / 9; grid-row: 1; }
+    .lead-text {
+      grid-column: 7 / 13; grid-row: 1; background: var(--papier); position: relative;
+      padding: 36px 0 4px 40px; margin-bottom: -1px; border-top: 4px solid var(--blau);
+    }
   }
-  .lead h1 { font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: -0.01em; margin: 8px 0 16px; }
-  .lead h1 a, .karte h3 a { color: var(--blau); text-decoration: none; }
-  .lead h1 a:hover, .karte h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .teaser { font-size: 1.2rem; color: var(--text); }
-  .lead-bild { display: block; text-decoration: none; }
-  .legende { font-family: var(--sans); font-size: 0.8rem; color: var(--text-2); margin-top: 20px; }
 
-  .dreier { display: grid; gap: 36px; grid-template-columns: 1fr; }
-  @media (min-width: 720px) { .dreier { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
-  .karte .kicker { margin-top: 14px; margin-bottom: 6px; }
-  .karte h3 { font-size: 1.4rem; margin-bottom: 10px; }
-  .kurz { font-size: 1.02rem; color: var(--text-2); }
+  /* Blog: ein Hauptartikel, daneben nummerierte Liste mit Spaltenlinie */
+  .blog-raster { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) {
+    .blog-raster { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; }
+    .haupt { padding-right: 40px; border-right: 1px solid var(--linie); }
+    .neben { padding-left: 40px; }
+  }
+  .haupt .kicker { margin-top: 20px; }
+  .haupt h3 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); margin: 10px 0 12px; font-weight: 560; }
+  .haupt .deck { font-size: 1.12rem; }
+  .neben { list-style: none; margin: 0; padding: 0; }
+  .neben li { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--linie); }
+  .neben li:first-child { padding-top: 0; }
+  .neben li:last-child { border-bottom: 0; }
+  @media (max-width: 600px) { .neben li { grid-template-columns: 44px 1fr; } .nr { font-size: 2rem; } }
+  @media (max-width: 699px) { .archiv-leiste li:nth-child(5) { display: none; } }
+  .nr { font-family: var(--serif); font-size: 2.6rem; font-weight: 300; color: #5f7f9e; line-height: 0.9; font-variant-numeric: lining-nums; }
+  .neben h3 { font-size: 1.4rem; margin: 6px 0 8px; font-weight: 600; }
+  .kurz { font-size: 1rem; color: var(--text-2); margin-bottom: 8px; }
 
-  .fragen { list-style: none; padding: 0; margin: 0; counter-reset: f; }
-  .fragen li {
-    counter-increment: f; display: grid; grid-template-columns: 2.2rem 1fr; gap: 4px 12px;
-    padding: 16px 0; border-bottom: 1px solid var(--linie);
+  /* Debatte: grosses Zitat */
+  .debatte { background: var(--papier-2); margin-top: clamp(64px, 8vw, 112px); border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); }
+  .deb-innen { display: grid; gap: 28px; padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); grid-template-columns: 1fr; }
+  @media (min-width: 960px) {
+    .deb-innen { grid-template-columns: 220px minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
   }
-  .fragen li::before {
-    content: counter(f); grid-row: span 2; font-family: var(--serif); font-size: 1.7rem; color: var(--hellblau); line-height: 1;
-  }
-  .fragen a { font-size: 1.3rem; font-weight: 600; text-decoration: none; line-height: 1.3; }
-  .fragen a:hover { text-decoration: underline; }
+  .deb-kopf .kicker { font-size: 0.74rem; margin-bottom: 10px; }
+  .frage { font-size: clamp(1.9rem, 3.8vw, 3.1rem); font-style: italic; font-weight: 420; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 18px; text-wrap: balance; }
+  .frage a { color: var(--blau); text-decoration: none; }
+  .frage a::before { content: '«'; }
+  .frage a::after { content: '»'; }
+  .frage a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .deb-haupt .button { margin-top: 8px; }
+  .deb-weitere { list-style: none; margin: 0; padding: 0; }
+  .deb-weitere li { padding: 16px 0; border-top: 1px solid var(--linie); display: grid; gap: 4px; }
+  .deb-weitere a:not(.weiter) { font-size: 1.15rem; font-weight: 600; text-decoration: none; line-height: 1.3; }
+  .deb-weitere a:not(.weiter):hover { text-decoration: underline; }
+
+  /* Archiv-Leiste */
+  .archiv-leiste { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 700px) { .archiv-leiste { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .archiv-leiste { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .archiv-leiste a { display: grid; gap: 6px; text-decoration: none; color: var(--text); }
+  .archiv-leiste a > :first-child { transition: transform 0.25s; }
+  .archiv-leiste a:hover > :first-child { transform: translateY(-4px); }
+  .archiv-leiste .meta { margin-top: 10px; }
+  .a-titel { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--blau); line-height: 1.2; }
+  .archiv-leiste a:hover .a-titel { text-decoration: underline; }
 </style>

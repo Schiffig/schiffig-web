@@ -22,10 +22,10 @@ const { Content } = await render(eintrag);
     <header class="wrap-text kopf">
       <p class="kicker"><a href="/blog">Blog</a> · {a.rubrik}</p>
       <h1>{a.titel}</h1>
-      <p class="lead">{a.teaser}</p>
-      <p class="byline">Von {a.autor} · <Datum datum={a.datum} /></p>
+      <p class="lead deck">{a.teaser}</p>
+      <p class="byline">Von <strong>{a.autor}</strong> · <Datum datum={a.datum} /></p>
     </header>
-    <div class="wrap bild"><Foto bild={a.bild} alt={a.bildAlt} legende={a.bildLegende} breite={1240} eager verhaeltnis="16 / 9" /></div>
+    <div class="wrap bild"><Foto bild={a.bild} alt={a.bildAlt} legende={a.bildLegende} seed={eintrag.id} breite={1240} eager verhaeltnis={16 / 9} /></div>
     <div class="wrap-text fliesstext"><Content /></div>
   </article>
 </Base>
@@ -33,7 +33,10 @@ const { Content } = await render(eintrag);
 <style>
   .kopf { padding-top: 48px; padding-bottom: 32px; }
   .kopf .kicker a { text-decoration: none; }
-  h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: -0.01em; margin: 10px 0 18px; }
-  .lead { font-size: 1.3rem; line-height: 1.5; color: var(--text-2); }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 560; letter-spacing: -0.028em; line-height: 1.02; margin: 16px 0 22px; }
+  .lead { font-size: clamp(1.2rem, 2vw, 1.45rem); }
+  .kopf { text-align: center; }
+  .kopf h1, .kopf .lead { margin-left: auto; margin-right: auto; }
+  .bild { max-width: 1100px; }
   .bild { max-width: 1000px; margin-bottom: 40px; }
 </style>

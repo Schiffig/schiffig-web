@@ -99,7 +99,7 @@ keine Cookies. Darum kein Cookie-Banner nötig. Einzige externe Ressource: Decap
 Deutsch ist Standard. FR und EN sind in `astro.config.mjs` vorbereitet (`/fr`, `/en`), Seiten folgen.
 
 ### Qualität (Lighthouse, lokal gemessen)
-Performance 98–99 · Accessibility 100 · Best Practices 100 · SEO 100
+Performance 91–95 · Accessibility 100 · Best Practices 100 · SEO 100 (mit gzip, wie beim Hosting)
 
 ---
 

@@ -1,14 +1,26 @@
 ---
-/** Artikelbild mit Legende. Ohne Bild: ruhiger Platzhalter. */
+/** Artikelbild mit Legende. Ohne Bild: Seekarten-Grafik als Platzhalter. */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { bild?: ImageMetadata; alt?: string; legende?: string; breite?: number; eager?: boolean; verhaeltnis?: string }
-const { bild, alt = '', legende, breite = 1200, eager = false, verhaeltnis } = Astro.props;
-const stil = verhaeltnis ? `aspect-ratio:${verhaeltnis}` : undefined;
+import Seekarte from './Seekarte.astro';
+interface Props {
+  bild?: ImageMetadata;
+  alt?: string;
+  legende?: string;
+  seed: string;
+  breite?: number;
+  eager?: boolean;
+  verhaeltnis?: number;
+  variante?: 'hell' | 'dunkel' | 'papier';
+  zoom?: boolean;
+}
+const { bild, alt = '', legende, seed, breite = 1200, eager = false, verhaeltnis = 3 / 2, variante = 'hell', zoom = false } = Astro.props;
 ---
 <figure class="foto">
-  {bild
-    ? <Image src={bild} alt={alt} width={breite} loading={eager ? 'eager' : 'lazy'} style={stil} />
-    : <div class="flaeche" style={stil} role="img" aria-label="Foto folgt">Foto folgt</div>}
+  <div class={zoom ? 'zoom' : undefined}>
+    {bild
+      ? <Image src={bild} alt={alt} width={breite} loading={eager ? 'eager' : 'lazy'} style={`aspect-ratio:${verhaeltnis}`} />
+      : <Seekarte seed={seed} verhaeltnis={verhaeltnis} variante={variante} />}
+  </div>
   {legende && <figcaption>{legende}</figcaption>}
 </figure>

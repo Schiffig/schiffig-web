@@ -1,10 +1,9 @@
 ---
-import '@fontsource/source-serif-4/latin-400.css';
-import '@fontsource/source-serif-4/latin-400-italic.css';
-import '@fontsource/source-serif-4/latin-600.css';
-import '@fontsource/source-serif-4/latin-700.css';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/inter/opsz.css';
 import '../styles/global.css';
+import serifFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../site';
@@ -30,6 +29,7 @@ const ogBild = new URL(bild, Astro.site);
     <title>{vollerTitel}</title>
     <meta name="description" content={beschreibung} />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="SCHIFFIG Blog" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />

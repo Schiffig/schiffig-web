@@ -6,6 +6,4 @@ datum: 2026-09-15
 autor: "Redaktion SCHIFFIG"
 ---
 
-*Beispielinhalt – wird von der Redaktion ersetzt.*
-
 Die neue Ausgabe ist ab sofort bei den Mitgliedern und Abonnentinnen. [Zur Ausgabe](/ausgabe).

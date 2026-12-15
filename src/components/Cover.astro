@@ -1,42 +1,61 @@
 ---
-/** Cover einer Ausgabe. Ohne hochgeladenes Bild: typografischer Platzhalter im SCHIFFIG-Stil. */
+/** Cover einer Ausgabe. Ohne hochgeladenes Bild: typografisches Cover im SCHIFFIG-Stil,
+    Farbe wechselt von Ausgabe zu Ausgabe. */
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-interface Props { ausgabe: CollectionEntry<'ausgaben'>; breite?: number; eager?: boolean }
-const { ausgabe, breite = 400, eager = false } = Astro.props;
+import Seekarte from './Seekarte.astro';
+interface Props { ausgabe: CollectionEntry<'ausgaben'>; breite?: number; eager?: boolean; schatten?: boolean }
+const { ausgabe, breite = 400, eager = false, schatten = true } = Astro.props;
 const a = ausgabe.data;
+const varianten = ['dunkel', 'hell', 'papier'] as const;
+const variante = varianten[(a.nummer - 1) % 3];
 ---
 {a.cover ? (
-  <Image src={a.cover} alt={a.coverAlt ?? `Cover SCHIFFIG Nr. ${a.nummer}`} width={breite} class="cover-bild"
-    loading={eager ? 'eager' : 'lazy'} />
+  <Image src={a.cover} alt={a.coverAlt ?? `Cover SCHIFFIG Nr. ${a.nummer}`} width={breite}
+    class:list={['cover-bild', { schatten }]} loading={eager ? 'eager' : 'lazy'} />
 ) : (
-  <div class="cover" data-pagefind-ignore="all" role="img" aria-label={`Cover SCHIFFIG Nr. ${a.nummer}, ${a.saison}: ${a.titel}`}>
-    <span class="c-logo">SCHIFFIG</span>
-    <span class="c-unter">Das Schweizer Schiffsmagazin</span>
-    <span class="c-foto">Coverfoto folgt</span>
+  <div class:list={['cover', `v-${variante}`, { schatten }]} data-pagefind-ignore="all" role="img"
+    aria-label={`Cover SCHIFFIG Nr. ${a.nummer}, ${a.saison}: ${a.titel}`}>
+    <div class="c-kopf">
+      <span class="c-logo">SCHIFFIG</span>
+      <span class="c-leiste"><span>Das Schweizer Schiffsmagazin</span><span>Nr. {a.nummer} · {a.saison}</span></span>
+    </div>
+    <Seekarte seed={`cover-${a.nummer}`} variante={variante === 'hell' ? 'mittel' : variante}
+      verhaeltnis={0.95} label={false} class="c-karte" />
     <span class="c-titel">{a.titel}</span>
-    <span class="c-nr">Nr. {a.nummer} · {a.saison}</span>
   </div>
 )}
 
 <style>
-  .cover, .cover-bild {
-    aspect-ratio: 210 / 297; width: 100%;
-    border: 1px solid rgba(6, 61, 100, 0.25);
-  }
+  .cover, .cover-bild { aspect-ratio: 210 / 297; width: 100%; }
   .cover-bild { object-fit: cover; }
+  .schatten { box-shadow: 0 1px 2px rgba(3, 37, 61, 0.18), 0 12px 28px -12px rgba(3, 37, 61, 0.45); }
   .cover {
-    background: var(--blau); color: #fff; container-type: inline-size;
-    display: grid; grid-template-rows: auto auto 1fr auto auto; padding: 7% 7% 6%; gap: 2%;
+    container-type: inline-size; overflow: hidden;
+    display: grid; grid-template-rows: auto 1fr auto;
     font-family: var(--serif);
   }
-  .c-logo { font-weight: 700; letter-spacing: 0.12em; font-size: 15cqi; line-height: 1; text-align: center; }
-  .c-unter { font-family: var(--sans); font-size: 3.6cqi; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hellblau); text-align: center; }
-  .c-foto {
-    margin: 5% 0; background: rgba(151, 177, 203, 0.18); border: 1px solid rgba(151, 177, 203, 0.4);
-    display: grid; place-items: center; font-family: var(--sans); font-size: 3.4cqi; letter-spacing: 0.08em;
-    text-transform: uppercase; color: #dbe6f0;
+  .v-dunkel { background: var(--blau); color: #fff; --akzent: var(--hellblau); }
+  .v-hell { background: var(--hellblau); color: var(--blau-tief); --akzent: var(--blau); }
+  .v-papier { background: var(--papier-2); color: var(--blau); --akzent: var(--blau); }
+  .c-kopf { padding: 6% 6% 3%; }
+  .c-logo {
+    display: block; font-weight: 750; font-size: 21.5cqi; line-height: 0.85; letter-spacing: -0.01em;
+    font-variation-settings: 'opsz' 60; text-align: center;
   }
-  .c-titel { font-size: 8.5cqi; line-height: 1.1; font-weight: 600; }
-  .c-nr { font-family: var(--sans); font-size: 3.6cqi; color: var(--hellblau); }
+  .c-leiste {
+    display: flex; justify-content: space-between; gap: 4%;
+    margin-top: 4%; padding-top: 2.5%; border-top: 1px solid var(--akzent);
+    font-family: var(--sans); font-size: 2.9cqi; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+  }
+  /* Kleine Cover (Archiv): ohne Kleingedrucktes */
+  @container (max-width: 300px) { .c-leiste { display: none; } }
+  .cover :global(.c-karte) { width: 100%; height: 100%; display: block; }
+  .c-titel {
+    padding: 5% 6% 7%; font-size: 9cqi; line-height: 1.02; font-weight: 600; letter-spacing: -0.015em;
+    font-variation-settings: 'opsz' 48;
+  }
+  .v-dunkel .c-titel { background: var(--blau); }
+  .v-hell .c-titel { background: var(--hellblau); }
+  .v-papier .c-titel { background: var(--papier-2); }
 </style>

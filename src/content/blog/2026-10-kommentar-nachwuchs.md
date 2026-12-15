@@ -6,6 +6,4 @@ datum: 2026-10-28
 autor: "Redaktion SCHIFFIG"
 ---
 
-*Beispielinhalt – wird von der Redaktion ersetzt.*
-
 Text des Kommentars.

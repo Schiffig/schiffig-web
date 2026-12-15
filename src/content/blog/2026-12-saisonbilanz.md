@@ -8,8 +8,6 @@ bildLegende: "Foto folgt – Legende und Bildnachweis"
 lead: true
 ---
 
-*Beispielinhalt – wird von der Redaktion ersetzt.*
-
 Eine Reportage beginnt mit einem starken ersten Absatz. Hier steht der Einstieg in die Geschichte: ein Ort, ein Moment, ein Mensch.
 
 ## Zwischentitel
