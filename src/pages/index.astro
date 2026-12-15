@@ -10,7 +10,7 @@ import { alleArtikel, alleAusgaben } from '../lib';
 const ausgaben = await alleAusgaben();
 const [aktuell, ...frueher] = ausgaben;
 const a = aktuell?.data;
-const imHeft = a ? a.inhalt.filter((z) => z.rubrik !== 'Editorial').slice(0, 6) : [];
+const imHeft = a ? a.inhalt.filter((z) => z.autor || z.teaser).slice(0, 6) : [];
 
 const artikel = await alleArtikel();
 const lead = artikel.find((x) => x.data.lead) ?? artikel[0];
@@ -24,13 +24,13 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
 <Base suchbar={false} kopfDunkel>
   {aktuell && a && (
     <section class="held" aria-labelledby="held-titel">
-      <div class="held-karte" aria-hidden="true"><Seekarte seed="held" variante="dunkel" verhaeltnis={1.9} label={false} dichte={0.6} /></div>
+      <div class="held-karte" aria-hidden="true"><Seekarte seed="held" variante="dunkel" verhaeltnis={1.9} label={false} dichte={0.4} /></div>
       <div class="wrap held-innen">
         <div class="held-text">
           <p class="kicker hell">Die aktuelle Ausgabe · {a.saison}</p>
-          <p class="nummer" aria-hidden="true"><span class="no">Nº</span>{a.nummer}</p>
+          <p class="nummer" aria-hidden="true"><span class="no">Nº</span>{a.heft}<span class="jahr">/{a.jahr}</span></p>
           <h1 id="held-titel">{a.titel}</h1>
-          <p class="zitat">«{a.editorial.zitat}»</p>
+          <p class="zitat">«{a.editorial.zitat}»<span class="zitat-autor">{a.editorial.autor}</span></p>
           <div class="knoepfe">
             <a class="button invers" href="/ausgabe">Ausgabe ansehen</a>
             <a class="button rand" href="/abonnieren">Abonnieren</a>
@@ -53,7 +53,7 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
               <span class="t-seite">S. {z.seite}</span>
               <span class="t-rubrik">{z.rubrik}</span>
               <span class="t-titel">{z.titel}</span>
-              <span class="t-autor">{z.autor}</span>
+              <span class="t-autor">{z.autor ?? ''}</span>
             </a>
           </li>
         ))}
@@ -115,9 +115,9 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
       <ul class="leiste" tabindex="0" aria-label="Frühere Ausgaben, seitlich scrollbar">
         {frueher.map((x) => (
           <li>
-            <a href={`/archiv/${x.data.nummer}`}>
+            <a href={`/archiv/${x.data.slug}`}>
               <Cover ausgabe={x} breite={300} />
-              <span class="meta">Nº {x.data.nummer} · {x.data.saison}</span>
+              <span class="meta">Nº {x.data.label} · {x.data.saison}</span>
               <span class="l-titel">{x.data.titel}</span>
             </a>
           </li>
@@ -139,12 +139,14 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
   @media (min-width: 900px) { .held-innen { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 72px; padding-bottom: 56px; } }
   .hell { color: var(--hellblau); }
   .nummer {
-    margin: 8px 0 0; font-family: var(--serif); font-weight: 200; color: var(--hellblau);
-    font-size: clamp(7rem, 19vw, 15rem); line-height: 0.8; letter-spacing: -0.05em; font-variation-settings: 'opsz' 60;
+    margin: 8px 0 0; font-family: var(--titel); font-weight: 700; color: var(--hellblau);
+    font-size: clamp(7rem, 19vw, 15rem); line-height: 0.8; letter-spacing: -0.05em;
   }
-  .no { font-size: 0.28em; font-style: italic; font-weight: 400; letter-spacing: 0; margin-right: 0.12em; vertical-align: 0.95em; }
+  .jahr { font-size: 0.3em; letter-spacing: -0.02em; margin-left: 0.05em; color: #fff; }
+  .zitat-autor { display: block; font-style: normal; font-family: var(--sans); font-size: 0.8rem; color: var(--hellblau); margin-top: 10px; }
+  .no { font-size: 0.28em; font-weight: 400; letter-spacing: 0; margin-right: 0.12em; vertical-align: 0.95em; }
   h1 {
-    color: #fff; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 520; letter-spacing: -0.03em; line-height: 0.98;
+    color: #fff; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 0.98;
     margin: 24px 0 24px; max-width: 13ch;
   }
   .zitat { font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; color: #dbe6f0; max-width: 40ch; margin-bottom: 32px; }
@@ -168,7 +170,7 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
   .toc a:hover .t-titel { color: var(--blau); }
   .t-seite { font-family: var(--sans); font-size: 0.84rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
   .t-rubrik { font-family: var(--sans); font-size: 0.7rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blau); }
-  .t-titel { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 450; letter-spacing: -0.02em; line-height: 1.1; }
+  .t-titel { font-family: var(--titel); font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
   .t-autor { font-family: var(--sans); font-size: 0.84rem; color: var(--text-2); padding-right: 8px; }
   @media (max-width: 720px) {
     .toc a { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
@@ -223,6 +225,6 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
   .leiste a > :first-child { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .leiste a:hover > :first-child { transform: translateY(-6px) rotate(-1deg); }
   .leiste .meta { margin-top: 12px; }
-  .l-titel { font-family: var(--serif); font-size: 1.15rem; font-weight: 550; color: var(--blau); line-height: 1.2; }
+  .l-titel { font-family: var(--titel); font-size: 1.05rem; font-weight: 650; color: var(--blau); line-height: 1.2; }
   .leiste:focus-visible { outline-offset: -3px; }
 </style>

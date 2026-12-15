@@ -8,26 +8,32 @@ export const RUBRIKEN = ['News', 'Portrait', 'Kommentar', 'Reportage'] as const;
 const ausgaben = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/ausgaben' }),
   schema: ({ image }) =>
-    z.object({
-      nummer: z.number().int().positive(),
-      titel: z.string(),
-      erschienen: z.coerce.date(),
-      saison: z.string(), // z.B. «Frühling 2026»
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
-      editorial: z.object({ zitat: z.string(), autor: z.string() }),
-      inhalt: z.array(
-        z.object({
-          seite: z.number().int(),
-          rubrik: z.string(),
-          titel: z.string(),
-          autor: z.string(),
-          teaser: z.string().optional(),
-        }),
-      ),
-      bestellUrl: z.string().url().optional(),
-      entwurf: z.boolean().default(false),
-    }),
+    z
+      .object({
+        nummer: z.number().int().positive(), // fortlaufend seit 1/2024, nur für die Sortierung
+        heft: z.number().int().min(1).max(4), // Heft im Jahrgang
+        jahr: z.number().int(),
+        titel: z.string(), // Hauptthema
+        erschienen: z.coerce.date(),
+        saison: z.string(), // z.B. «Dezember 2026»
+        coverZeile: z.string().optional(), // Themenzeile auf dem Titelblatt
+        cover: image().optional(), // Titelfoto (ohne Schriftzug)
+        coverAlt: z.string().optional(),
+        coverLegende: z.string().optional(),
+        editorial: z.object({ titel: z.string().optional(), zitat: z.string(), autor: z.string() }),
+        inhalt: z.array(
+          z.object({
+            seite: z.number().int().optional(),
+            rubrik: z.string().optional(),
+            titel: z.string(),
+            autor: z.string().optional(),
+            teaser: z.string().optional(),
+          }),
+        ),
+        bestellUrl: z.string().url().optional(),
+        entwurf: z.boolean().default(false),
+      })
+      .transform((d) => ({ ...d, label: `${d.heft}/${d.jahr}`, slug: `${d.jahr}-${d.heft}` })),
 });
 
 /** Blog-Artikel. Eine Datei pro Artikel in src/content/blog/. */

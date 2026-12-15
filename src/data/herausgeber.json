@@ -3,40 +3,40 @@
     {
       "id": "vsd-asv",
       "kurz": "VSD-ASV",
-      "name": "[Offizielle Bezeichnung VSD-ASV]",
-      "text": "[Ein Absatz zur Organisation folgt.]",
+      "name": "Vereinigung Schweizer Dampfbootfreunde",
+      "text": "Seit über vierzig Jahren der Verein der Dampfboot-Freundinnen und -Freunde in der Schweiz. Sein Vereinsorgan «Das Dampfboot» ging 2024 in SCHIFFIG auf. Die Vereinigung organisiert Dampfboottreffen – 2027 das Internationale Dampfboottreffen in Zug (21.–27. Juni). Sekretariat: Bachstrasse 69, 5436 Würenlos.",
       "url": "#",
       "reihenfolge": 1
     },
     {
-      "id": "usn",
-      "kurz": "USN",
-      "name": "[Offizielle Bezeichnung USN]",
-      "text": "[Ein Absatz zur Organisation folgt.]",
-      "url": "#",
+      "id": "ig-sa",
+      "kurz": "IG Schiffs-Agentur",
+      "name": "IG Schiffs-Agentur, Zug",
+      "text": "Vermittelt Schiffsfahrten und Charter auf Schweizer Gewässern und hat SCHIFFIG von Anfang an fachlich und finanziell mitgetragen. Chamerstrasse 34, 6300 Zug.",
+      "url": "https://www.schiffs-agentur.ch",
       "reihenfolge": 2
     },
     {
-      "id": "ssmv",
-      "kurz": "SSMV",
-      "name": "[Offizielle Bezeichnung SSMV]",
-      "text": "[Ein Absatz zur Organisation folgt.]",
+      "id": "usn",
+      "kurz": "USN",
+      "name": "Union Swiss Nautic",
+      "text": "Der Verband der rund 150 Schifffahrts- und Wassertaxiunternehmen, die nicht eidgenössisch konzessioniert sind. Die USN vertritt ihre Interessen gegenüber dem Bundesamt für Verkehr und den kantonalen Schifffahrtsämtern und fördert die gewerbliche Personenschifffahrt auf Schweizer Seen und Flüssen.",
       "url": "#",
       "reihenfolge": 3
     },
     {
-      "id": "schiffs-agentur",
-      "kurz": "Schiffs-Agentur",
-      "name": "[Offizielle Bezeichnung Schiffs-Agentur]",
-      "text": "[Ein Absatz zur Organisation folgt.]",
-      "url": "#",
+      "id": "ssmv",
+      "kurz": "SSMV",
+      "name": "Schweizerischer Schiffs-Modell-Verband",
+      "text": "Seit Ausgabe 1/2025 Mit-Herausgeber. Der Verband bringt den Schiffsmodellbau ins Heft: Modelle, Veranstaltungen, Technik und die Menschen dahinter.",
+      "url": "https://www.ssmv.ch",
       "reihenfolge": 4
     },
     {
       "id": "weber-verlag",
       "kurz": "Weber Verlag",
       "name": "Weber Verlag AG, Thun",
-      "text": "Produziert SCHIFFIG und betreut die Abonnemente. [Ausführlicher Absatz folgt.]",
+      "text": "Verantwortet Produktion, Vertrieb und Abo-Verwaltung von SCHIFFIG und verlegt Bücher über die Schifffahrt auf Schweizer Seen. Gwattstrasse 144, 3645 Thun.",
       "url": "https://www.weberverlag.ch",
       "reihenfolge": 5
     }

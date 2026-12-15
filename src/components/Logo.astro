@@ -1,0 +1,16 @@
+---
+/** Der SCHIFFIG-Schriftzug (Vektor, nachgezeichnet aus der Originaldatei).
+    Als CSS-Maske eingebunden: eine einzige, gecachte Datei – Farbe = currentColor. */
+import logoUrl from '../assets/marke/schiffig.svg?url';
+interface Props { class?: string; titel?: string; dekorativ?: boolean }
+const { class: klasse, titel = 'SCHIFFIG', dekorativ = false } = Astro.props;
+---
+<span class:list={['wortmarke', klasse]} style={`--logo: url(${logoUrl})`}
+  {...(dekorativ ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': titel })}></span>
+
+<style>
+  .wortmarke {
+    display: block; width: 100%; aspect-ratio: 3113 / 479; background: currentColor;
+    -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+  }
+</style>

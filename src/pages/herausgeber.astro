@@ -18,7 +18,7 @@ const orgs = (await getCollection('herausgeber')).sort((a, b) => a.data.reihenfo
           <p>{o.data.text}</p>
           {o.data.url !== '#'
             ? <a class="byline" href={o.data.url} rel="noopener">Zur Webseite von {o.data.kurz} ↗</a>
-            : <span class="byline">[Link zur Webseite folgt]</span>}
+            : null}
         </section>
       ))}
     </div>

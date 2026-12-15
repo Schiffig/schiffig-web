@@ -9,7 +9,7 @@ import { alleAusgaben } from '../../lib';
 export async function getStaticPaths() {
   const ausgaben = await alleAusgaben();
   return ausgaben.map((ausgabe, i) => ({
-    params: { nummer: String(ausgabe.data.nummer) },
+    params: { slug: ausgabe.data.slug },
     props: { ausgabe, neuer: ausgaben[i - 1], aelter: ausgaben[i + 1] },
   }));
 }
@@ -18,21 +18,22 @@ const a = ausgabe.data;
 const { Content } = await render(ausgabe);
 const teaser = a.inhalt.filter((z) => z.teaser);
 ---
-<Base titel={`Nr. ${a.nummer} · ${a.titel}`} beschreibung={`SCHIFFIG Nr. ${a.nummer}, ${a.saison}: ${a.titel}`}>
+<Base titel={`Nr. ${a.label} · ${a.titel}`} beschreibung={`SCHIFFIG Nr. ${a.label}, ${a.saison}: ${a.coverZeile ?? a.titel}`} bild={a.cover?.src}>
   <div class="wrap">
     <p class="zurueck byline"><a href="/archiv">← Archiv</a></p>
     <header class="seitenkopf">
-      <span class="kicker">Nr. {a.nummer} · {a.saison}</span>
+      <span class="kicker">Nr. {a.label} · {a.saison}</span>
       <h1>{a.titel}</h1>
       <p class="byline">Erschienen am <Datum datum={a.erschienen} /></p>
     </header>
     <div class="ausgabe">
       <div class="links">
         <Cover ausgabe={ausgabe} breite={520} eager />
+        {a.coverLegende && <p class="byline legende"><strong>Titelbild</strong> {a.coverLegende}</p>}
         <a class="button hell" href={a.bestellUrl ?? '/abonnieren'}>Ausgabe bestellen</a>
       </div>
       <div>
-        <blockquote class="editorial"><p>«{a.editorial.zitat}»</p><footer>{a.editorial.autor}</footer></blockquote>
+        <blockquote class="editorial">{a.editorial.titel && <p class="kicker">Editorial · {a.editorial.titel}</p>}<p>«{a.editorial.zitat}»</p><footer>{a.editorial.autor}</footer></blockquote>
         <div class="fliesstext"><Content /></div>
         {teaser.map((z) => (
           <article class="teaser-block">
@@ -47,8 +48,8 @@ const teaser = a.inhalt.filter((z) => z.teaser);
       </div>
     </div>
     <nav class="blaettern" aria-label="Weitere Ausgaben">
-      {aelter ? <a href={`/archiv/${aelter.data.nummer}`}>← Nr. {aelter.data.nummer}</a> : <span />}
-      {neuer && <a href={`/archiv/${neuer.data.nummer}`}>Nr. {neuer.data.nummer} →</a>}
+      {aelter ? <a href={`/archiv/${aelter.data.slug}`}>← Nr. {aelter.data.label}</a> : <span />}
+      {neuer && <a href={`/archiv/${neuer.data.slug}`}>Nr. {neuer.data.label} →</a>}
     </nav>
   </div>
 </Base>
@@ -61,6 +62,8 @@ const teaser = a.inhalt.filter((z) => z.teaser);
   .links .button { justify-self: start; }
   @media (min-width: 900px) { .ausgabe { grid-template-columns: 320px 1fr; gap: 64px; } }
   .editorial { margin: 0 0 24px; }
+  .editorial .kicker { font-style: normal; font-size: 0.75rem; }
+  .legende { margin: 0; }
   .editorial p { font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blau); margin-bottom: 8px; }
   .editorial footer { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); }
   .teaser-block { border-top: 1px solid var(--linie); padding-top: 20px; margin-top: 24px; }

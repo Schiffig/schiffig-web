@@ -6,6 +6,8 @@ export default defineConfig({
   site: 'https://schiffig.ch',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
+  // CSS direkt ins HTML: spart eine Runde bis zum ersten Bild
+  build: { inlineStylesheets: 'always' },
   // Deutsch ist Standard. FR und EN folgen später unter /fr und /en.
   i18n: {
     defaultLocale: 'de',

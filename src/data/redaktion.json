@@ -3,42 +3,58 @@
     {
       "id": "thomas-schmid",
       "name": "Thomas Schmid",
-      "rolle": "Chefredaktor",
-      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "rolle": "Redaktion",
+      "bio": "Seit der Erstausgabe im April 2024 in der Redaktion. Schrieb das Editorial zur ersten Nummer und schreibt über Dampfschiffe im In- und Ausland.",
       "email": "redaktion@schiffig.ch",
       "reihenfolge": 1
     },
     {
       "id": "heinz-amstad",
       "name": "Heinz Amstad",
-      "rolle": "Redaktor",
-      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "rolle": "Redaktion",
+      "bio": "Seit der Erstausgabe dabei. Viele Titelbilder von SCHIFFIG stammen von ihm – und er hat im Editorial von Nr. 2/2024 erklärt, woher der Name kommt.",
       "email": "redaktion@schiffig.ch",
       "reihenfolge": 2
     },
     {
       "id": "selina-frigerio",
       "name": "Selina Frigerio",
-      "rolle": "Digital & Community",
-      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "rolle": "Redaktion · Digitaler Auftritt",
+      "bio": "Entwickelt den digitalen Auftritt von SCHIFFIG und betreut Social Media. Seit 2022 bei der Schifffahrtsgesellschaft Züri-Rhy.",
       "email": "redaktion@schiffig.ch",
       "reihenfolge": 3
     },
     {
       "id": "thomas-kessler",
       "name": "Thomas Kessler",
-      "rolle": "Redaktor",
-      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "rolle": "Redaktion",
+      "bio": "Präsident des Schweizerischen Schiffs-Modell-Verbands SSMV und seit 2025 in der Redaktion. Bringt die Sicht des Modellbaus ins Heft.",
       "email": "redaktion@schiffig.ch",
       "reihenfolge": 4
     },
     {
       "id": "juerg-meister",
       "name": "Jürg Meister",
-      "rolle": "Lektorat & Historie",
-      "bio": "[Ein Absatz Bio folgt von der Redaktion.]",
+      "rolle": "Lektorat",
+      "bio": "Verantwortet Lektorat und Korrektorat und schreibt als Autor über Schifffahrtsgeschichte und Technik – zuletzt über DS Uri und 200 Jahre Dampfschifffahrt auf dem Comersee.",
       "email": "redaktion@schiffig.ch",
       "reihenfolge": 5
+    },
+    {
+      "id": "ellin-anderegg",
+      "name": "Ellin Anderegg",
+      "rolle": "Gestaltung",
+      "bio": "Gestaltet SCHIFFIG seit der zweiten Ausgabe, auf der Grundlage des Konzepts von Christen Visuelle Kommunikation, Zug.",
+      "email": "redaktion@schiffig.ch",
+      "reihenfolge": 6
+    },
+    {
+      "id": "erina-zbinden",
+      "name": "Erina Zbinden",
+      "rolle": "Produktion · Weber Verlag",
+      "bio": "Betreut die Produktion des Hefts bei der Weber Verlag AG in Thun.",
+      "email": "redaktion@schiffig.ch",
+      "reihenfolge": 7
     }
   ]
 }

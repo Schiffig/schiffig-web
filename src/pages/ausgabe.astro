@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
 import Inhaltsverzeichnis from '../components/Inhaltsverzeichnis.astro';
@@ -6,13 +7,16 @@ import Datum from '../components/Datum.astro';
 import { alleAusgaben } from '../lib';
 const [aktuell] = await alleAusgaben();
 const a = aktuell.data;
+const { Content } = await render(aktuell);
+const teaser = a.inhalt.filter((z) => z.teaser);
 ---
-<Base titel={`Aktuelle Ausgabe: Nr. ${a.nummer}`} beschreibung={`SCHIFFIG Nr. ${a.nummer}, ${a.saison}: ${a.titel}`}>
+<Base titel={`Aktuelle Ausgabe: Nr. ${a.label}`} beschreibung={`SCHIFFIG Nr. ${a.label}, ${a.saison}: ${a.coverZeile ?? a.titel}`} bild={a.cover?.src}>
   <div class="wrap">
     <header class="seitenkopf">
-      <span class="kicker">Aktuelle Ausgabe · Nr. {a.nummer} · {a.saison}</span>
+      <span class="kicker">Aktuelle Ausgabe · Nr. {a.label} · {a.saison}</span>
       <h1>{a.titel}</h1>
       <blockquote class="editorial">
+        {a.editorial.titel && <p class="kicker">Editorial · {a.editorial.titel}</p>}
         <p>«{a.editorial.zitat}»</p>
         <footer>{a.editorial.autor}</footer>
       </blockquote>
@@ -20,6 +24,7 @@ const a = aktuell.data;
     <div class="ausgabe">
       <div class="links">
         <Cover ausgabe={aktuell} breite={520} eager />
+        {a.coverLegende && <p class="byline"><strong>Titelbild</strong> {a.coverLegende}</p>}
         <p class="byline">Erschienen am <Datum datum={a.erschienen} /></p>
         <a class="button" href={a.bestellUrl ?? '/abonnieren'}>Diese Ausgabe bestellen</a>
         <p class="byline">Für Mitglieder der Trägerorganisationen ist SCHIFFIG im Beitrag inbegriffen.</p>
@@ -27,6 +32,17 @@ const a = aktuell.data;
       <section class="rechts" aria-labelledby="iv-titel">
         <h2 id="iv-titel" class="meta">Inhalt</h2>
         <Inhaltsverzeichnis ausgabe={aktuell} />
+        {teaser.length > 0 && <h2 class="meta iv-titel">Ausgewählte Beiträge</h2>}
+        {teaser.map((z) => (
+          <article class="teaser-block">
+            <p class="kicker">{z.rubrik} · Seite {z.seite}</p>
+            <h3>{z.titel}</h3>
+            <p>{z.teaser}</p>
+            {z.autor && <p class="byline">Text: {z.autor}</p>}
+          </article>
+        ))}
+        <h2 class="meta iv-titel">Editorial</h2>
+        <div class="fliesstext"><Content /></div>
       </section>
     </div>
   </div>
@@ -34,6 +50,10 @@ const a = aktuell.data;
 
 <style>
   .editorial { margin: 24px 0 0; max-width: 52ch; }
+  .editorial .kicker { font-style: normal; font-size: 0.75rem; }
+  .teaser-block { border-top: 1px solid var(--linie); padding-top: 20px; margin-top: 24px; }
+  .teaser-block h3 { font-size: 1.5rem; margin: 6px 0 10px; }
+  .iv-titel { margin: 48px 0 8px; }
   .editorial p { font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blau); margin-bottom: 8px; }
   .editorial footer { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); }
   .ausgabe { display: grid; gap: 40px; grid-template-columns: 1fr; }

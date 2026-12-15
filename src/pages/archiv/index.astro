@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import { alleAusgaben } from '../../lib';
 const ausgaben = await alleAusgaben();
-const jahre = [...new Set(ausgaben.map((a) => a.data.erschienen.getFullYear()))];
+const jahre = [...new Set(ausgaben.map((a) => a.data.jahr))];
 ---
 <Base suchbar={false} titel="Archiv" beschreibung="Alle Ausgaben von SCHIFFIG seit der Gründung 2024.">
   <div class="wrap">
@@ -16,11 +16,11 @@ const jahre = [...new Set(ausgaben.map((a) => a.data.erschienen.getFullYear()))]
       <section class="jahr" aria-labelledby={`j${jahr}`}>
         <div class="abschnitt-titel"><h2 id={`j${jahr}`}>{jahr}</h2></div>
         <ul class="raster">
-          {ausgaben.filter((a) => a.data.erschienen.getFullYear() === jahr).map((a) => (
+          {ausgaben.filter((a) => a.data.jahr === jahr).map((a) => (
             <li>
-              <a href={`/archiv/${a.data.nummer}`} class="eintrag">
-                <Cover ausgabe={a} breite={300} />
-                <span class="meta">Nr. {a.data.nummer} · {a.data.saison}</span>
+              <a href={`/archiv/${a.data.slug}`} class="eintrag">
+                <Cover ausgabe={a} breite={300} eager={a.id === ausgaben[0].id} />
+                <span class="meta">Nr. {a.data.label} · {a.data.saison}</span>
                 <span class="titel">{a.data.titel}</span>
               </a>
             </li>
@@ -37,6 +37,6 @@ const jahre = [...new Set(ausgaben.map((a) => a.data.erschienen.getFullYear()))]
   @media (min-width: 720px) { .raster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .eintrag { display: grid; gap: 8px; text-decoration: none; color: var(--text); }
   .eintrag .meta { margin-top: 6px; }
-  .titel { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; line-height: 1.25; color: var(--blau); }
+  .titel { font-family: var(--titel); font-weight: 650; font-size: 1.05rem; line-height: 1.25; color: var(--blau); }
   .eintrag:hover .titel { text-decoration: underline; }
 </style>

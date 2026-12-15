@@ -13,7 +13,11 @@
   --linie: #d9d5cb;
 
   --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
-  --sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Wie im Heft: Titel und Auszeichnung in der Grotesk (Helvetica Now), Lauftext in der Antiqua (Minion).
+     Helvetica Now ist lizenzpflichtig: Ist eine Web-Lizenz vorhanden, die Dateien in public/fonts/ legen
+     und in fonts.css einbinden – bis dahin übernimmt Inter, Source Serif steht für Minion. */
+  --sans: 'Helvetica Now Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --titel: 'Helvetica Now Display', 'Helvetica Now Text', 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
 
   --breit: 1280px;
   --text-breit: 700px;
@@ -47,12 +51,12 @@ a:hover { color: var(--blau-tief); text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; }
 
 h1, h2, h3, h4 {
-  font-family: var(--serif);
+  font-family: var(--titel);
   color: var(--blau);
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
@@ -107,7 +111,7 @@ main { padding-bottom: 96px; }
   margin-bottom: clamp(32px, 4vw, 48px);
   border-bottom: 1px solid var(--linie);
 }
-.seitenkopf h1 { font-size: clamp(2.8rem, 8vw, 6.4rem); font-weight: 480; letter-spacing: -0.04em; line-height: 0.95; max-width: 16ch; }
+.seitenkopf h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; max-width: 16ch; }
 .seitenkopf .lead { margin-top: 18px; font-size: clamp(1.2rem, 2vw, 1.45rem); max-width: 40ch; }
 .seitenkopf .lead:not(.gerade) { font-style: italic; color: var(--text-2); }
 .seitenkopf .kicker { display: block; margin-bottom: 18px; }
@@ -192,7 +196,7 @@ a:hover .zoom svg, a:hover .zoom img, .zoom:hover svg, .zoom:hover img { transfo
 }
 .tabelle td { padding: 16px 14px 16px 0; border-bottom: 1px solid var(--linie); vertical-align: baseline; }
 .tabelle td.zahl, .tabelle th.zahl { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tabelle td.titel { font-family: var(--serif); font-size: 1.15rem; color: var(--text); }
+.tabelle td.titel { font-family: var(--titel); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--text); }
 
 /* ---------- Formulare ---------- */
 

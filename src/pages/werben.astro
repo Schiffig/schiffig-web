@@ -14,26 +14,27 @@ import { MEDIADATEN as M } from '../site';
       <dl class="kennzahlen">
         <div><dt>Auflage</dt><dd>{M.auflage}</dd></div>
         <div><dt>Erscheinungsweise</dt><dd>{M.erscheinungsweise}</dd></div>
-        <div><dt>Abo-Quote</dt><dd>{M.aboQuote}</dd></div>
+        <div><dt>Format</dt><dd>{M.format}</dd></div>
       </dl>
     </section>
     <section class="abschnitt" aria-labelledby="fp">
       <div class="abschnitt-titel"><h2 id="fp">Formate und Preise</h2></div>
       <div class="scroll">
         <table class="tabelle">
-          <thead><tr><th scope="col">Format</th><th scope="col">Masse</th><th scope="col" class="zahl">Preis</th></tr></thead>
+          <thead><tr><th scope="col">Format</th><th scope="col">Satzspiegel</th><th scope="col" class="zahl">1 ×</th><th scope="col" class="zahl">2 ×</th><th scope="col" class="zahl">4 × (Jahr)</th></tr></thead>
           <tbody>
             {M.formate.map((f) => (
-              <tr><td class="titel">{f.format}</td><td>{f.masse}</td><td class="zahl">{f.preis}</td></tr>
+              <tr><td class="titel">{f.format}</td><td>{f.masse}</td><td class="zahl">{f.p1.toLocaleString('de-CH')}.–</td><td class="zahl">{f.p2.toLocaleString('de-CH')}.–</td><td class="zahl">{f.p4.toLocaleString('de-CH')}.–</td></tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="byline">Preise exkl. MWST. U2/U3: Umschlaginnenseiten, U4: Umschlagrückseite.</p>
+      <p class="byline">Preise in CHF, Stand 11/2026. Erscheinungstermine: {M.termine}.</p>
+      <ul class="hinweise byline">{M.hinweise.map((h) => <li>{h}</li>)}</ul>
     </section>
     <section class="abschnitt kontakt">
       <h2>Mediadaten anfordern</h2>
-      <p>Wir senden Ihnen die vollständigen Mediadaten mit Terminen und technischen Angaben.</p>
+      <p>Wir senden Ihnen die Preisliste mit Terminen und technischen Angaben. Vermittelnde erhalten eine Provision – fragen Sie uns.</p>
       <a class="button" href={`mailto:${M.kontakt}?subject=Mediadaten%20SCHIFFIG`}>Mediadaten anfordern</a>
     </section>
   </div>
@@ -45,6 +46,7 @@ import { MEDIADATEN as M } from '../site';
   .kennzahlen dt { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
   .kennzahlen dd { margin: 6px 0 0; font-size: 2rem; font-weight: 700; color: var(--blau); }
   .scroll { overflow-x: auto; }
+  .hinweise { padding-left: 1.1em; margin: 8px 0 0; }
   .kontakt { background: var(--papier-dunkel); padding: 32px; max-width: 760px; }
   .kontakt h2 { font-size: 1.5rem; margin-bottom: 10px; }
 </style>

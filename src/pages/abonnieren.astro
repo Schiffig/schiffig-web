@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ABOS } from '../site';
+import { ABOS, MITGLIEDSCHAFTEN, ABO_ADRESSE } from '../site';
 ---
-<Base titel="Abonnieren" beschreibung="SCHIFFIG abonnieren: Einzelausgabe CHF 15, Jahres-Abo Schweiz CHF 45, Jahres-Abo Ausland CHF 60.">
+<Base titel="Abonnieren" beschreibung="SCHIFFIG abonnieren: Jahres-Abo Schweiz und Deutschland CHF 45, übrige Länder CHF 60. Für Mitglieder der Herausgeber-Organisationen inbegriffen.">
   <div class="wrap">
     <header class="seitenkopf">
       <span class="kicker">Abonnieren</span>
@@ -15,20 +15,22 @@ import { ABOS } from '../site';
           <h2>{a.name}</h2>
           <p class="preis"><span class="chf">CHF</span> {a.preis}.–<span class="einheit"> {a.einheit}</span></p>
           <p>{a.text}</p>
-          <a class="button" href={a.url} rel="noopener">Bestellen<span class="sr-only">: {a.name}</span> bei Weber Verlag</a>
+          <a class="button" href={a.url}>Bestellen<span class="sr-only">: {a.name}</span></a>
         </li>
       ))}
     </ul>
-    <p class="hinweis mitglieder">
-      <strong>Mitglied einer Trägerorganisation?</strong> Für Mitglieder von VSD-ASV, USN, SSMV und Schiffs-Agentur ist SCHIFFIG
-      Teil der Vereinsleistung. Ein zusätzliches Abo ist nicht nötig. <a href="/herausgeber">Zu den Herausgebern</a>
-    </p>
+    <div class="hinweis mitglieder">
+      <p><strong>Oder Mitglied werden.</strong> Für Mitglieder der Herausgeber-Organisationen ist SCHIFFIG Teil der Vereinsleistung:</p>
+      <ul>{MITGLIEDSCHAFTEN.map((m) => <li>{m.name}: CHF {m.preis}.– Jahresbeitrag</li>)}</ul>
+      <p><a href="/herausgeber">Zu den Herausgebern</a></p>
+    </div>
+    <p class="byline adresse">Abo-Verwaltung: {ABO_ADRESSE.zeilen.join(', ')} · <a href={`mailto:${ABO_ADRESSE.email}`}>{ABO_ADRESSE.email}</a></p>
   </div>
 </Base>
 
 <style>
   .pakete { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; grid-template-columns: 1fr; }
-  @media (min-width: 820px) { .pakete { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 820px) { .pakete { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .pakete li { border-top: 3px solid var(--blau); background: #fff; padding: 24px; display: flex; flex-direction: column; gap: 4px; outline: 1px solid var(--linie); outline-offset: -1px; }
   .pakete h2 { font-size: 1.4rem; }
   .preis { font-size: 2.6rem; font-weight: 700; color: var(--blau); margin: 12px 0 8px; line-height: 1; font-variant-numeric: lining-nums; }
@@ -36,4 +38,6 @@ import { ABOS } from '../site';
   .einheit { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--text-2); }
   .pakete .button { margin-top: auto; align-self: flex-start; }
   .mitglieder { margin-top: 40px; max-width: 760px; }
+  .mitglieder ul { margin: 0 0 1em; padding-left: 1.1em; }
+  .adresse { margin-top: 24px; }
 </style>

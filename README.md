@@ -98,21 +98,33 @@ keine Cookies. Darum kein Cookie-Banner nötig. Einzige externe Ressource: Decap
 ### Mehrsprachigkeit
 Deutsch ist Standard. FR und EN sind in `astro.config.mjs` vorbereitet (`/fr`, `/en`), Seiten folgen.
 
-### Qualität (Lighthouse, lokal gemessen)
-Performance 91–95 · Accessibility 100 · Best Practices 100 · SEO 100 (mit gzip, wie beim Hosting)
+### Schriften und Logo
+Wie im gedruckten Heft: Titel und Auszeichnungen in der Grotesk, Lauftext in der Antiqua.
+Das Heft nutzt **Helvetica Now** (Titel) und **Minion Pro** (Lauftext). Beide sind Kaufschriften;
+die Webseite nennt Helvetica Now an erster Stelle (`--titel`, `--sans` in `global.css`) und liefert
+bis zu einer Web-Lizenz **Inter** und **Source Serif 4** selbst aus. Mit Web-Lizenz: Dateien in
+`public/fonts/` legen und per `@font-face` einbinden – sonst ist nichts zu ändern.
+Der Schriftzug ist aus der Originaldatei (Layout_Logo/Schrifzug) als Vektor nachgezeichnet:
+`src/assets/marke/schiffig.svg`, als Datei auch unter `/schiffig-logo.svg`.
+
+### Qualität (Lighthouse, lokal gemessen, mit gzip)
+Startseite und Archiv: Performance 88–89 · Aktuelle Ausgabe und Ausgabeseiten 94–95 ·
+Accessibility, Best Practices und SEO überall 100
 
 ---
 
 ## Offene Punkte
 
 **Inhalte, die noch fehlen** (im Code als `[…]` markiert):
-- Echte Fotos, Cover, Portraits
-- Bios der Redaktion, offizielle Bezeichnungen, Texte und Links der Herausgeber
-- Mediadaten (Auflage, Abo-Quote, Masse, Preise), Kontakt Werbung
-- Konkrete Bestell-URLs bei Weber Verlag (`src/site.ts`, pro Ausgabe `bestellUrl`)
-- E-Mail-Adressen (`redaktion@…`, `werbung@…` sind Annahmen, bitte bestätigen)
+Die 12 Ausgaben 1/2024–4/2026, Redaktion, Herausgeber, Abo- und Inseratepreise stammen aus der
+OneDrive (Web-PDFs, Impressum, Preisliste 11/2026). Noch offen:
+- Titelbilder für 1/2024, 4/2024, 3/2025 und 2/2026 (dort steht die Seekarte als Platzhalter)
+- Inhaltsverzeichnisse der älteren Ausgaben: aus den PDFs übernommen, Rubrik-Zuordnung bitte
+  kurz prüfen; bei 1/2024 und 1/2025 sind einige Themen ohne Seitenzahl aufgeführt
+- Portraitfotos der Redaktion, Webseiten von VSD-ASV und USN
+- Bestell-Link Weber Verlag (zurzeit E-Mail an schiffig@weberverlag.ch)
 - Datenschutzerklärung juristisch prüfen
-- Alle Ausgaben, Blog-Artikel und Debatten sind **Beispielinhalte**
+- Blog-Artikel und Debatten sind noch **Beispielinhalte**
 
 **Debatte – Backend für Login und Moderation:**
 Die Oberfläche steht (Formular mit Abo-Nummer + Mail, mind. 50 Zeichen, Honeypot, Regeln).
