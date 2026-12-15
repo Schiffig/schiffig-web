@@ -20,6 +20,7 @@ const ausgaben = defineCollection({
         cover: image().optional(), // Titelfoto (ohne Schriftzug)
         coverAlt: z.string().optional(),
         coverLegende: z.string().optional(),
+        coverHell: z.boolean().default(false),
         editorial: z.object({ titel: z.string().optional(), zitat: z.string(), autor: z.string() }),
         inhalt: z.array(
           z.object({

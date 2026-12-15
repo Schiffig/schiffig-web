@@ -5,7 +5,7 @@
       "kurz": "VSD-ASV",
       "name": "Vereinigung Schweizer Dampfbootfreunde",
       "text": "Seit über vierzig Jahren der Verein der Dampfboot-Freundinnen und -Freunde in der Schweiz. Sein Vereinsorgan «Das Dampfboot» ging 2024 in SCHIFFIG auf. Die Vereinigung organisiert Dampfboottreffen – 2027 das Internationale Dampfboottreffen in Zug (21.–27. Juni). Sekretariat: Bachstrasse 69, 5436 Würenlos.",
-      "url": "#",
+      "url": "https://www.dampfbootfreunde.ch",
       "reihenfolge": 1
     },
     {
@@ -21,13 +21,13 @@
       "kurz": "USN",
       "name": "Union Swiss Nautic",
       "text": "Der Verband der rund 150 Schifffahrts- und Wassertaxiunternehmen, die nicht eidgenössisch konzessioniert sind. Die USN vertritt ihre Interessen gegenüber dem Bundesamt für Verkehr und den kantonalen Schifffahrtsämtern und fördert die gewerbliche Personenschifffahrt auf Schweizer Seen und Flüssen.",
-      "url": "#",
+      "url": "https://www.unionswissnautic.ch",
       "reihenfolge": 3
     },
     {
       "id": "ssmv",
       "kurz": "SSMV",
-      "name": "Schweizerischer Schiffs-Modell-Verband",
+      "name": "Schweizer Schiffs-Modell-Verband",
       "text": "Seit Ausgabe 1/2025 Mit-Herausgeber. Der Verband bringt den Schiffsmodellbau ins Heft: Modelle, Veranstaltungen, Technik und die Menschen dahinter.",
       "url": "https://www.ssmv.ch",
       "reihenfolge": 4

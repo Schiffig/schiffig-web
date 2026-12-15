@@ -32,6 +32,7 @@ collections:
       - { name: saison, label: "Saison (z.B. Frühling 2027)", widget: string }
       - { name: cover, label: Cover, widget: image, required: false }
       - { name: coverAlt, label: "Cover – Bildbeschreibung", widget: string, required: false }
+      - { name: coverHell, label: "Helles Titelbild (Schrift oben abdunkeln)", widget: boolean, default: false, required: false }
       - name: editorial
         label: Editorial
         widget: object
