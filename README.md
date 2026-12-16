@@ -75,9 +75,19 @@ Auch Blog-Beiträge zu Heftartikeln sind gekürzte Fassungen, nicht der ganze He
 
 ### Anzeigen von Inserenten
 
+Print und online sind immer zusammen: Jedes Inserat im Heft erscheint ohne Aufpreis auch auf
+schiffig.ch, so lange wie die Ausgabe (rund drei Monate). Welche Plätze zu welchem Format gehören,
+steht in `MEDIADATEN.formate` in `src/site.ts` (die Seite /werben liest es von dort):
+1/1 Startseite, Blog, Ausgaben und Newsletter · 1/2 Startseite und Blog · 1/3 und 1/4 Blog und Ausgaben.
+
+Das **Werbedossier** liegt als `public/werbedossier-2027.pdf` (Pfad in `MEDIADATEN.dossier`). Der
+Download-Knopf auf /werben erscheint nur, wenn die Datei vorhanden ist. Für ein neues Jahr: PDF
+ersetzen und Pfad/Titel in `MEDIADATEN.dossier` anpassen.
+
 Im CMS unter **Anzeigen** → «Neue Anzeige». Pro Anzeige: Firma, eine kurze Zeile, optional ein
 kurzer Text, ein Bild im Querformat (mind. 1200 × 800 Pixel, ohne Text im Bild) und der Link.
-Dazu die **Plätze** und die **Laufzeit**:
+Dazu das **Format** (die Plätze ergeben sich daraus; «Plätze» nur ausfüllen, um abzuweichen)
+und die **Laufzeit**. Die drei Plätze:
 
 - **Startseite:** Reihe «Partner von SCHIFFIG» mit bis zu drei Anzeigen, Reihenfolge wechselt täglich.
 - **Blogartikel:** eine Anzeige am Ende des Artikels.
@@ -131,18 +141,21 @@ Statistik sieht, wie viele Besucher von SCHIFFIG kommen.
   die Formularerkennung aktivieren und eine Mail-Benachrichtigung einrichten)
 
 ### Datenschutz
-Keine externen Schriften (Source Serif 4 und Inter werden selbst ausgeliefert), kein Tracking,
+Keine externen Schriften (Inter wird selbst ausgeliefert), kein Tracking,
 keine Cookies. Darum kein Cookie-Banner nötig. Einzige externe Ressource: Decap CMS unter `/admin`.
 
 ### Mehrsprachigkeit
 Deutsch ist Standard. FR und EN sind in `astro.config.mjs` vorbereitet (`/fr`, `/en`), Seiten folgen.
 
 ### Schriften und Logo
-Wie im gedruckten Heft: Titel und Auszeichnungen in der Grotesk, Lauftext in der Antiqua.
-Das Heft nutzt **Helvetica Now** (Titel) und **Minion Pro** (Lauftext). Beide sind Kaufschriften;
-die Webseite nennt Helvetica Now an erster Stelle (`--titel`, `--sans` in `global.css`) und liefert
-bis zu einer Web-Lizenz **Inter** und **Source Serif 4** selbst aus. Mit Web-Lizenz: Dateien in
-`public/fonts/` legen und per `@font-face` einbinden – sonst ist nichts zu ändern.
+Wie im gedruckten Heft: durchgehend eine Grotesk, keine Serifenschrift. Das Heft ist in
+**Forma DJR** gesetzt – Lauftext in Forma DJR Text, Titel in Forma DJR Display (aus den
+Heft-PDFs in `volltexte/` ausgelesen). Forma DJR ist eine Kaufschrift: Die Webseite nennt sie an
+erster Stelle (`--lauf`, `--sans`, `--titel` in `global.css`) und liefert bis zu einer Web-Lizenz
+**Inter** selbst aus, auch in echter Kursive für Zitate. Mit Web-Lizenz: Dateien in `public/fonts/`
+legen und per `@font-face` einbinden – sonst ist nichts zu ändern.
+Kursiv sind nur Zitate: Editorial-Zitate, Zitate in Artikeln, das Zitat auf der Startseite, die
+Debattenfrage, der Teaser der Lead-Story und «Auf Papier.» in der Fusszeile.
 Der Schriftzug ist aus der Originaldatei (Layout_Logo/Schrifzug) als Vektor nachgezeichnet:
 `src/assets/marke/schiffig.svg`, als Datei auch unter `/schiffig-logo.svg`.
 

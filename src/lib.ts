@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { MEDIADATEN } from './site';
 
 /** Ausgaben ohne Entwürfe, neueste zuerst. */
 export async function alleAusgaben() {
@@ -40,12 +41,18 @@ export function istFrei(erschienen: Date, heute = new Date()) {
 export async function laufendeAnzeigen(platz: 'startseite' | 'artikel' | 'ausgabe', heute = new Date()) {
   const tag = new Date(heute.toISOString().slice(0, 10));
   const liste = (await getCollection('anzeigen')).filter(({ data: d }) => {
-    if (!d.aktiv || !d.plaetze.includes(platz)) return false;
+    if (!d.aktiv || !anzeigenPlaetze(d).includes(platz)) return false;
     return d.von <= tag && tag <= d.bis;
   });
   liste.sort((a, b) => a.id.localeCompare(b.id));
   const versatz = liste.length ? Math.floor(tag.valueOf() / 86400000) % liste.length : 0;
   return [...liste.slice(versatz), ...liste.slice(0, versatz)];
+}
+
+/** Plätze einer Anzeige: von Hand gewählt, sonst gemäss Format (MEDIADATEN). */
+export function anzeigenPlaetze(d: { format?: string; plaetze?: string[] }): string[] {
+  if (d.plaetze?.length) return d.plaetze;
+  return MEDIADATEN.formate.find((f) => f.kurz === d.format)?.online ?? [];
 }
 
 /** Eine Anzeige für eine bestimmte Seite: gleichmässig verteilt, aber pro Seite stabil. */

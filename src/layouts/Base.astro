@@ -1,9 +1,9 @@
 ---
-import '@fontsource-variable/source-serif-4/opsz.css';
-import '@fontsource-variable/source-serif-4/opsz-italic.css';
+// Schrift: Inter als selbst ausgelieferter Ersatz für Forma DJR (Heftschrift).
+// Die Kursive wird echt geladen, damit Zitate nicht künstlich schräg gestellt werden.
 import '@fontsource-variable/inter/opsz.css';
+import '@fontsource-variable/inter/opsz-italic.css';
 import '../styles/global.css';
-import serifFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
 import sansFont from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -33,7 +33,6 @@ const ogBild = new URL(bild, Astro.site);
     <meta name="description" content={beschreibung} />
     <link rel="canonical" href={canonical} />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="SCHIFFIG Blog" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />

@@ -1,5 +1,5 @@
 /* SCHIFFIG – globales Stylesheet
-   Magazin-Ästhetik: Papier, Linien, Serifen mit optischer Grösse. Keine Verläufe. */
+   Magazin-Ästhetik: Papier, Linien, eine Grotesk durchgehend wie im Heft. Keine Verläufe. */
 
 :root {
   --blau: #063d64;
@@ -8,16 +8,18 @@
   --hellblau-fl: #dce6ef;
   --papier: #fbfaf7;
   --papier-2: #f2efe7;
+  --papier-dunkel: var(--papier-2);
   --text: #0e1a24;
   --text-2: #4a5763;
   --linie: #d9d5cb;
 
-  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
-  /* Wie im Heft: Titel und Auszeichnung in der Grotesk (Helvetica Now), Lauftext in der Antiqua (Minion).
-     Helvetica Now ist lizenzpflichtig: Ist eine Web-Lizenz vorhanden, die Dateien in public/fonts/ legen
-     und in fonts.css einbinden – bis dahin übernimmt Inter, Source Serif steht für Minion. */
-  --sans: 'Helvetica Now Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --titel: 'Helvetica Now Display', 'Helvetica Now Text', 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  /* Wie im Heft: durchgehend Forma DJR (Grotesk) – Lauftext in Forma DJR Text, Titel in Forma DJR Display.
+     Es gibt keine Serifenschrift. Forma DJR ist lizenzpflichtig: Liegt eine Web-Lizenz vor, die Dateien
+     in public/fonts/ legen und per @font-face einbinden. Bis dahin übernimmt Inter, selbst ausgeliefert
+     (keine externen Schriften). */
+  --lauf: 'Forma DJR Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Forma DJR Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --titel: 'Forma DJR Display', 'Forma DJR Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --breit: 1280px;
   --text-breit: 700px;
@@ -34,9 +36,9 @@ body {
   margin: 0;
   background: var(--papier);
   color: var(--text);
-  font-family: var(--serif);
+  font-family: var(--lauf);
   font-optical-sizing: auto;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -113,7 +115,8 @@ main { padding-bottom: 96px; }
 }
 .seitenkopf h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; max-width: 16ch; }
 .seitenkopf .lead { margin-top: 18px; font-size: clamp(1.2rem, 2vw, 1.45rem); max-width: 40ch; }
-.seitenkopf .lead:not(.gerade) { font-style: italic; color: var(--text-2); }
+/* Einleitungssätze sind keine Zitate: gerade, nur in der Zweitfarbe */
+.seitenkopf .lead { color: var(--text-2); }
 .seitenkopf .kicker { display: block; margin-bottom: 18px; }
 
 /* ---------- Abschnitte ---------- */
@@ -147,6 +150,10 @@ hr { border: 0; border-top: 1px solid var(--linie); margin: 32px 0; }
 .button::after { content: '→'; transition: transform 0.15s; }
 .button:hover { background: var(--blau-tief); color: #fff; }
 .button:hover::after { transform: translateX(3px); }
+/* Downloads: Pfeil nach unten */
+.button[download]::after { content: '↓'; }
+.button[download]:hover::after { transform: translateY(2px); }
+.weiter[download]::after { content: ' ↓'; }
 .button.ohne-pfeil::after { content: none; }
 .button.hell { background: transparent; color: var(--blau); }
 .button.hell:hover { background: var(--blau); color: #fff; }
@@ -172,7 +179,7 @@ a:hover .zoom svg, a:hover .zoom img, .zoom:hover svg, .zoom:hover img { transfo
 
 /* ---------- Fliesstext (Artikel) ---------- */
 
-.fliesstext { font-size: 1.1875rem; line-height: 1.68; }
+.fliesstext { font-size: 1.125rem; line-height: 1.65; }
 .fliesstext > p:first-of-type::first-letter {
   float: left; font-size: 4.6em; line-height: 0.82; font-weight: 600; color: var(--blau);
   margin: 0.06em 0.08em 0 0;
@@ -196,6 +203,10 @@ a:hover .zoom svg, a:hover .zoom img, .zoom:hover svg, .zoom:hover img { transfo
 }
 .tabelle td { padding: 16px 14px 16px 0; border-bottom: 1px solid var(--linie); vertical-align: baseline; }
 .tabelle td.zahl, .tabelle th.zahl { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabelle tbody th[scope='row'] {
+  padding: 16px 14px 16px 0; border-bottom: 1px solid var(--linie); vertical-align: baseline; text-align: left;
+  font-family: var(--titel); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; text-transform: none; color: var(--text);
+}
 .tabelle td.titel { font-family: var(--titel); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--text); }
 
 /* ---------- Formulare ---------- */
@@ -206,7 +217,7 @@ input[type='text'], input[type='email'], textarea, select {
   padding: 12px 0; border: 0; border-bottom: 1px solid var(--text-2); border-radius: 0; background: transparent; color: var(--text);
 }
 textarea {
-  min-height: 160px; resize: vertical; font-family: var(--serif); font-size: 1.1rem;
+  min-height: 160px; resize: vertical; font-family: var(--lauf); font-size: 1.05rem;
   border: 1px solid var(--text-2); padding: 14px;
 }
 select { cursor: pointer; }

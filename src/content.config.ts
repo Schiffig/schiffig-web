@@ -89,11 +89,14 @@ const anzeigen = defineCollection({
       bildAlt: z.string().optional(),
       link: z.string().url(),
       linkText: z.string().optional(), // sonst wird die Domain angezeigt
-      plaetze: z.array(z.enum(ANZEIGEN_PLAETZE)).min(1),
+      // Format des Inserats im Heft. Bestimmt die Online-Plätze gemäss MEDIADATEN in src/site.ts.
+      format: z.enum(['1/1', '1/2', '1/3', '1/4']).optional(),
+      // Nur nötig, um vom Format abzuweichen (oder wenn kein Format angegeben ist).
+      plaetze: z.array(z.enum(ANZEIGEN_PLAETZE)).optional(),
       von: z.coerce.date(),
       bis: z.coerce.date(),
       aktiv: z.boolean().default(true),
-    }),
+    }).refine((d) => d.format || d.plaetze?.length, { message: 'Format oder mindestens einen Platz angeben' }),
 });
 
 const redaktion = defineCollection({
