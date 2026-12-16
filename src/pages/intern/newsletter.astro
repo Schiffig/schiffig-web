@@ -1,0 +1,198 @@
+---
+/**
+ * Newsletter-Baukasten (nicht verlinkt, nicht in Suche und Sitemap).
+ * Stellt beim Bauen der Seite einen fertigen Newsletter aus den aktuellen Inhalten zusammen:
+ * aktuelle Ausgabe mit Editorial, die neuesten Blogartikel, die offene Debatte und – falls
+ * gebucht – eine Partner-Anzeige. Das HTML wird in Brevo unter «Eigenen Code einfügen» eingesetzt.
+ * E-Mail-tauglich: Tabellen, Inline-Styles, Systemschriften, Bilder mit voller Adresse.
+ */
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { alleAusgaben, alleArtikel, laufendeAnzeigen, anzeigenLink, domainVon } from '../../lib';
+import { ABO_SHOP, SITE } from '../../site';
+
+// Adresse, unter der die Seite gerade läuft (Netlify setzt URL), sonst die Hauptdomain.
+const basis = (process.env.URL ?? SITE.url).replace(/\/$/, '');
+const voll = (pfad: string) => (pfad.startsWith('http') ? pfad : basis + pfad);
+const esc = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+async function bild(src: any, breite: number, hoehe?: number) {
+  const b = await getImage({ src, width: breite * 2, ...(hoehe ? { height: hoehe * 2, fit: 'cover' } : {}), format: 'jpg', quality: 78 });
+  return voll(b.src);
+}
+
+const [ausgabe] = await alleAusgaben();
+const a = ausgabe.data;
+const artikel = (await alleArtikel()).slice(0, 3);
+const debatte = (await getCollection('debatte'))
+  .filter((d) => d.data.status === 'offen')
+  .sort((x, y) => y.data.eroeffnet.valueOf() - x.data.eroeffnet.valueOf())[0];
+// Partner im Newsletter: ganze Seite im Heft (1/1) oder ausdrücklich gebucht (Feld «newsletter»).
+const partner = (await laufendeAnzeigen('artikel').then(async (l) => [...l, ...(await laufendeAnzeigen('ausgabe')), ...(await laufendeAnzeigen('startseite'))]))
+  .filter((x, i, l) => l.findIndex((y) => y.id === x.id) === i)
+  .find((x) => x.data.newsletter || x.data.format === '1/1');
+
+const coverUrl = a.cover ? await bild(a.cover, 220, 290) : undefined;
+const edFoto = a.editorial.foto ? await bild(a.editorial.foto, 48, 48) : undefined;
+const artikelBilder = await Promise.all(artikel.map((x) => (x.data.bild ? bild(x.data.bild, 560, 315) : undefined)));
+const partnerBild = partner ? await bild(partner.data.bild, 560, 315) : undefined;
+
+const BLAU = '#063D64', TEXT = '#0e1a24', GRAU = '#4a5763', PAPIER = '#FBFAF7', PAPIER2 = '#f2efe7', LINIE = '#d9d5cb';
+const SANS = "Helvetica, Arial, sans-serif";
+const SERIF = "Georgia, 'Times New Roman', serif";
+const kicker = (t: string, farbe = BLAU) =>
+  `<p style="margin:0 0 8px;font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:${farbe};">${esc(t)}</p>`;
+const knopf = (href: string, text: string, hell = false) =>
+  `<a href="${esc(href)}" style="display:inline-block;padding:12px 20px;font-family:${SANS};font-size:14px;font-weight:bold;text-decoration:none;${hell ? `color:${BLAU};border:1px solid ${BLAU};` : `color:#ffffff;background:${BLAU};border:1px solid ${BLAU};`}">${esc(text)} &rarr;</a>`;
+const [edName, ...edRolle] = a.editorial.autor.split(',');
+
+const html = `<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCHIFFIG ${esc(a.label)} – ${esc(a.titel)}</title>
+<style>
+  @media (max-width: 520px) {
+    .spalte { display: block !important; width: 100% !important; padding: 0 0 18px 0 !important; }
+    .rand { padding-left: 20px !important; padding-right: 20px !important; }
+    .nur-breit { display: none !important; }
+    h1 { font-size: 24px !important; }
+  }
+</style></head>
+<body style="margin:0;padding:0;background:${PAPIER2};">
+<div style="display:none;max-height:0;overflow:hidden;">Nº ${esc(a.label)}: ${esc(a.titel)} – und neu im Blog: ${esc(artikel[0]?.data.titel ?? '')}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPIER2};"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${PAPIER};">
+
+<tr><td class="rand" style="background:${BLAU};padding:22px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+    <td><a href="${basis}/"><img src="${basis}/newsletter/schiffig-logo-weiss.png" width="150" alt="SCHIFFIG" style="display:block;border:0;width:150px;height:auto;"></a></td>
+    <td class="nur-breit" align="right" style="font-family:${SANS};font-size:12px;color:#c3d2e0;">Das Schweizer Schiffsmagazin</td>
+  </tr></table>
+</td></tr>
+
+<tr><td class="rand" style="padding:32px 32px 8px;">
+  <p style="margin:0 0 16px;font-family:${SANS};font-size:16px;line-height:1.6;color:${TEXT};">Liebe Leserinnen und Leser</p>
+  <p style="margin:0;font-family:${SANS};font-size:16px;line-height:1.6;color:${TEXT};">[Hier ein, zwei persönliche Sätze der Redaktion – oder diesen Absatz löschen.]</p>
+</td></tr>
+
+<tr><td class="rand" style="padding:24px 32px 32px;">
+  ${kicker(`Die aktuelle Ausgabe · ${a.saison}`)}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+    ${coverUrl ? `<td class="spalte" width="170" valign="top" style="padding-right:24px;"><a href="${basis}/ausgabe/"><img src="${coverUrl}" width="170" alt="Titelbild Nº ${esc(a.label)}" style="display:block;border:0;width:170px;height:auto;"></a></td>` : ''}
+    <td class="spalte" valign="top">
+      <h1 style="margin:0 0 12px;font-family:${SANS};font-size:28px;line-height:1.15;color:${BLAU};">Nº ${esc(a.label)}<br>${esc(a.titel)}</h1>
+      ${a.coverZeile ? `<p style="margin:0 0 16px;font-family:${SANS};font-size:13px;line-height:1.5;color:${GRAU};">${esc(a.coverZeile)}</p>` : ''}
+      <p style="margin:0 0 16px;font-family:${SERIF};font-style:italic;font-size:18px;line-height:1.45;color:${BLAU};">«${esc(a.editorial.zitat)}»</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;"><tr>
+        ${edFoto ? `<td width="48" style="padding-right:12px;"><img src="${edFoto}" width="48" height="48" alt="" style="display:block;border:0;border-radius:24px;width:48px;height:48px;"></td>` : ''}
+        <td style="font-family:${SANS};font-size:13px;line-height:1.4;color:${GRAU};"><strong style="color:${TEXT};">${esc(edName.trim())}</strong>${edRolle.length ? `<br>${esc(edRolle.join(',').trim())}` : ''}</td>
+      </tr></table>
+      ${knopf(`${basis}/ausgabe/`, 'Zur Ausgabe')}
+    </td>
+  </tr></table>
+</td></tr>
+
+<tr><td style="padding:0 32px;"><div style="border-top:2px solid ${BLAU};"></div></td></tr>
+<tr><td class="rand" style="padding:24px 32px 8px;">${kicker('Neu im Blog')}</td></tr>
+${artikel.map((x, i) => `
+<tr><td class="rand" style="padding:8px 32px 28px;">
+  ${artikelBilder[i] ? `<a href="${basis}/blog/${x.id}/"><img src="${artikelBilder[i]}" width="536" alt="${esc(x.data.bildAlt ?? '')}" style="display:block;border:0;width:100%;max-width:536px;height:auto;margin:0 0 14px;"></a>` : ''}
+  ${kicker(x.data.rubrik, GRAU)}
+  <h2 style="margin:0 0 8px;font-family:${SANS};font-size:21px;line-height:1.25;"><a href="${basis}/blog/${x.id}/" style="color:${BLAU};text-decoration:none;">${esc(x.data.titel)}</a></h2>
+  <p style="margin:0 0 10px;font-family:${SANS};font-size:15px;line-height:1.55;color:${TEXT};">${esc(x.data.teaser)}</p>
+  <a href="${basis}/blog/${x.id}/" style="font-family:${SANS};font-size:14px;font-weight:bold;color:${BLAU};">Weiterlesen &rarr;</a>
+</td></tr>`).join('')}
+
+${debatte ? `
+<tr><td class="rand" style="padding:8px 32px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPIER2};"><tr><td style="padding:24px;">
+    ${kicker('Debatte – reden Sie mit')}
+    <p style="margin:0 0 12px;font-family:${SERIF};font-style:italic;font-size:22px;line-height:1.3;color:${BLAU};">${esc(debatte.data.frage)}</p>
+    <p style="margin:0 0 18px;font-family:${SANS};font-size:15px;line-height:1.55;color:${TEXT};">${esc(debatte.data.einleitung)}</p>
+    ${knopf(`${basis}/debatte/${debatte.id}/`, 'Mitdiskutieren', true)}
+  </td></tr></table>
+</td></tr>` : ''}
+
+${partner && partnerBild ? `
+<tr><td style="padding:0 32px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINIE};border-bottom:1px solid ${LINIE};"><tr><td style="padding:20px 0;">
+    <p style="margin:0 0 10px;font-family:${SANS};font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${GRAU};">Anzeige · <strong style="color:${BLAU};">${esc(partner.data.firma)}</strong></p>
+    <a href="${esc(anzeigenLink(partner.data.link, partner.id))}"><img src="${partnerBild}" width="536" alt="${esc(partner.data.bildAlt ?? '')}" style="display:block;border:0;width:100%;max-width:536px;height:auto;margin:0 0 12px;"></a>
+    ${partner.data.titel ? `<p style="margin:0 0 6px;font-family:${SANS};font-size:18px;font-weight:bold;line-height:1.3;color:${BLAU};">${esc(partner.data.titel)}</p>` : ''}
+    ${partner.data.text ? `<p style="margin:0 0 8px;font-family:${SANS};font-size:14px;line-height:1.5;color:${GRAU};">${esc(partner.data.text)}</p>` : ''}
+    <a href="${esc(anzeigenLink(partner.data.link, partner.id))}" style="font-family:${SANS};font-size:13px;color:${BLAU};">${esc(partner.data.linkText ?? domainVon(partner.data.link))} &#8599;</a>
+  </td></tr></table>
+</td></tr>` : ''}
+
+<tr><td class="rand" style="background:${BLAU};padding:28px 32px;">
+  <p style="margin:0 0 6px;font-family:${SANS};font-size:22px;font-weight:bold;color:#ffffff;">Vier Mal im Jahr. <em style="font-family:${SERIF};font-weight:normal;">Auf Papier.</em></p>
+  <p style="margin:0 0 18px;font-family:${SANS};font-size:14px;line-height:1.5;color:#c3d2e0;">SCHIFFIG im Jahresabo – nach Hause geliefert.</p>
+  <a href="${ABO_SHOP}" style="display:inline-block;padding:11px 18px;font-family:${SANS};font-size:14px;font-weight:bold;color:${BLAU};background:#ffffff;text-decoration:none;">Abonnieren &rarr;</a>
+</td></tr>
+
+<tr><td style="padding:24px 32px 32px;font-family:${SANS};font-size:12px;line-height:1.6;color:${GRAU};">
+  SCHIFFIG – Das Schweizer Schiffsmagazin · Redaktion, c/o Sekretariat VSD-ASV, Bachstrasse 69, 5436 Würenlos ·
+  <a href="mailto:redaktion@schiffig.ch" style="color:${GRAU};">redaktion@schiffig.ch</a><br>
+  Sie erhalten diesen Newsletter, weil Sie sich auf <a href="${basis}/" style="color:${GRAU};">schiffig.ch</a> angemeldet haben.
+  <a href="{{ unsubscribe }}" style="color:${GRAU};">Abmelden</a> · <a href="{{ mirror }}" style="color:${GRAU};">Im Browser ansehen</a>
+</td></tr>
+
+</table>
+</td></tr></table>
+</body></html>`;
+
+const betreff = `SCHIFFIG Nº ${a.label}: ${a.titel}`;
+---
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Newsletter-Baukasten · SCHIFFIG</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #e9e6de; color: #0e1a24; }
+    .leiste { max-width: 1100px; margin: 0 auto; padding: 24px; display: grid; gap: 24px; grid-template-columns: 1fr; }
+    @media (min-width: 980px) { .leiste { grid-template-columns: 340px 1fr; align-items: start; } .steuer { position: sticky; top: 24px; } }
+    .steuer { background: #fff; padding: 20px 22px; }
+    h1 { font-size: 1.3rem; margin: 0 0 6px; color: #063D64; }
+    ol { padding-left: 1.2em; line-height: 1.5; font-size: 0.95rem; }
+    li { margin-bottom: 8px; }
+    button { font: inherit; font-weight: 600; padding: 10px 16px; background: #063D64; color: #fff; border: 0; cursor: pointer; width: 100%; margin-top: 8px; }
+    button.zweit { background: #fff; color: #063D64; border: 1px solid #063D64; }
+    .klein { font-size: 0.8rem; color: #4a5763; }
+    code { background: #f2efe7; padding: 1px 4px; }
+    iframe { width: 100%; height: 2400px; border: 0; background: #f2efe7; }
+    .ok { color: #1b7a3d; font-size: 0.85rem; min-height: 1.2em; margin: 6px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="leiste">
+    <div class="steuer">
+      <h1>Newsletter-Baukasten</h1>
+      <p class="klein">Automatisch zusammengestellt aus Nº {a.label}, den {artikel.length} neuesten Blogartikeln{debatte ? ', der offenen Debatte' : ''}{partner ? ` und der Anzeige von ${partner.data.firma}` : ''}. Stand: letzter Neubau der Webseite.</p>
+      <ol>
+        <li>Betreff kopieren:<br /><strong>{betreff}</strong>
+          <button class="zweit" type="button" data-kopieren="betreff">Betreff kopieren</button>
+        </li>
+        <li><button type="button" data-kopieren="html">HTML kopieren</button></li>
+        <li>In Brevo: <em>Kampagnen → E-Mail erstellen</em> → Liste «Newsletter» wählen → beim Design <em>«Eigenen Code einfügen»</em> → HTML einfügen.</li>
+        <li>Den Begrüssungssatz in eckigen Klammern anpassen oder löschen.</li>
+        <li>Testmail an dich senden, prüfen, dann senden oder planen.</li>
+      </ol>
+      <p class="ok" id="ok" role="status"></p>
+      <p class="klein"><code>{'{{ unsubscribe }}'}</code> und <code>{'{{ mirror }}'}</code> ersetzt Brevo beim Versand durch den Abmelde- und den Browser-Link.</p>
+    </div>
+    <iframe title="Vorschau des Newsletters" srcdoc={html}></iframe>
+  </div>
+  <textarea id="html" hidden>{html}</textarea>
+  <textarea id="betreff" hidden>{betreff}</textarea>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-kopieren]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        const text = (document.getElementById(b.dataset.kopieren!) as HTMLTextAreaElement).value;
+        await navigator.clipboard.writeText(text);
+        document.getElementById('ok')!.textContent = b.dataset.kopieren === 'html' ? 'HTML kopiert – jetzt in Brevo einfügen.' : 'Betreff kopiert.';
+      }),
+    );
+  </script>
+</body>
+</html>

@@ -95,6 +95,8 @@ const anzeigen = defineCollection({
       plaetze: z.array(z.enum(ANZEIGEN_PLAETZE)).optional(),
       von: z.coerce.date(),
       bis: z.coerce.date(),
+      // Auch im Newsletter zeigen (Zusatzleistung). Bei ganzer Seite (1/1) immer dabei.
+      newsletter: z.boolean().optional(),
       aktiv: z.boolean().default(true),
     }).refine((d) => d.format || d.plaetze?.length, { message: 'Format oder mindestens einen Platz angeben' }),
 });

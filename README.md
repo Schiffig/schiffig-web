@@ -142,6 +142,13 @@ Statistik sieht, wie viele Besucher von SCHIFFIG kommen.
 - Kontaktformular und Debatte laufen über **Netlify Forms** (in Netlify unter *Forms*
   die Formularerkennung aktivieren und eine Mail-Benachrichtigung einrichten)
 
+### Newsletter verschicken
+Unter `/intern/newsletter/` (nicht verlinkt, nicht in Suche und Sitemap) steht ein fertiger Newsletter,
+automatisch zusammengestellt aus der aktuellen Ausgabe mit Editorial, den drei neuesten Blogartikeln,
+der offenen Debatte und – falls gebucht – einer Partner-Anzeige (Format 1/1 oder Häkchen «Auch im
+Newsletter»). Betreff und HTML kopieren, in Brevo eine E-Mail-Kampagne anlegen, beim Design «Eigenen Code
+einfügen», Begrüssung anpassen, Testmail, senden. Der Inhalt entspricht dem Stand des letzten Neubaus.
+
 ### Datenschutz
 Keine externen Schriften (alle Schriften werden selbst ausgeliefert), kein Tracking,
 keine Cookies. Darum kein Cookie-Banner nötig. Einzige externe Ressource: Decap CMS unter `/admin`.

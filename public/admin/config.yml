@@ -183,4 +183,5 @@ collections:
           - { label: "Ausgaben (aktuelle Ausgabe und Archiv)", value: ausgabe }
       - { name: von, label: "Sichtbar ab", widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
       - { name: bis, label: "Sichtbar bis (einschliesslich)", widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
+      - { name: newsletter, label: "Auch im Newsletter (Zusatzleistung; bei 1/1 immer dabei)", widget: boolean, required: false }
       - { name: aktiv, label: "Aktiv (ausschalten, um die Anzeige sofort zu verbergen)", widget: boolean, default: true }
