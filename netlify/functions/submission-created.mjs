@@ -1,7 +1,16 @@
 // Läuft automatisch bei jeder (nicht als Spam erkannten) Formular-Einsendung.
 // Für das Formular «debatte»: Mail an die Redaktion mit Freigabe-Link (über Brevo).
 // Nötige Umgebungsvariablen in Netlify: BREVO_API_KEY, FREIGABE_SECRET, MAIL_AN, MAIL_VON
-import { erstelleToken, esc } from '../lib/freigabe.mjs';
+import { erstelleToken, esc, GUELTIG_TAGE } from '../lib/freigabe.mjs';
+
+/** Typische Spam-Merkmale: viele Links, Links im Namen, fremde Schriftsysteme in grosser Menge. */
+function wirktWieSpam(b) {
+  const links = (b.text.match(/https?:\/\/|www\./gi) || []).length;
+  if (links > 2) return 'mehr als zwei Links';
+  if (/https?:\/\/|www\.|<a\s/i.test(b.name + b.ort)) return 'Link im Namen oder Ort';
+  if (/\[url=|<a\s+href/i.test(b.text)) return 'Link-Code im Text';
+  return '';
+}
 
 export const handler = async (event) => {
   const { payload } = JSON.parse(event.body || '{}');
@@ -20,9 +29,16 @@ export const handler = async (event) => {
     ort: String(d.ort || '').trim().slice(0, 80),
     text: String(d.text || '').trim().slice(0, 2000),
     datum: (payload.created_at || new Date().toISOString()).slice(0, 10),
+    bis: Date.now() + GUELTIG_TAGE * 86400000,
   };
   if (!beitrag.debatte || !beitrag.name || beitrag.text.length < 50) {
     console.warn('Beitrag unvollständig, keine Freigabe-Mail');
+    return { statusCode: 200, body: 'ok' };
+  }
+
+  const spam = wirktWieSpam(beitrag);
+  if (spam) {
+    console.warn('Beitrag wirkt wie Spam (' + spam + '), keine Freigabe-Mail');
     return { statusCode: 200, body: 'ok' };
   }
 
@@ -39,7 +55,7 @@ export const handler = async (event) => {
 <blockquote style="margin:20px 0;padding:14px 16px;border-left:3px solid #063D64;background:#f4f6f8;font:16px/1.5 Georgia,serif;white-space:pre-wrap">${esc(beitrag.text)}</blockquote>
 <p style="font:15px sans-serif">Abo-Nummer geprüft? Dann:</p>
 <p><a href="${link}" style="display:inline-block;background:#063D64;color:#fff;padding:12px 20px;font:600 15px sans-serif;text-decoration:none">Beitrag freigeben</a></p>
-<p style="font:13px sans-serif;color:#666">Nicht freigeben: diese Mail einfach ignorieren. Veröffentlicht werden nur Name, Ort, Datum und Text.</p>`;
+<p style="font:13px sans-serif;color:#666">Nicht freigeben: diese Mail einfach ignorieren. Veröffentlicht werden nur Name, Ort, Datum und Text. Der Link gilt ${GUELTIG_TAGE} Tage.</p>`;
 
   const antwort = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',

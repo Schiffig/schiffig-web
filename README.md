@@ -153,6 +153,19 @@ einfügen», Begrüssung (automatisch geschrieben) bei Bedarf anpassen, Testmail
 Keine externen Schriften (alle Schriften werden selbst ausgeliefert), kein Tracking,
 keine Cookies. Darum kein Cookie-Banner nötig. Einzige externe Ressource: Decap CMS unter `/admin`.
 
+### Sicherheit
+- **Sicherheits-Header** (`netlify.toml`): Content-Security-Policy (Skripte, Schriften und Verbindungen nur
+  von der eigenen Seite), kein Einbetten in fremde Seiten, keine Adressweitergabe, kein Kamera-/Standortzugriff.
+- **CMS** (`public/admin/index.html`): Decap in fester Version mit Prüfsumme (SRI). Update: Version ändern,
+  Prüfsumme neu berechnen: `curl -sL https://registry.npmjs.org/decap-cms/-/decap-cms-X.Y.Z.tgz | tar xzO package/dist/decap-cms.js | openssl dgst -sha384 -binary | base64`
+- **Formulare:** Honeypot-Feld, Spamfilter von Netlify, zusätzlich verwirft die Debatte Beiträge mit mehr als
+  zwei Links oder Links im Namen. Alle Eingaben werden vor der Anzeige maskiert.
+- **Freigabe-Links:** signiert (HMAC mit `FREIGABE_SECRET`), unveränderbar, 30 Tage gültig, nur für offene
+  Debatten, Veröffentlichung erst nach Klick auf «Jetzt veröffentlichen».
+- **Schlüssel** liegen nur in Netlify (Umgebungsvariablen), nie im Code. `GITHUB_TOKEN`: Fine-grained Token,
+  nur für dieses Repository, nur «Contents: Read and write», mit Ablaufdatum.
+- **Konten:** Zwei-Faktor-Anmeldung bei GitHub, Netlify, Brevo und Infomaniak einschalten.
+
 ### Mehrsprachigkeit
 Deutsch ist Standard. FR und EN sind in `astro.config.mjs` vorbereitet (`/fr`, `/en`), Seiten folgen.
 

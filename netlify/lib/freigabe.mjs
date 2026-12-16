@@ -13,7 +13,10 @@ export function erstelleToken(beitrag, secret) {
   return `${daten}.${signiere(daten, secret)}`;
 }
 
-/** Token prüfen. Gibt den Beitrag zurück oder null, wenn der Link nicht stimmt. */
+/** Wie lange ein Freigabe-Link gilt. */
+export const GUELTIG_TAGE = 30;
+
+/** Token prüfen. Gibt den Beitrag zurück oder null, wenn der Link nicht stimmt oder abgelaufen ist. */
 export function pruefeToken(token, secret) {
   const [daten, sig] = String(token || '').split('.');
   if (!daten || !sig || !secret) return null;
@@ -21,7 +24,9 @@ export function pruefeToken(token, secret) {
   const ist = Buffer.from(sig);
   if (soll.length !== ist.length || !timingSafeEqual(soll, ist)) return null;
   try {
-    return JSON.parse(unb64(daten));
+    const b = JSON.parse(unb64(daten));
+    if (b.bis && Date.now() > b.bis) return { ...b, abgelaufen: true };
+    return b;
   } catch {
     return null;
   }

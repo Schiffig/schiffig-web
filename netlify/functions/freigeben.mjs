@@ -17,6 +17,8 @@ export const handler = async (event) => {
       : event.queryStringParameters?.t;
   const b = pruefeToken(token, FREIGABE_SECRET);
   if (!b) return ungueltig();
+  if (b.abgelaufen)
+    return seite('Link abgelaufen', '<h1>Dieser Freigabe-Link ist abgelaufen.</h1><p>Freigabe-Links gelten 30 Tage. Den Beitrag bei Bedarf im CMS von Hand eintragen.</p>', 410);
 
   const vorschau = `<blockquote>${esc(b.text)}</blockquote><p class="meta">${esc(b.name)}${b.ort ? ', ' + esc(b.ort) : ''} · ${esc(b.datum)}</p>`;
 
@@ -44,6 +46,7 @@ export const handler = async (event) => {
     if (!m) return seite('Fehler', '<h1>Die Debatten-Datei hat ein unerwartetes Format.</h1>', 500);
 
     const daten = YAML.parse(m[1]) || {};
+    if (daten.status === 'geschlossen') return seite('Debatte geschlossen', '<h1>Diese Debatte ist geschlossen.</h1><p>Es werden keine Beiträge mehr freigegeben.</p>', 409);
     const liste = Array.isArray(daten.beitraege) ? daten.beitraege : [];
     if (liste.some((x) => x.name === b.name && String(x.text).trim() === b.text)) {
       return seite('Schon freigegeben', `<h1>Dieser Beitrag ist bereits freigegeben.</h1>${vorschau}<p><a href="/debatte/${esc(b.debatte)}/">Zur Debatte</a></p>`);
