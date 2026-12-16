@@ -20,6 +20,11 @@ import Base from '../layouts/Base.astro';
     document.getElementById('text')!.textContent =
       'Wir haben Ihnen eine E-Mail geschickt. Bitte bestätigen Sie darin Ihre Anmeldung – erst dann erhalten Sie den Newsletter.';
   }
+  if (art === 'bestaetigt') {
+    document.getElementById('titel')!.textContent = 'Willkommen an Bord!';
+    document.getElementById('text')!.textContent =
+      'Ihre Anmeldung ist bestätigt. Sie erhalten den SCHIFFIG-Newsletter ab jetzt einmal pro Ausgabe.';
+  }
   if (art === 'debatte') {
     document.getElementById('titel')!.textContent = 'Danke für Ihren Beitrag.';
     document.getElementById('text')!.textContent =
