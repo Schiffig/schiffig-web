@@ -53,9 +53,9 @@ export const ABO_ADRESSE = {
 /** Mediadaten gemäss Insertions-Preisliste, Stand 11/2026. Preise in CHF. */
 /** Die drei Online-Plätze. Die Schlüssel entsprechen den Plätzen im CMS (Collection «anzeigen»). */
 export const ONLINE_PLAETZE = {
-  startseite: { name: 'Startseite', text: 'Reihe «Partner von SCHIFFIG», bis zu drei Anzeigen, die Reihenfolge wechselt täglich.' },
-  artikel: { name: 'Blog', text: 'Eine Anzeige am Ende der Blogartikel.' },
-  ausgabe: { name: 'Ausgaben', text: 'Eine Anzeige auf der Seite der aktuellen Ausgabe und im Archiv.' },
+  startseite: { name: 'Startseite', text: 'Reihe «Partner von SCHIFFIG»' },
+  artikel: { name: 'Blog', text: 'Am Ende der Artikel' },
+  ausgabe: { name: 'Ausgaben', text: 'Aktuelle Ausgabe und Archiv' },
 } as const;
 export type OnlinePlatz = keyof typeof ONLINE_PLAETZE;
 

@@ -155,7 +155,7 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
     color: #fff; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 0.98;
     margin: 24px 0 24px; max-width: 13ch;
   }
-  .zitat { font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; color: #dbe6f0; max-width: 40ch; margin-bottom: 32px; }
+  .zitat { font-family: var(--kursiv); font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; color: #dbe6f0; max-width: 40ch; margin-bottom: 32px; }
   .knoepfe { display: flex; gap: 12px; flex-wrap: wrap; }
   .rand { background: transparent; border-color: var(--hellblau); }
   .rand:hover { background: rgba(255, 255, 255, 0.08); }
@@ -205,7 +205,7 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
   /* ---------- 03 Debatte ---------- */
   .debatte { background: var(--papier-2); margin-top: clamp(72px, 9vw, 128px); padding: clamp(48px, 6vw, 88px) 0; }
   .frage {
-    font-size: clamp(2.2rem, 5.6vw, 5.4rem); font-style: italic; font-weight: 380; line-height: 1.04; letter-spacing: -0.035em;
+    font-family: var(--kursiv); font-size: clamp(2.2rem, 5.6vw, 5.4rem); font-style: italic; font-weight: 380; line-height: 1.04; letter-spacing: -0.035em;
     margin: 0 0 36px; max-width: 20ch; text-wrap: balance;
   }
   .frage a { color: var(--blau); text-decoration: none; }

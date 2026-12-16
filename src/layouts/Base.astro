@@ -1,11 +1,16 @@
 ---
-// Schrift: Schibsted Grotesk als selbst ausgelieferter Ersatz für Forma DJR (Heftschrift) –
-// im Vergleich mit dem Heftsatz die ähnlichste freie Grotesk (offen, gerade Formen, grosse x-Höhe).
-// Die Kursive wird echt geladen, damit Zitate nicht künstlich schräg gestellt werden.
+// Schriften (alle selbst ausgeliefert):
+// – Fliesstext: Schibsted Grotesk, die freie Schrift, die dem Heft-Fliesstext (Forma DJR Text) am nächsten kommt
+// – Titel, Menü, Knöpfe: Inter
+// – Zitate und Leads kursiv: Source Serif 4 Italic
 import '@fontsource-variable/schibsted-grotesk/wght.css';
 import '@fontsource-variable/schibsted-grotesk/wght-italic.css';
+import '@fontsource-variable/inter/opsz.css';
+import '@fontsource-variable/inter/opsz-italic.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
 import '../styles/global.css';
-import sansFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import sansFont from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
+import laufFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../site';
@@ -34,6 +39,7 @@ const ogBild = new URL(bild, Astro.site);
     <meta name="description" content={beschreibung} />
     <link rel="canonical" href={canonical} />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={laufFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="SCHIFFIG Blog" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />

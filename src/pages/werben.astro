@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import Anzeige from '../components/Anzeige.astro';
 import { MEDIADATEN as M, ONLINE_PLAETZE as P, type OnlinePlatz } from '../site';
+import { laufendeAnzeigen } from '../lib';
 
 const chf = (n: number) => `${n.toLocaleString('de-CH')}.–`;
 /** «Startseite, Blog und Ausgaben» – Aufzählung mit «und» vor dem letzten Teil. */
 const aufzaehlen = (teile: string[]) => (teile.length < 2 ? teile.join('') : `${teile.slice(0, -1).join(', ')} und ${teile.at(-1)}`);
 const onlineText = (f: (typeof M.formate)[number]) =>
   aufzaehlen([...f.online.map((p) => P[p].name), ...(f.newsletter ? ['Hinweis im Newsletter'] : [])]);
-/** Welche Formate einen Platz enthalten, z. B. «1/1 · 1/2». */
-const formateFuer = (platz: OnlinePlatz) => M.formate.filter((f) => f.online.includes(platz)).map((f) => f.kurz).join(' · ');
+/** Eine laufende Anzeige als Beispiel, damit Inserenten sehen, wie es wirkt. */
+const beispiel = (await laufendeAnzeigen('artikel'))[0];
 /** Knopf nur zeigen, wenn die Datei in public/ liegt – sonst führte er ins Leere. */
 const dossierDa = existsSync(join(process.cwd(), 'public', M.dossier.pfad));
 const dossierLabel = `${M.dossier.titel} herunterladen`;
@@ -72,26 +74,54 @@ const dossierMeta = `PDF, ${M.dossier.seiten} Seiten`;
 
     <section class="abschnitt" aria-labelledby="po">
       <div class="abschnitt-titel"><h2 id="po">Print und online, immer zusammen</h2></div>
-      <div class="po-einleitung">
-        <p class="po-lead">{M.online.stil} {M.online.laufzeit}</p>
-        <p class="byline">{M.online.datenschutz}</p>
-      </div>
 
-      <h3 class="meta unter">Die drei Plätze auf schiffig.ch</h3>
-      <ol class="plaetze">
-        {(Object.keys(P) as OnlinePlatz[]).map((k, i) => (
-          <li>
-            <span class="p-nr">0{i + 1}</span>
-            <h4>{P[k].name}</h4>
-            <p>{P[k].text}</p>
-            <p class="byline">Inklusive bei {formateFuer(k)}</p>
-          </li>
-        ))}
+      <ol class="ablauf" aria-label="So funktioniert es">
+        <li><span class="schritt">1</span><h3>Sie buchen ein Inserat im Heft</h3><p>Format und Anzahl Ausgaben wie oben.</p></li>
+        <li><span class="schritt">2</span><h3>Sie schicken uns Bild, Zeile und Link</h3><p>Die Liste unten zeigt, was es braucht.</p></li>
+        <li><span class="schritt">3</span><h3>Ihre Anzeige erscheint auf schiffig.ch</h3><p>Rund drei Monate, so lange wie die Ausgabe.</p></li>
       </ol>
 
+      <div class="beispiel">
+        <div class="beispiel-bild">
+          {beispiel ? <Anzeige anzeige={beispiel} variante="band" /> : <p class="byline">Beispiel folgt.</p>}
+          <p class="byline beispiel-hinweis">So sieht eine Anzeige auf schiffig.ch aus.</p>
+        </div>
+        <ul class="merkmale">
+          <li><h3>Im Stil des Magazins</h3><p>Bild, Firma, eine Zeile, kurzer Text, Link. Keine blinkenden Banner.</p></li>
+          <li><h3>Klar gekennzeichnet</h3><p>Mit dem Hinweis «Anzeige», wie es sich gehört.</p></li>
+          <li><h3>Ohne Tracking</h3><p>Keine Werbenetzwerke. Der Link trägt nur utm_source=schiffig.ch – so sehen Sie in Ihrer Statistik, wer von uns kommt.</p></li>
+        </ul>
+      </div>
+
+      <h3 class="zwischentitel" id="wo">Wo erscheint Ihre Anzeige?</h3>
+      <div class="matrix-rahmen">
+        <table class="matrix" aria-labelledby="wo">
+          <thead>
+            <tr>
+              <th scope="col">Inserat im Heft</th>
+              {(Object.keys(P) as OnlinePlatz[]).map((k) => <th scope="col"><span class="m-name">{P[k].name}</span><span class="m-text">{P[k].text}</span></th>)}
+              <th scope="col"><span class="m-name">Newsletter</span><span class="m-text">Hinweis mit Bild</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {M.formate.map((f) => (
+              <tr>
+                <th scope="row">{f.kurz} <span class="m-text">Seite</span></th>
+                {(Object.keys(P) as OnlinePlatz[]).map((k) => <td>{f.online.includes(k) ? <span class="ja" aria-label="ja">✓</span> : <span class="nein" aria-label="nein">–</span>}</td>)}
+                <td>{f.newsletter ? <span class="ja" aria-label="ja">✓</span> : <span class="extra">+ CHF {chf(M.zusatz[0].preis)}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
       <div class="zwei">
+        <div class="kasten">
+          <h3 class="zwischentitel">Das brauchen wir von Ihnen</h3>
+          <ul class="checkliste">{M.online.anlieferung.map((a) => <li>{a}</li>)}</ul>
+        </div>
         <div>
-          <h3 class="meta unter">Zusatzleistungen</h3>
+          <h3 class="zwischentitel">Zusätzlich buchbar</h3>
           <ul class="zusatz">
             {M.zusatz.map((z) => (
               <li>
@@ -100,10 +130,6 @@ const dossierMeta = `PDF, ${M.dossier.seiten} Seiten`;
               </li>
             ))}
           </ul>
-        </div>
-        <div>
-          <h3 class="meta unter">Das braucht es für die Online-Anzeige</h3>
-          <ul class="liste">{M.online.anlieferung.map((a) => <li>{a}</li>)}</ul>
         </div>
       </div>
     </section>
@@ -148,25 +174,75 @@ const dossierMeta = `PDF, ${M.dossier.seiten} Seiten`;
 
   .hinweise { padding-left: 1.1em; margin: 8px 0 0; }
 
-  .po-einleitung { max-width: 62ch; }
-  .po-lead { font-size: 1.15rem; }
-  .unter { margin: 40px 0 16px; }
-  .plaetze { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .plaetze { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
-  .plaetze li { border-top: 2px solid var(--blau); padding-top: 14px; }
-  .p-nr { font-family: var(--sans); font-size: 0.8rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
-  .plaetze h4, .zusatz h4 { font-size: 1.3rem; margin: 4px 0 8px; }
-  .plaetze p { margin-bottom: 6px; }
+  .zwischentitel { font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 56px 0 18px; }
+
+  /* Ablauf in drei Schritten: liest sich von links nach rechts */
+  .ablauf { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 14px; grid-template-columns: 1fr; counter-reset: none; }
+  @media (min-width: 760px) { .ablauf { grid-template-columns: repeat(3, 1fr); gap: 0; } }
+  .ablauf li { position: relative; background: var(--papier-2); padding: 22px 24px 20px; }
+  @media (min-width: 760px) {
+    .ablauf li + li { margin-left: 22px; }
+    .ablauf li:not(:last-child)::after {
+      content: ''; position: absolute; right: -22px; top: 50%; translate: 0 -50%;
+      border: 11px solid transparent; border-left: 11px solid var(--papier-2); border-right: 0;
+      width: 0; height: 0; z-index: 1;
+    }
+  }
+  .schritt {
+    display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--blau); color: #fff; font-family: var(--sans); font-weight: 700; font-size: 0.9rem; margin-bottom: 12px;
+  }
+  .ablauf h3 { font-size: 1.1rem; margin: 0 0 4px; line-height: 1.25; }
+  .ablauf p { margin: 0; color: var(--text-2); font-size: 0.95rem; }
+
+  /* Beispiel-Anzeige mit den drei Merkmalen daneben */
+  .beispiel { display: grid; gap: 28px; grid-template-columns: 1fr; margin-top: 48px; align-items: start; }
+  @media (min-width: 900px) { .beispiel { grid-template-columns: 1.15fr 1fr; gap: 56px; } }
+  .beispiel-bild { border: 1px solid var(--linie); padding: clamp(16px, 2.5vw, 28px); background: #fff; }
+  .beispiel-hinweis { margin: 14px 0 0; }
+  .merkmale { list-style: none; padding: 0; margin: 0; }
+  .merkmale li { border-top: 2px solid var(--blau); padding: 14px 0 18px; }
+  .merkmale h3 { font-size: 1.15rem; margin: 0 0 4px; }
+  .merkmale p { margin: 0; color: var(--text-2); }
+
+  /* Welche Plätze bei welchem Format */
+  .matrix-rahmen { overflow-x: auto; }
+  .matrix { width: 100%; border-collapse: collapse; font-family: var(--sans); min-width: 520px; }
+  .matrix th, .matrix td { padding: 14px 10px; border-bottom: 1px solid var(--linie); text-align: center; vertical-align: middle; }
+  .matrix thead th { border-bottom: 2px solid var(--blau); vertical-align: bottom; font-weight: 600; }
+  .matrix th:first-child { text-align: left; padding-left: 0; }
+  .matrix tbody th { font-family: var(--titel); font-size: 1.2rem; font-weight: 700; color: var(--blau); }
+  .m-name { display: block; font-size: 0.95rem; color: var(--text); }
+  .m-text { display: block; font-size: 0.75rem; font-weight: 400; color: var(--text-2); margin-top: 2px; }
+  .matrix tbody th .m-text { display: inline; font-family: var(--sans); font-size: 0.8rem; }
+  .ja { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blau); color: #fff; font-size: 0.9rem; font-weight: 700; }
+  .nein { color: var(--linie); font-size: 1.2rem; }
+  .extra { font-size: 0.78rem; color: var(--text-2); white-space: nowrap; }
+  /* Handy: alle Spalten auf einen Blick, ohne seitliches Scrollen */
+  @media (max-width: 599px) {
+    .matrix { min-width: 0; }
+    .matrix th, .matrix td { padding: 12px 2px; }
+    .matrix .m-text { display: none; }
+    .m-name { font-size: 0.78rem; }
+    .matrix thead th:first-child { font-size: 0.78rem; }
+    .ja { width: 24px; height: 24px; font-size: 0.8rem; }
+    .extra { font-size: 0.7rem; white-space: normal; }
+  }
 
   .zwei { display: grid; gap: 8px 56px; grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .zwei { grid-template-columns: 1.2fr 1fr; } }
+  @media (min-width: 900px) { .zwei { grid-template-columns: 1fr 1.2fr; } }
+  .kasten { background: var(--papier-2); padding: 4px clamp(20px, 3vw, 32px) 24px; margin-top: 40px; }
+  .kasten .zwischentitel { margin-top: 24px; }
+  .checkliste { list-style: none; padding: 0; margin: 0; }
+  .checkliste li { position: relative; padding: 8px 0 8px 30px; border-top: 1px solid var(--linie); }
+  .checkliste li:first-child { border-top: 0; }
+  .checkliste li::before { content: '✓'; position: absolute; left: 0; top: 8px; color: var(--blau); font-weight: 700; }
   .zusatz { list-style: none; padding: 0; margin: 0; }
   .zusatz li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-top: 1px solid var(--linie); padding: 16px 0; }
   .zusatz li:last-child { border-bottom: 1px solid var(--linie); }
+  .zusatz h4 { font-size: 1.15rem; margin: 0 0 4px; }
   .zusatz p { margin: 0; color: var(--text-2); }
   .preis { font-family: var(--titel); font-weight: 700; color: var(--blau); font-size: 1.2rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .liste { padding-left: 1.1em; margin: 0; }
-  .liste li { margin-bottom: 6px; }
 
   .kontakt { background: var(--papier-2); padding: clamp(24px, 4vw, 40px); max-width: 760px; }
   .kontakt h2 { font-size: 1.5rem; margin-bottom: 10px; }

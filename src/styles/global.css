@@ -13,13 +13,14 @@
   --text-2: #4a5763;
   --linie: #d9d5cb;
 
-  /* Wie im Heft: durchgehend Forma DJR (Grotesk) – Lauftext in Forma DJR Text, Titel in Forma DJR Display.
-     Es gibt keine Serifenschrift. Forma DJR ist lizenzpflichtig: Liegt eine Web-Lizenz vor, die Dateien
-     in public/fonts/ legen und per @font-face einbinden. Bis dahin übernimmt Schibsted Grotesk, selbst ausgeliefert
-     (keine externen Schriften). */
+  /* Fliesstext wie im Heft (Forma DJR Text). Forma DJR ist lizenzpflichtig: Liegt eine Web-Lizenz vor,
+     die Dateien in public/fonts/ legen und per @font-face einbinden. Bis dahin übernimmt Schibsted Grotesk,
+     die ähnlichste freie Schrift. Titel, Menü und Knöpfe bleiben in Inter, Zitate und Leads kursiv in
+     Source Serif 4. Alles selbst ausgeliefert (keine externen Schriften). */
   --lauf: 'Forma DJR Text', 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --sans: 'Forma DJR Text', 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --titel: 'Forma DJR Display', 'Forma DJR Text', 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --titel: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --kursiv: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
 
   --breit: 1280px;
   --text-breit: 700px;
@@ -104,7 +105,7 @@ main { padding-bottom: 96px; }
 .byline { font-family: var(--sans); font-size: 0.84rem; color: var(--text-2); }
 .byline strong { color: var(--text); font-weight: 600; }
 
-.deck { font-style: italic; font-weight: 400; color: var(--text-2); line-height: 1.45; letter-spacing: -0.005em; }
+.deck { font-family: var(--kursiv); font-style: italic; font-weight: 400; color: var(--text-2); line-height: 1.45; letter-spacing: -0.005em; }
 
 /* ---------- Seitenkopf ---------- */
 
@@ -116,7 +117,7 @@ main { padding-bottom: 96px; }
 .seitenkopf h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; max-width: 16ch; }
 .seitenkopf .lead { margin-top: 18px; font-size: clamp(1.2rem, 2vw, 1.45rem); max-width: 40ch; }
 /* Einleitungssätze sind keine Zitate: gerade, nur in der Zweitfarbe */
-.seitenkopf .lead { color: var(--text-2); }
+.seitenkopf .lead:not(.gerade) { font-family: var(--kursiv); font-style: italic; color: var(--text-2); }
 .seitenkopf .kicker { display: block; margin-bottom: 18px; }
 
 /* ---------- Abschnitte ---------- */
@@ -189,7 +190,7 @@ a:hover .zoom svg, a:hover .zoom img, .zoom:hover svg, .zoom:hover img { transfo
 .fliesstext blockquote {
   margin: 1.8em 0; padding: 0.6em 0 0.6em;
   border-top: 1px solid var(--blau); border-bottom: 1px solid var(--blau);
-  font-style: italic; font-size: 1.65rem; line-height: 1.3; color: var(--blau); letter-spacing: -0.01em;
+  font-family: var(--kursiv); font-style: italic; font-size: 1.65rem; line-height: 1.3; color: var(--blau); letter-spacing: -0.01em;
 }
 .fliesstext blockquote p { margin: 0; }
 .fliesstext ul, .fliesstext ol { padding-left: 1.2em; }
