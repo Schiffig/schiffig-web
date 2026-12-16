@@ -21,7 +21,7 @@ const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
         <input id="nl-mail" name="EMAIL" type="email" autocomplete="email" placeholder="Ihre E-Mail-Adresse" required />
         <button type="submit">Anmelden →</button>
       </div>
-      <!-- Felder, die Brevo erwartet: Spam-Falle (muss leer bleiben) und Sprache -->
+      <!-- Spam-Falle (muss leer bleiben) und Sprache -->
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-falle" />
       <input type="hidden" name="locale" value="de" />
       <label class="zustimmung"><input type="checkbox" name="OPT_IN" value="1" required /> Ja, ich möchte den SCHIFFIG-Newsletter per E-Mail erhalten.</label>
@@ -58,7 +58,7 @@ const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
     const knopf = form.querySelector<HTMLButtonElement>('button');
     if (knopf) knopf.disabled = true;
     try {
-      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+      const r = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form) as any), headers: { accept: 'application/json' } });
       const j = await r.json();
       if (j.success) {
         form.reset();

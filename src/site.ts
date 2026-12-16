@@ -12,8 +12,8 @@ export const SITE = {
  * die URL im action-Attribut, z. B. https://xxxx.sibforms.com/serve/…).
  * Leer = das Anmeldefeld zeigt «öffnet mit dem Start des Newsletters».
  */
-export const NEWSLETTER_ACTION =
-  'https://bb5aaedc.sibforms.com/serve/MUIFAI1mAw12e7r68d8-KP_fb2hycxIm6Hn_sCCTuNN_XZSpmnG8xKHOpnkcagoYC9kMZgfbO1IMkng6xMt6Wh_o3MZSouItWPmo-YkDoH4LA8StBo7iRCQaF7kmAkWPz4vCn8WRUwL12jr1NVcoPZ19ZoeO11CwcfDmQ2-YHCiS5YIBuiiBCxDlKTnM9mkZSTMnvfTfamTn-fFJyA==';
+/** Newsletter-Anmeldung läuft über unsere Netlify-Funktion (netlify/functions/newsletter.mjs). */
+export const NEWSLETTER_ACTION = '/.netlify/functions/newsletter';
 
 export const NAV = [
   { href: '/ausgabe', label: 'Aktuelle Ausgabe' },
