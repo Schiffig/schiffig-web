@@ -151,13 +151,14 @@ einfügen», Begrüssung (automatisch geschrieben) bei Bedarf anpassen, Testmail
 
 ### Datenschutz
 Keine externen Schriften (alle Schriften werden selbst ausgeliefert), kein Tracking,
-keine Cookies. Darum kein Cookie-Banner nötig. Einzige externe Ressource: Decap CMS unter `/admin`.
+keine Cookies. Darum kein Cookie-Banner nötig. Keine externen Ressourcen (auch das CMS unter `/admin` wird selbst ausgeliefert).
 
 ### Sicherheit
 - **Sicherheits-Header** (`netlify.toml`): Content-Security-Policy (Skripte, Schriften und Verbindungen nur
   von der eigenen Seite), kein Einbetten in fremde Seiten, keine Adressweitergabe, kein Kamera-/Standortzugriff.
-- **CMS** (`public/admin/index.html`): Decap in fester Version mit Prüfsumme (SRI). Update: Version ändern,
-  Prüfsumme neu berechnen: `curl -sL https://registry.npmjs.org/decap-cms/-/decap-cms-X.Y.Z.tgz | tar xzO package/dist/decap-cms.js | openssl dgst -sha384 -binary | base64`
+- **CMS:** Decap wird selbst ausgeliefert (`public/admin/decap-cms-3.20.0.js`, aus dem npm-Paket), keine
+  fremde Quelle. Update: `curl -sL https://registry.npmjs.org/decap-cms/-/decap-cms-X.Y.Z.tgz | tar xzO package/dist/decap-cms.js > public/admin/decap-cms-X.Y.Z.js`,
+  Dateinamen in `public/admin/index.html` anpassen, alte Datei löschen.
 - **Formulare:** Honeypot-Feld, Spamfilter von Netlify, zusätzlich verwirft die Debatte Beiträge mit mehr als
   zwei Links oder Links im Namen. Alle Eingaben werden vor der Anzeige maskiert.
 - **Freigabe-Links:** signiert (HMAC mit `FREIGABE_SECRET`), unveränderbar, 30 Tage gültig, nur für offene
