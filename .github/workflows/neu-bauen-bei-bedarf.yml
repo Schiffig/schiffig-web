@@ -1,0 +1,31 @@
+# Prüft jeden Morgen (ca. 5 Uhr Schweizer Zeit), ob die Webseite wegen eines Datums neu gebaut werden muss:
+# eine Anzeige beginnt oder ist ausgelaufen, oder eine Ausgabe wird nach 2 Jahren frei.
+# Nur dann wird Netlify angestossen – jeder Build kostet Netlify-Credits.
+# Von Hand («Run workflow») wird immer gebaut.
+# Einrichtung: In Netlify unter Site configuration → Build hooks einen Hook anlegen
+# und dessen URL in GitHub als Secret NETLIFY_BUILD_HOOK speichern.
+name: Neu bauen bei Bedarf
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Muss heute gebaut werden?
+        id: pruefen
+        run: |
+          ergebnis="$(node scripts/neubau-noetig.mjs)"
+          echo "$ergebnis"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${ergebnis%%$'\n'*}" = "ja" ]; then
+            echo "bauen=ja" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Netlify-Build auslösen
+        if: steps.pruefen.outputs.bauen == 'ja'
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Secret NETLIFY_BUILD_HOOK fehlt"; exit 1; fi
+          curl -fsS -X POST -d '{}' "$HOOK"

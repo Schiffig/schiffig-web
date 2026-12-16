@@ -1,6 +1,8 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  # Kein Build (und keine Credits), wenn sich nur README, GitHub-Einstellungen oder Hilfsskripte geändert haben.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)README.md' ':(exclude).github' ':(exclude)scripts'"
 
 [functions]
   directory = "netlify/functions"

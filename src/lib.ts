@@ -35,8 +35,8 @@ export function istFrei(erschienen: Date, heute = new Date()) {
 
 /**
  * Anzeigen, die am Build-Tag laufen (von ≤ heute ≤ bis, «bis» gilt inklusive)
- * und für den Platz gebucht sind. Die Reihenfolge wechselt täglich, damit
- * alle Inserenten gleich oft zuoberst stehen.
+ * und für den Platz gebucht sind. Die Reihenfolge wechselt mit jedem Neubau
+ * (nach Datum), damit nicht immer dieselbe Firma zuoberst steht.
  */
 export async function laufendeAnzeigen(platz: 'startseite' | 'artikel' | 'ausgabe', heute = new Date()) {
   const tag = new Date(heute.toISOString().slice(0, 10));

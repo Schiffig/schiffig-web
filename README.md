@@ -67,8 +67,10 @@ Die **ganze Ausgabe** wird erst **zwei Jahre nach dem Erscheinungsdatum** frei. 
 - Das PDF kann jederzeit im Feld «Ganze Ausgabe (PDF)» hochgeladen werden. Es liegt im
   nicht öffentlichen Ordner `volltexte/` und wird erst nach Ablauf der Frist veröffentlicht.
 - Bis dahin steht auf der Ausgabeseite «Online frei lesbar ab …» und der Abo-Button.
-- Die Seite wird jeden Morgen automatisch neu gebaut (`.github/workflows/taeglich-neu-bauen.yml`),
-  damit fällige Ausgaben ohne Zutun freigeschaltet werden.
+- Jeden Morgen prüft GitHub (`.github/workflows/neu-bauen-bei-bedarf.yml`), ob eine Ausgabe frei wird
+  oder eine Anzeige beginnt oder endet, und baut die Seite nur dann neu. Jeder Netlify-Build kostet
+  Credits; darum kein Neubau ohne Grund. Änderungen nur an README, `.github` oder `scripts` lösen
+  ebenfalls keinen Build aus (`ignore` in `netlify.toml`).
 - Die Frist steht in `src/lib.ts` (`SPERRFRIST_JAHRE`) und `src/integrations/volltexte.mjs`.
 
 Auch Blog-Beiträge zu Heftartikeln sind gekürzte Fassungen, nicht der ganze Heftartikel.
@@ -89,7 +91,7 @@ kurzer Text, ein Bild im Querformat (mind. 1200 × 800 Pixel, ohne Text im Bild)
 Dazu das **Format** (die Plätze ergeben sich daraus; «Plätze» nur ausfüllen, um abzuweichen)
 und die **Laufzeit**. Die drei Plätze:
 
-- **Startseite:** Reihe «Partner von SCHIFFIG» mit bis zu drei Anzeigen, Reihenfolge wechselt täglich.
+- **Startseite:** Reihe «Partner von SCHIFFIG» mit bis zu drei Anzeigen, Reihenfolge wechselt mit jedem Neubau.
 - **Blogartikel:** eine Anzeige am Ende des Artikels.
 - **Ausgaben:** eine Anzeige auf der aktuellen Ausgabe und im Archiv.
 
