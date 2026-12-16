@@ -1,4 +1,5 @@
 ---
+import Editorial from '../../components/Editorial.astro';
 import { render } from 'astro:content';
 import { ABO_SHOP } from '../../site';
 import Base from '../../layouts/Base.astro';
@@ -45,7 +46,7 @@ const pdf = frei && a.volltext ? `/volltexte/${a.volltext.split('/').pop()}` : u
         )}
       </div>
       <div>
-        <blockquote class="editorial">{a.editorial.titel && <p class="kicker">Editorial · {a.editorial.titel}</p>}<p>«{a.editorial.zitat}»</p><footer>{a.editorial.autor}</footer></blockquote>
+        <div class="ed-platz"><Editorial ausgabe={ausgabe} /></div>
         <div class="fliesstext"><Content /></div>
         {teaser.map((z) => (
           <article class="teaser-block">
@@ -74,12 +75,9 @@ const pdf = frei && a.volltext ? `/volltexte/${a.volltext.split('/').pop()}` : u
   .links { display: grid; gap: 16px; align-content: start; max-width: 320px; }
   .links .button { justify-self: start; }
   @media (min-width: 900px) { .ausgabe { grid-template-columns: 320px 1fr; gap: 64px; } }
-  .editorial { margin: 0 0 24px; }
-  .editorial .kicker { font-style: normal; font-size: 0.75rem; }
+  .ed-platz { margin: 0 0 24px; }
   .legende { margin: 0; }
   .hinweis { margin: 0; }
-  .editorial p { font-family: var(--kursiv); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blau); margin-bottom: 8px; }
-  .editorial footer { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); }
   .teaser-block { border-top: 1px solid var(--linie); padding-top: 20px; margin-top: 24px; }
   .teaser-block h2 { font-size: 1.6rem; margin: 6px 0 10px; }
   .iv-titel { margin: 40px 0 8px; }

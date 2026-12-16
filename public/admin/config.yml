@@ -46,6 +46,7 @@ collections:
           - { name: titel, label: "Titel des Editorials", widget: string, required: false }
           - { name: zitat, label: Zitat, widget: text }
           - { name: autor, label: Autor, widget: string, default: Chefredaktion }
+          - { name: foto, label: "Porträt (quadratisch, wird rund angezeigt)", widget: image, required: false, media_folder: /src/assets/editorial, public_folder: ../../assets/editorial }
       - name: inhalt
         label: Inhaltsverzeichnis
         widget: list

@@ -1,0 +1,30 @@
+---
+/**
+ * Editorial einer Ausgabe: Zitat und Autor/in, mit rundem Porträt wie im Heft.
+ * Das Foto ist optional (Feld editorial.foto in der Ausgabe).
+ */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { ausgabe: CollectionEntry<'ausgaben'>; }
+const e = Astro.props.ausgabe.data.editorial;
+const [name, ...rolle] = e.autor.split(',');
+---
+<blockquote class="editorial">
+  {e.titel && <p class="kicker">Editorial · {e.titel}</p>}
+  <p class="ed-zitat">«{e.zitat}»</p>
+  <footer>
+    {e.foto && <Image class="ed-foto" src={e.foto} alt={`Porträt ${name.trim()}`} width={112} height={112} widths={[56, 112, 168]} sizes="56px" />}
+    <span><strong>{name.trim()}</strong>{rolle.length > 0 && <span class="ed-rolle">{rolle.join(',').trim()}</span>}</span>
+  </footer>
+</blockquote>
+
+<style>
+  .editorial { margin: 0; max-width: 52ch; }
+  .editorial .kicker { font-style: normal; font-size: 0.75rem; }
+  .ed-zitat { font-family: var(--kursiv); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blau); margin: 0 0 16px; }
+  footer { display: flex; align-items: center; gap: 14px; font-family: var(--sans); font-size: 0.9rem; color: var(--text-2); }
+  footer strong { display: block; color: var(--text); font-weight: 600; }
+  .ed-rolle { display: block; font-size: 0.82rem; }
+  .ed-foto { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; background: var(--papier-2); }
+</style>

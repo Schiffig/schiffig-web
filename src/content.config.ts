@@ -21,7 +21,7 @@ const ausgaben = defineCollection({
         coverAlt: z.string().optional(),
         coverLegende: z.string().optional(),
         coverHell: z.boolean().default(false),
-        editorial: z.object({ titel: z.string().optional(), zitat: z.string(), autor: z.string() }),
+        editorial: z.object({ titel: z.string().optional(), zitat: z.string(), autor: z.string(), foto: image().optional() }),
         inhalt: z.array(
           z.object({
             seite: z.number().int().optional(),

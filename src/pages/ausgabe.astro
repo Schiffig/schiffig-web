@@ -1,4 +1,5 @@
 ---
+import Editorial from '../components/Editorial.astro';
 import { render } from 'astro:content';
 import { ABO_SHOP } from '../site';
 import Base from '../layouts/Base.astro';
@@ -18,11 +19,7 @@ const teaser = a.inhalt.filter((z) => z.teaser);
     <header class="seitenkopf">
       <span class="kicker">Aktuelle Ausgabe · Nr. {a.label} · {a.saison}</span>
       <h1>{a.titel}</h1>
-      <blockquote class="editorial">
-        {a.editorial.titel && <p class="kicker">Editorial · {a.editorial.titel}</p>}
-        <p>«{a.editorial.zitat}»</p>
-        <footer>{a.editorial.autor}</footer>
-      </blockquote>
+      <div class="ed-platz"><Editorial ausgabe={aktuell} /></div>
     </header>
     <div class="ausgabe">
       <div class="links">
@@ -53,14 +50,11 @@ const teaser = a.inhalt.filter((z) => z.teaser);
 </Base>
 
 <style>
-  .editorial { margin: 24px 0 0; max-width: 52ch; }
-  .editorial .kicker { font-style: normal; font-size: 0.75rem; }
+  .ed-platz { margin-top: 24px; }
   .teaser-block { border-top: 1px solid var(--linie); padding-top: 20px; margin-top: 24px; }
   .teaser-block h3 { font-size: 1.5rem; margin: 6px 0 10px; }
   .iv-titel { margin: 48px 0 8px; }
   .anz-platz { margin-top: 48px; }
-  .editorial p { font-family: var(--kursiv); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blau); margin-bottom: 8px; }
-  .editorial footer { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); }
   .ausgabe { display: grid; gap: 40px; grid-template-columns: 1fr; }
   .links { display: grid; gap: 16px; align-content: start; max-width: 360px; }
   .links .button { justify-self: start; }
