@@ -21,6 +21,9 @@ const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
         <input id="nl-mail" name="EMAIL" type="email" autocomplete="email" placeholder="Ihre E-Mail-Adresse" required />
         <button type="submit">Anmelden →</button>
       </div>
+      <!-- Felder, die Brevo erwartet: Spam-Falle (muss leer bleiben) und Sprache -->
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-falle" />
+      <input type="hidden" name="locale" value="de" />
       <p class="klein">Abmeldung jederzeit. <a href="/datenschutz">Datenschutz</a>{!newsletterAction && <> · Anmeldung öffnet mit dem Start des Newsletters.</>}</p>
     </form>
     <nav aria-label="Fussnavigation" class="links">
@@ -42,6 +45,7 @@ const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
 </script>
 
 <style>
+  .nl-falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .fuss { background: var(--blau-tief); color: #dbe6f0; font-family: var(--sans); font-size: 0.9rem; }
   .fuss a { color: #fff; text-decoration: none; }
   .fuss a:hover { text-decoration: underline; }

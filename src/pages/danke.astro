@@ -15,6 +15,11 @@ import Base from '../layouts/Base.astro';
 <script>
   // Text je nach Formular anpassen (?art=debatte oder ?art=kontakt)
   const art = new URLSearchParams(location.search).get('art');
+  if (art === 'newsletter') {
+    document.getElementById('titel')!.textContent = 'Fast geschafft.';
+    document.getElementById('text')!.textContent =
+      'Wir haben Ihnen eine E-Mail geschickt. Bitte bestätigen Sie darin Ihre Anmeldung – erst dann erhalten Sie den Newsletter.';
+  }
   if (art === 'debatte') {
     document.getElementById('titel')!.textContent = 'Danke für Ihren Beitrag.';
     document.getElementById('text')!.textContent =
