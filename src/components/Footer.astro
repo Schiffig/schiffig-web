@@ -24,6 +24,8 @@ const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
       <!-- Felder, die Brevo erwartet: Spam-Falle (muss leer bleiben) und Sprache -->
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-falle" />
       <input type="hidden" name="locale" value="de" />
+      <label class="zustimmung"><input type="checkbox" name="OPT_IN" value="1" required /> Ja, ich möchte den SCHIFFIG-Newsletter per E-Mail erhalten.</label>
+      <p class="nl-antwort" role="status" aria-live="polite" hidden></p>
       <p class="klein">Abmeldung jederzeit. <a href="/datenschutz">Datenschutz</a>{!newsletterAction && <> · Anmeldung öffnet mit dem Start des Newsletters.</>}</p>
     </form>
     <nav aria-label="Fussnavigation" class="links">
@@ -40,11 +42,44 @@ const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
 </footer>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('.newsletter[data-aktiv="nein"]');
-  form?.addEventListener('submit', (e) => e.preventDefault());
+  const form = document.querySelector<HTMLFormElement>('.newsletter');
+  const antwort = form?.querySelector<HTMLElement>('.nl-antwort');
+  const zeige = (text: string, ok: boolean) => {
+    if (!antwort) return;
+    antwort.textContent = text;
+    antwort.dataset.ok = ok ? 'ja' : 'nein';
+    antwort.hidden = false;
+  };
+  form?.addEventListener('submit', async (e) => {
+    if (form.dataset.aktiv !== 'ja') return e.preventDefault();
+    // Im Hintergrund an Brevo senden und die Antwort als Satz anzeigen.
+    // Klappt das nicht (z. B. alter Browser), wird das Formular normal abgeschickt.
+    e.preventDefault();
+    const knopf = form.querySelector<HTMLButtonElement>('button');
+    if (knopf) knopf.disabled = true;
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+      const j = await r.json();
+      if (j.success) {
+        form.reset();
+        zeige('Fast geschafft! Wir haben Ihnen eine E-Mail geschickt. Bitte bestätigen Sie darin Ihre Anmeldung.', true);
+      } else {
+        const fehler = j.errors ? Object.values(j.errors).join(' ') : '';
+        zeige(fehler || 'Das hat leider nicht geklappt. Bitte versuchen Sie es später nochmals.', false);
+      }
+    } catch {
+      form.submit();
+    } finally {
+      if (knopf) knopf.disabled = false;
+    }
+  });
 </script>
 
 <style>
+  .zustimmung { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; text-transform: none; letter-spacing: 0; font-size: 0.85rem; font-weight: 400; color: #c3d2e0; cursor: pointer; }
+  .zustimmung input { margin: 3px 0 0; accent-color: var(--hellblau); width: 16px; height: 16px; flex: none; }
+  .nl-antwort { margin: 12px 0 0; padding: 10px 14px; font-size: 0.95rem; border-left: 3px solid var(--hellblau); background: rgba(151, 177, 203, 0.12); color: #fff; }
+  .nl-antwort[data-ok='nein'] { border-color: #e7a6a0; }
   .nl-falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .fuss { background: var(--blau-tief); color: #dbe6f0; font-family: var(--sans); font-size: 0.9rem; }
   .fuss a { color: #fff; text-decoration: none; }
