@@ -36,6 +36,21 @@ const edFoto = a.editorial.foto ? await bild(a.editorial.foto, 48, 48) : undefin
 const artikelBilder = await Promise.all(artikel.map((x) => (x.data.bild ? bild(x.data.bild, 560, 315) : undefined)));
 const partnerBild = partner ? await bild(partner.data.bild, 560, 315) : undefined;
 
+// Begrüssung automatisch: kurz nach Erscheinen «die neue Ausgabe ist da», sonst ein Zwischen-Newsletter.
+const themen = (a.coverZeile ?? '').split('≈').map((t) => t.trim()).filter(Boolean);
+const themenText = themen.length > 3 ? `${themen.slice(0, 3).join(', ')} und mehr` : themen.length > 1 ? `${themen.slice(0, -1).join(', ')} und ${themen.at(-1)}` : themen[0];
+const tageSeitErscheinen = (Date.now() - a.erschienen.valueOf()) / 86400000;
+const neueAusgabe = tageSeitErscheinen >= -14 && tageSeitErscheinen <= 45;
+const begruessung = neueAusgabe
+  ? [
+      `die neue Ausgabe von SCHIFFIG ist da: In Nº ${a.label} dreht sich alles um «${a.titel}».${themenText ? ` Ausserdem im Heft: ${themenText}.` : ''}`,
+      `Das Editorial stammt diesmal von ${a.editorial.autor}. Und auf schiffig.ch finden Sie neue Geschichten aus dem Blog – viel Freude beim Lesen, auf Papier und online.`,
+    ]
+  : [
+      `zwischen zwei Ausgaben geht es auf schiffig.ch weiter: Hier sind die neuesten Geschichten aus unserem Blog.`,
+      `Und falls Sie die aktuelle Ausgabe Nº ${a.label} «${a.titel}» noch nicht kennen – sie ist nach wie vor erhältlich.`,
+    ];
+
 const BLAU = '#063D64', TEXT = '#0e1a24', GRAU = '#4a5763', PAPIER = '#FBFAF7', PAPIER2 = '#f2efe7', LINIE = '#d9d5cb';
 const SANS = "Helvetica, Arial, sans-serif";
 const SERIF = "Georgia, 'Times New Roman', serif";
@@ -69,8 +84,9 @@ const html = `<!DOCTYPE html>
 </td></tr>
 
 <tr><td class="rand" style="padding:32px 32px 8px;">
-  <p style="margin:0 0 16px;font-family:${SANS};font-size:16px;line-height:1.6;color:${TEXT};">Liebe Leserinnen und Leser</p>
-  <p style="margin:0;font-family:${SANS};font-size:16px;line-height:1.6;color:${TEXT};">[Hier ein, zwei persönliche Sätze der Redaktion – oder diesen Absatz löschen.]</p>
+  <p style="margin:0 0 14px;font-family:${SANS};font-size:16px;line-height:1.6;color:${TEXT};">Liebe Leserinnen und Leser,</p>
+  ${begruessung.map((t) => `<p style="margin:0 0 14px;font-family:${SANS};font-size:16px;line-height:1.6;color:${TEXT};">${esc(t)}</p>`).join('')}
+  <p style="margin:0;font-family:${SANS};font-size:16px;line-height:1.6;color:${TEXT};">Herzliche Grüsse<br>Ihre Redaktion SCHIFFIG</p>
 </td></tr>
 
 <tr><td class="rand" style="padding:24px 32px 32px;">
@@ -175,7 +191,7 @@ const betreff = `SCHIFFIG Nº ${a.label}: ${a.titel}`;
         </li>
         <li><button type="button" data-kopieren="html">HTML kopieren</button></li>
         <li>In Brevo: <em>Kampagnen → E-Mail erstellen</em> → Liste «Newsletter» wählen → beim Design <em>«Eigenen Code einfügen»</em> → HTML einfügen.</li>
-        <li>Den Begrüssungssatz in eckigen Klammern anpassen oder löschen.</li>
+        <li>Begrüssung lesen und bei Bedarf in Brevo anpassen (sie ist automatisch geschrieben).</li>
         <li>Testmail an dich senden, prüfen, dann senden oder planen.</li>
       </ol>
       <p class="ok" id="ok" role="status"></p>
