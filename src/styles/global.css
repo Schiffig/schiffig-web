@@ -15,11 +15,11 @@
 
   /* Wie im Heft: durchgehend Forma DJR (Grotesk) – Lauftext in Forma DJR Text, Titel in Forma DJR Display.
      Es gibt keine Serifenschrift. Forma DJR ist lizenzpflichtig: Liegt eine Web-Lizenz vor, die Dateien
-     in public/fonts/ legen und per @font-face einbinden. Bis dahin übernimmt Inter, selbst ausgeliefert
+     in public/fonts/ legen und per @font-face einbinden. Bis dahin übernimmt Schibsted Grotesk, selbst ausgeliefert
      (keine externen Schriften). */
-  --lauf: 'Forma DJR Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --sans: 'Forma DJR Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --titel: 'Forma DJR Display', 'Forma DJR Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lauf: 'Forma DJR Text', 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Forma DJR Text', 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --titel: 'Forma DJR Display', 'Forma DJR Text', 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --breit: 1280px;
   --text-breit: 700px;

@@ -141,7 +141,7 @@ Statistik sieht, wie viele Besucher von SCHIFFIG kommen.
   die Formularerkennung aktivieren und eine Mail-Benachrichtigung einrichten)
 
 ### Datenschutz
-Keine externen Schriften (Inter wird selbst ausgeliefert), kein Tracking,
+Keine externen Schriften (Schibsted Grotesk wird selbst ausgeliefert), kein Tracking,
 keine Cookies. Darum kein Cookie-Banner nötig. Einzige externe Ressource: Decap CMS unter `/admin`.
 
 ### Mehrsprachigkeit
@@ -152,7 +152,8 @@ Wie im gedruckten Heft: durchgehend eine Grotesk, keine Serifenschrift. Das Heft
 **Forma DJR** gesetzt – Lauftext in Forma DJR Text, Titel in Forma DJR Display (aus den
 Heft-PDFs in `volltexte/` ausgelesen). Forma DJR ist eine Kaufschrift: Die Webseite nennt sie an
 erster Stelle (`--lauf`, `--sans`, `--titel` in `global.css`) und liefert bis zu einer Web-Lizenz
-**Inter** selbst aus, auch in echter Kursive für Zitate. Mit Web-Lizenz: Dateien in `public/fonts/`
+**Schibsted Grotesk** selbst aus (Open Font License), auch in echter Kursive für Zitate. Sie kam im
+Vergleich mit dem Heftsatz von acht freien Grotesks dem Forma DJR Text am nächsten. Mit Web-Lizenz: Dateien in `public/fonts/`
 legen und per `@font-face` einbinden – sonst ist nichts zu ändern.
 Kursiv sind nur Zitate: Editorial-Zitate, Zitate in Artikeln, das Zitat auf der Startseite, die
 Debattenfrage, der Teaser der Lead-Story und «Auf Papier.» in der Fusszeile.
