@@ -79,6 +79,9 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
       <div class="drei">
         {weitere.map((x) => (
           <article>
+            <a href={`/blog/${x.id}`} class="drei-bild" tabindex="-1" aria-hidden="true">
+              <Foto bild={x.data.bild} alt="" seed={x.id} breite={600} verhaeltnis={3 / 2} zoom />
+            </a>
             <p class="kicker">{x.data.rubrik} <span class="meta">· <Datum datum={x.data.datum} /></span></p>
             <h3><a href={`/blog/${x.id}`}>{x.data.titel}</a></h3>
             <p class="kurz">{x.data.teaser}</p>
@@ -194,6 +197,7 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
   .drei { display: grid; gap: 32px; grid-template-columns: 1fr; margin-top: clamp(40px, 5vw, 64px); }
   @media (min-width: 760px) { .drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } }
   .drei article { border-top: 2px solid var(--blau); padding-top: 16px; }
+  .drei-bild { display: block; margin-bottom: 18px; }
   .drei .meta { font-weight: 400; }
   .drei h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 520; margin: 10px 0 10px; line-height: 1.12; }
   .kurz { font-size: 1rem; color: var(--text-2); margin: 0; }
