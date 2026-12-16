@@ -12,12 +12,12 @@
   --text-2: #4a5763;
   --linie: #d9d5cb;
 
-  --serif: 'Minion Pro', 'Crimson Pro SCHIFFIG', Georgia, serif;
-  /* Wie im Heft: Titel und Auszeichnung in der Grotesk (Helvetica Now), Lauftext in der Antiqua (Minion).
-     Helvetica Now ist lizenzpflichtig: Ist eine Web-Lizenz vorhanden, die Dateien in public/fonts/ legen
-     und in fonts.css einbinden – bis dahin übernimmt Inter. Für Minion steht Crimson Pro (size-adjust in Base.astro). */
-  --sans: 'Helvetica Now Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --titel: 'Helvetica Now Display', 'Helvetica Now Text', 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  /* Wie im Heft: alles in der Grotesk Forma DJR (Lauftext: Forma DJR Text, Titel: Forma DJR Display).
+     Forma DJR ist lizenzpflichtig: Ist eine Web-Lizenz vorhanden, die Dateien in public/fonts/ legen
+     und per @font-face einbinden – bis dahin übernimmt Inter. */
+  --lauf: 'Forma DJR Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Forma DJR Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --titel: 'Forma DJR Display', 'Forma DJR Text', 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
 
   --breit: 1280px;
   --text-breit: 700px;
@@ -34,9 +34,9 @@ body {
   margin: 0;
   background: var(--papier);
   color: var(--text);
-  font-family: var(--serif);
+  font-family: var(--lauf);
   font-optical-sizing: auto;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -172,7 +172,7 @@ a:hover .zoom svg, a:hover .zoom img, .zoom:hover svg, .zoom:hover img { transfo
 
 /* ---------- Fliesstext (Artikel) ---------- */
 
-.fliesstext { font-size: 1.1875rem; line-height: 1.68; }
+.fliesstext { font-size: 1.125rem; line-height: 1.65; }
 .fliesstext > p:first-of-type::first-letter {
   float: left; font-size: 4.6em; line-height: 0.82; font-weight: 600; color: var(--blau);
   margin: 0.06em 0.08em 0 0;
@@ -206,7 +206,7 @@ input[type='text'], input[type='email'], textarea, select {
   padding: 12px 0; border: 0; border-bottom: 1px solid var(--text-2); border-radius: 0; background: transparent; color: var(--text);
 }
 textarea {
-  min-height: 160px; resize: vertical; font-family: var(--serif); font-size: 1.1rem;
+  min-height: 160px; resize: vertical; font-family: var(--lauf); font-size: 1.1rem;
   border: 1px solid var(--text-2); padding: 14px;
 }
 select { cursor: pointer; }

@@ -131,18 +131,18 @@ Statistik sieht, wie viele Besucher von SCHIFFIG kommen.
   die Formularerkennung aktivieren und eine Mail-Benachrichtigung einrichten)
 
 ### Datenschutz
-Keine externen Schriften (Crimson Pro und Inter werden selbst ausgeliefert), kein Tracking,
+Keine externen Schriften (Inter wird selbst ausgeliefert), kein Tracking,
 keine Cookies. Darum kein Cookie-Banner nötig. Einzige externe Ressource: Decap CMS unter `/admin`.
 
 ### Mehrsprachigkeit
 Deutsch ist Standard. FR und EN sind in `astro.config.mjs` vorbereitet (`/fr`, `/en`), Seiten folgen.
 
 ### Schriften und Logo
-Wie im gedruckten Heft: Titel und Auszeichnungen in der Grotesk, Lauftext in der Antiqua.
-Das Heft nutzt **Helvetica Now** (Titel) und **Minion Pro** (Lauftext). Beide sind Kaufschriften;
-die Webseite nennt Helvetica Now an erster Stelle (`--titel`, `--sans` in `global.css`) und liefert
-bis zu einer Web-Lizenz **Inter** und **Crimson Pro** (nah an Minion) selbst aus. Mit Web-Lizenz: Dateien in
-`public/fonts/` legen und per `@font-face` einbinden – sonst ist nichts zu ändern.
+Wie im gedruckten Heft durchgehend in der Grotesk: Das Heft ist in **Forma DJR** gesetzt
+(Lauftext Forma DJR Text, Titel Forma DJR Display, ausgelesen aus den Heft-PDFs). Forma DJR ist eine
+Kaufschrift; die Webseite nennt sie an erster Stelle (`--lauf`, `--sans`, `--titel` in `global.css`)
+und liefert bis zu einer Web-Lizenz **Inter** selbst aus (gerade und kursiv).
+Mit Web-Lizenz: Dateien in `public/fonts/` legen und per `@font-face` einbinden – sonst ist nichts zu ändern.
 Der Schriftzug ist aus der Originaldatei (Layout_Logo/Schrifzug) als Vektor nachgezeichnet:
 `src/assets/marke/schiffig.svg`, als Datei auch unter `/schiffig-logo.svg`.
 
