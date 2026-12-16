@@ -182,6 +182,5 @@ OneDrive (Web-PDFs, Impressum, Preisliste 11/2026). Noch offen:
   kurz prüfen; bei 1/2024 und 1/2025 sind einige Themen ohne Seitenzahl aufgeführt
 - Porträtfotos von Thomas Schmid und Ellin Anderegg
 - Datenschutzerklärung juristisch prüfen
-- Die Debatten-Fragen sind noch **Beispielinhalte**
 
 **Phase 2** (laut Briefing): Mitglieder-Login, PDF-Download der Ausgaben.
