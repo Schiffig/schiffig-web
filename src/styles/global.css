@@ -12,10 +12,10 @@
   --text-2: #4a5763;
   --linie: #d9d5cb;
 
-  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --serif: 'Minion Pro', 'Crimson Pro SCHIFFIG', Georgia, serif;
   /* Wie im Heft: Titel und Auszeichnung in der Grotesk (Helvetica Now), Lauftext in der Antiqua (Minion).
      Helvetica Now ist lizenzpflichtig: Ist eine Web-Lizenz vorhanden, die Dateien in public/fonts/ legen
-     und in fonts.css einbinden – bis dahin übernimmt Inter, Source Serif steht für Minion. */
+     und in fonts.css einbinden – bis dahin übernimmt Inter. Für Minion steht Crimson Pro (size-adjust in Base.astro). */
   --sans: 'Helvetica Now Text', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --titel: 'Helvetica Now Display', 'Helvetica Now Text', 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
 
@@ -113,7 +113,7 @@ main { padding-bottom: 96px; }
 }
 .seitenkopf h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; max-width: 16ch; }
 .seitenkopf .lead { margin-top: 18px; font-size: clamp(1.2rem, 2vw, 1.45rem); max-width: 40ch; }
-.seitenkopf .lead:not(.gerade) { font-style: italic; color: var(--text-2); }
+.seitenkopf .lead:not(.gerade) { color: var(--text-2); }
 .seitenkopf .kicker { display: block; margin-bottom: 18px; }
 
 /* ---------- Abschnitte ---------- */
