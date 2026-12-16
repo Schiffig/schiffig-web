@@ -4,8 +4,9 @@ import { ABO_SHOP } from '../../site';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import Inhaltsverzeichnis from '../../components/Inhaltsverzeichnis.astro';
+import Anzeige from '../../components/Anzeige.astro';
 import Datum from '../../components/Datum.astro';
-import { alleAusgaben, istFrei, freigabeDatum } from '../../lib';
+import { alleAusgaben, istFrei, freigabeDatum, anzeigeFuer } from '../../lib';
 
 export async function getStaticPaths() {
   const ausgaben = await alleAusgaben();
@@ -16,6 +17,7 @@ export async function getStaticPaths() {
 }
 const { ausgabe, neuer, aelter } = Astro.props;
 const a = ausgabe.data;
+const anzeige = await anzeigeFuer('ausgabe', a.slug);
 const { Content } = await render(ausgabe);
 const teaser = a.inhalt.filter((z) => z.teaser);
 const frei = istFrei(a.erschienen);
@@ -53,6 +55,7 @@ const pdf = frei && a.volltext ? `/volltexte/${a.volltext.split('/').pop()}` : u
             <p class="byline">{z.autor}</p>
           </article>
         ))}
+        {anzeige && <div class="anz-platz"><Anzeige anzeige={anzeige} /></div>}
         <h2 class="meta iv-titel">Inhalt</h2>
         <Inhaltsverzeichnis ausgabe={ausgabe} />
       </div>
@@ -80,5 +83,6 @@ const pdf = frei && a.volltext ? `/volltexte/${a.volltext.split('/').pop()}` : u
   .teaser-block { border-top: 1px solid var(--linie); padding-top: 20px; margin-top: 24px; }
   .teaser-block h2 { font-size: 1.6rem; margin: 6px 0 10px; }
   .iv-titel { margin: 40px 0 8px; }
+  .anz-platz { margin-top: 48px; }
   .blaettern { display: flex; justify-content: space-between; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--blau); font-family: var(--sans); }
 </style>

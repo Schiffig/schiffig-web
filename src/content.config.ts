@@ -72,6 +72,30 @@ const debatte = defineCollection({
   }),
 });
 
+/**
+ * Anzeigen von Inserenten (meist dieselben Firmen wie im Heft).
+ * Eigene Bilder und Links, keine Werbenetzwerke, kein Tracking.
+ * Erscheinen nur innerhalb der Laufzeit und nur an den gewählten Plätzen.
+ */
+export const ANZEIGEN_PLAETZE = ['startseite', 'artikel', 'ausgabe'] as const;
+const anzeigen = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/anzeigen' }),
+  schema: ({ image }) =>
+    z.object({
+      firma: z.string(),
+      titel: z.string().optional(), // kurze Zeile, z.B. «Revisionen für Dampfschiffe seit 1890»
+      text: z.string().max(220).optional(),
+      bild: image(),
+      bildAlt: z.string().optional(),
+      link: z.string().url(),
+      linkText: z.string().optional(), // sonst wird die Domain angezeigt
+      plaetze: z.array(z.enum(ANZEIGEN_PLAETZE)).min(1),
+      von: z.coerce.date(),
+      bis: z.coerce.date(),
+      aktiv: z.boolean().default(true),
+    }),
+});
+
 const redaktion = defineCollection({
   loader: file('./src/data/redaktion.json', { parser: (t) => JSON.parse(t).personen }),
   schema: ({ image }) => z.object({
@@ -95,4 +119,4 @@ const herausgeber = defineCollection({
   }),
 });
 
-export const collections = { ausgaben, blog, debatte, redaktion, herausgeber };
+export const collections = { ausgaben, blog, debatte, redaktion, herausgeber, anzeigen };

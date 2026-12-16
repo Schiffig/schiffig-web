@@ -1,0 +1,20 @@
+---
+/** Anzeigen-Reihe auf der Startseite (bis zu drei). Erscheint nur, wenn Anzeigen laufen. */
+import Anzeige from './Anzeige.astro';
+import { laufendeAnzeigen } from '../lib';
+const liste = (await laufendeAnzeigen('startseite')).slice(0, 3);
+---
+{liste.length > 0 && (
+  <section class="wrap abschnitt anzeigen" aria-labelledby="anz-titel">
+    <div class="kapitel"><h2 id="anz-titel">Partner von SCHIFFIG</h2><span class="k-linie"></span><a href="/werben">Hier inserieren</a></div>
+    <div class:list={['reihe', `n${liste.length}`]}>
+      {liste.map((x) => <Anzeige anzeige={x} variante={liste.length === 1 ? 'band' : 'karte'} />)}
+    </div>
+  </section>
+)}
+
+<style>
+  .reihe { display: grid; gap: 28px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .reihe.n2, .reihe.n3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .reihe.n3 { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+</style>

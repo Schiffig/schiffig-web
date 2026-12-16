@@ -1,0 +1,74 @@
+---
+/**
+ * Eine Anzeige im Stil des Magazins: Bild, Firma, eine Zeile, Link.
+ * Dezent als «Anzeige» gekennzeichnet (Werbung muss erkennbar sein).
+ * variante «band»: quer, für Artikel und Ausgaben. «karte»: hoch, für die Startseite.
+ */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { anzeigenLink, domainVon } from '../lib';
+
+interface Props { anzeige: CollectionEntry<'anzeigen'>; variante?: 'band' | 'karte'; }
+const { anzeige, variante = 'band' } = Astro.props;
+const a = anzeige.data;
+const href = anzeigenLink(a.link, anzeige.id);
+const breite = variante === 'band' ? 640 : 560;
+---
+<aside class:list={['anz', variante]} aria-label={`Anzeige: ${a.firma}`}>
+  <a href={href} target="_blank" rel="sponsored noopener">
+    <div class="anz-bild">
+      <Image src={a.bild} alt={a.bildAlt ?? ''} width={breite} widths={[breite / 2, breite, breite * 2].map(Math.round)} sizes={variante === 'band' ? '(min-width: 760px) 320px, 100vw' : '(min-width: 900px) 380px, 100vw'} loading="lazy" />
+    </div>
+    <div class="anz-text">
+      <p class="anz-kopf"><span class="anz-label">Anzeige</span><span class="anz-firma">{a.firma}</span></p>
+      {a.titel && <p class="anz-titel">{a.titel}</p>}
+      {a.text && <p class="anz-kurz">{a.text}</p>}
+      <span class="anz-mehr">{a.linkText ?? domainVon(a.link)}<span aria-hidden="true"> ↗</span></span>
+    </div>
+  </a>
+</aside>
+
+<style>
+  .anz a { display: grid; color: inherit; text-decoration: none; }
+  .anz-bild { overflow: hidden; background: var(--papier-2); }
+  .anz-bild :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .anz a:hover .anz-bild :global(img) { transform: scale(1.03); }
+
+  .anz-kopf {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 10px;
+    font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .anz-label { color: var(--text-2); font-weight: 500; }
+  .anz-label::after { content: ''; display: inline-block; width: 14px; height: 1px; background: var(--linie); vertical-align: middle; margin: -2px 0 0 12px; }
+  .anz-firma { color: var(--blau); font-weight: 650; }
+  .anz-titel {
+    font-family: var(--titel); color: var(--blau); font-weight: 600; letter-spacing: -0.015em;
+    line-height: 1.15; margin: 0 0 8px; text-wrap: balance;
+  }
+  .anz-kurz { color: var(--text-2); font-size: 0.98rem; line-height: 1.5; margin: 0 0 12px; }
+  .anz-mehr { font-family: var(--sans); font-size: 0.84rem; color: var(--blau); font-weight: 500; }
+  .anz a:hover .anz-titel, .anz a:hover .anz-mehr { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+  /* Quer: zwischen zwei feinen Linien, wie ein Kasten im Heft */
+  .band { border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); padding: 28px 0; }
+  .band a { gap: 20px; }
+  .band .anz-bild { aspect-ratio: 3 / 2; }
+  .band .anz-titel { font-size: 1.35rem; }
+  @media (min-width: 760px) {
+    .band a { grid-template-columns: 320px 1fr; gap: 32px; align-items: center; }
+  }
+
+  /* Hoch: für die Reihe auf der Startseite */
+  .karte a { gap: 18px; align-content: start; }
+  .karte .anz-bild { aspect-ratio: 3 / 2; }
+  .karte .anz-titel { font-size: 1.25rem; }
+  /* Handy: kompakt, Bild links und Text rechts */
+  @media (max-width: 719px) {
+    .karte a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+    .karte .anz-bild { aspect-ratio: 1 / 1; }
+    .karte .anz-kopf { flex-direction: column; gap: 2px; margin-bottom: 6px; font-size: 0.64rem; }
+    .karte .anz-label::after { display: none; }
+    .karte .anz-titel { font-size: 1.05rem; margin-bottom: 6px; }
+    .karte .anz-kurz { display: none; }
+  }
+</style>

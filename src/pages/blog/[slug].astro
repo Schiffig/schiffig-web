@@ -3,7 +3,8 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Datum from '../../components/Datum.astro';
-import { alleArtikel } from '../../lib';
+import Anzeige from '../../components/Anzeige.astro';
+import { alleArtikel, anzeigeFuer } from '../../lib';
 
 export async function getStaticPaths() {
   const artikel = await alleArtikel();
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 const { eintrag } = Astro.props;
 const a = eintrag.data;
 const { Content } = await render(eintrag);
+const anzeige = await anzeigeFuer('artikel', eintrag.id);
 ---
 <Base titel={a.titel} beschreibung={a.teaser} typ="article" bild={a.bild?.src}>
   <Fragment slot="head">
@@ -28,6 +30,7 @@ const { Content } = await render(eintrag);
     <div class="wrap bild"><Foto bild={a.bild} alt={a.bildAlt} legende={a.bildLegende} seed={eintrag.id} breite={1240} eager verhaeltnis={16 / 9} /></div>
     <div class="wrap-text fliesstext"><Content /></div>
   </article>
+  {anzeige && <div class="wrap-text anz-platz"><Anzeige anzeige={anzeige} /></div>}
 </Base>
 
 <style>
@@ -39,4 +42,5 @@ const { Content } = await render(eintrag);
   .kopf h1, .kopf .lead { margin-left: auto; margin-right: auto; }
   .bild { max-width: 1100px; }
   .bild { max-width: 1000px; margin-bottom: 40px; }
+  .anz-platz { margin-top: 64px; }
 </style>

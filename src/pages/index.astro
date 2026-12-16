@@ -5,6 +5,7 @@ import Foto from '../components/Foto.astro';
 import Datum from '../components/Datum.astro';
 import Cover from '../components/Cover.astro';
 import Seekarte from '../components/Seekarte.astro';
+import Anzeigen from '../components/Anzeigen.astro';
 import { alleArtikel, alleAusgaben } from '../lib';
 
 const ausgaben = await alleAusgaben();
@@ -106,6 +107,8 @@ const n = (x: number) => (x === 1 ? '1 Beitrag' : `${x} Beiträge`);
       </div>
     </section>
   )}
+
+  <Anzeigen />
 
   {frueher.length > 0 && (
     <section class="abschnitt archiv" aria-labelledby="k4">

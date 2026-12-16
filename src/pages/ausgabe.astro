@@ -4,10 +4,12 @@ import { ABO_SHOP } from '../site';
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
 import Inhaltsverzeichnis from '../components/Inhaltsverzeichnis.astro';
+import Anzeige from '../components/Anzeige.astro';
 import Datum from '../components/Datum.astro';
-import { alleAusgaben } from '../lib';
+import { alleAusgaben, anzeigeFuer } from '../lib';
 const [aktuell] = await alleAusgaben();
 const a = aktuell.data;
+const anzeige = await anzeigeFuer('ausgabe', a.slug);
 const { Content } = await render(aktuell);
 const teaser = a.inhalt.filter((z) => z.teaser);
 ---
@@ -42,6 +44,7 @@ const teaser = a.inhalt.filter((z) => z.teaser);
             {z.autor && <p class="byline">Text: {z.autor}</p>}
           </article>
         ))}
+        {anzeige && <div class="anz-platz"><Anzeige anzeige={anzeige} /></div>}
         <h2 class="meta iv-titel">Editorial</h2>
         <div class="fliesstext"><Content /></div>
       </section>
@@ -55,6 +58,7 @@ const teaser = a.inhalt.filter((z) => z.teaser);
   .teaser-block { border-top: 1px solid var(--linie); padding-top: 20px; margin-top: 24px; }
   .teaser-block h3 { font-size: 1.5rem; margin: 6px 0 10px; }
   .iv-titel { margin: 48px 0 8px; }
+  .anz-platz { margin-top: 48px; }
   .editorial p { font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blau); margin-bottom: 8px; }
   .editorial footer { font-family: var(--sans); font-size: 0.85rem; color: var(--text-2); }
   .ausgabe { display: grid; gap: 40px; grid-template-columns: 1fr; }

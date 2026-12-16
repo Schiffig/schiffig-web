@@ -67,11 +67,27 @@ Die **ganze Ausgabe** wird erst **zwei Jahre nach dem Erscheinungsdatum** frei. 
 - Das PDF kann jederzeit im Feld «Ganze Ausgabe (PDF)» hochgeladen werden. Es liegt im
   nicht öffentlichen Ordner `volltexte/` und wird erst nach Ablauf der Frist veröffentlicht.
 - Bis dahin steht auf der Ausgabeseite «Online frei lesbar ab …» und der Abo-Button.
-- Die Seite wird am 1. jedes Monats automatisch neu gebaut (`.github/workflows/monatlich-neu-bauen.yml`),
+- Die Seite wird jeden Morgen automatisch neu gebaut (`.github/workflows/taeglich-neu-bauen.yml`),
   damit fällige Ausgaben ohne Zutun freigeschaltet werden.
 - Die Frist steht in `src/lib.ts` (`SPERRFRIST_JAHRE`) und `src/integrations/volltexte.mjs`.
 
 Auch Blog-Beiträge zu Heftartikeln sind gekürzte Fassungen, nicht der ganze Heftartikel.
+
+### Anzeigen von Inserenten
+
+Im CMS unter **Anzeigen** → «Neue Anzeige». Pro Anzeige: Firma, eine kurze Zeile, optional ein
+kurzer Text, ein Bild im Querformat (mind. 1200 × 800 Pixel, ohne Text im Bild) und der Link.
+Dazu die **Plätze** und die **Laufzeit**:
+
+- **Startseite:** Reihe «Partner von SCHIFFIG» mit bis zu drei Anzeigen, Reihenfolge wechselt täglich.
+- **Blogartikel:** eine Anzeige am Ende des Artikels.
+- **Ausgaben:** eine Anzeige auf der aktuellen Ausgabe und im Archiv.
+
+Die Anzeige erscheint am Morgen von «Sichtbar ab» und verschwindet nach «Sichtbar bis».
+«Aktiv» ausschalten blendet sie sofort aus. Anzeigen sind dezent als «Anzeige» gekennzeichnet
+(Werbung muss erkennbar sein). Es gibt keine Werbenetzwerke und kein Tracking: Die Links
+bekommen nur einen Zusatz `utm_source=schiffig.ch`, damit die Firma in ihrer eigenen
+Statistik sieht, wie viele Besucher von SCHIFFIG kommen.
 
 ### Blog-Artikel schreiben
 *Blog* → *Neuer Artikel*. Rubrik wählen, Teaser in zwei Sätzen, Bild mit Beschreibung und Legende.

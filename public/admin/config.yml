@@ -140,3 +140,36 @@ collections:
               - { name: text, label: Beschreibung, widget: text }
               - { name: url, label: Webseite, widget: string }
               - { name: reihenfolge, label: Reihenfolge, widget: number, value_type: int }
+
+  - name: anzeigen
+    label: Anzeigen
+    label_singular: Anzeige
+    description: "Anzeigen von Inserenten. Erscheinen nur innerhalb der Laufzeit und an den gewählten Plätzen, dezent als «Anzeige» gekennzeichnet. Bild im Querformat, mind. 1200 × 800 Pixel, ohne Text im Bild."
+    folder: src/content/anzeigen
+    create: true
+    slug: "{{slug}}"
+    identifier_field: firma
+    summary: "{{firma}} · {{von | date('DD.MM.YYYY')}} – {{bis | date('DD.MM.YYYY')}}"
+    sortable_fields: [firma, von, bis]
+    media_folder: /src/assets/anzeigen
+    public_folder: ../../assets/anzeigen
+    fields:
+      - { name: firma, label: Firma, widget: string }
+      - { name: titel, label: "Zeile (kurz, z. B. «Revisionen für Dampfschiffe seit 1890»)", widget: string, required: false }
+      - { name: text, label: "Kurzer Text (höchstens 220 Zeichen)", widget: text, required: false, pattern: ['^[\s\S]{0,220}$', "Höchstens 220 Zeichen"] }
+      - { name: bild, label: "Bild (Querformat, ohne Text im Bild)", widget: image }
+      - { name: bildAlt, label: "Bildbeschreibung (für Screenreader)", widget: string, required: false }
+      - { name: link, label: "Link zur Firma (https://…)", widget: string, pattern: ['^https?://', "Bitte mit https:// beginnen"] }
+      - { name: linkText, label: "Linktext (leer = Domain, z. B. «werft.ch»)", widget: string, required: false }
+      - name: plaetze
+        label: Plätze
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: "Startseite (Reihe «Partner von SCHIFFIG»)", value: startseite }
+          - { label: "Blogartikel (am Ende)", value: artikel }
+          - { label: "Ausgaben (aktuelle Ausgabe und Archiv)", value: ausgabe }
+      - { name: von, label: "Sichtbar ab", widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
+      - { name: bis, label: "Sichtbar bis (einschliesslich)", widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
+      - { name: aktiv, label: "Aktiv (ausschalten, um die Anzeige sofort zu verbergen)", widget: boolean, default: true }

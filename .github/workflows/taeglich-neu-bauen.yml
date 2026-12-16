@@ -1,12 +1,12 @@
-# Baut die Webseite am 1. jedes Monats neu, auch wenn niemand etwas geändert hat.
-# Grund: Ganze Ausgaben werden 2 Jahre nach Erscheinen automatisch frei. Damit das
-# ohne Zutun passiert, muss die Seite regelmässig neu gebaut werden.
+# Baut die Webseite jeden Morgen neu (ca. 5 Uhr Schweizer Zeit), auch wenn niemand etwas geändert hat.
+# Grund: Anzeigen erscheinen und verschwinden an ihrem Start- und Enddatum, und ganze
+# Ausgaben werden 2 Jahre nach Erscheinen frei. Das passiert nur, wenn die Seite neu gebaut wird.
 # Einrichtung: In Netlify unter Site configuration → Build hooks einen Hook anlegen
 # und dessen URL in GitHub als Secret NETLIFY_BUILD_HOOK speichern.
-name: Monatlich neu bauen
+name: Täglich neu bauen
 on:
   schedule:
-    - cron: '17 4 1 * *'
+    - cron: '17 4 * * *'
   workflow_dispatch:
 jobs:
   bauen:

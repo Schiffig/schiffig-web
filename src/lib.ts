@@ -31,3 +31,47 @@ export function freigabeDatum(erschienen: Date) {
 export function istFrei(erschienen: Date, heute = new Date()) {
   return freigabeDatum(erschienen) <= heute;
 }
+
+/**
+ * Anzeigen, die am Build-Tag laufen (von ≤ heute ≤ bis, «bis» gilt inklusive)
+ * und für den Platz gebucht sind. Die Reihenfolge wechselt täglich, damit
+ * alle Inserenten gleich oft zuoberst stehen.
+ */
+export async function laufendeAnzeigen(platz: 'startseite' | 'artikel' | 'ausgabe', heute = new Date()) {
+  const tag = new Date(heute.toISOString().slice(0, 10));
+  const liste = (await getCollection('anzeigen')).filter(({ data: d }) => {
+    if (!d.aktiv || !d.plaetze.includes(platz)) return false;
+    return d.von <= tag && tag <= d.bis;
+  });
+  liste.sort((a, b) => a.id.localeCompare(b.id));
+  const versatz = liste.length ? Math.floor(tag.valueOf() / 86400000) % liste.length : 0;
+  return [...liste.slice(versatz), ...liste.slice(0, versatz)];
+}
+
+/** Eine Anzeige für eine bestimmte Seite: gleichmässig verteilt, aber pro Seite stabil. */
+export async function anzeigeFuer(platz: 'artikel' | 'ausgabe', seite: string) {
+  const liste = await laufendeAnzeigen(platz);
+  if (!liste.length) return undefined;
+  let h = 0;
+  for (const c of seite) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return liste[h % liste.length];
+}
+
+/** Link zur Firma mit Herkunftsangabe, damit die Firma in ihrer eigenen Statistik sieht, wer von SCHIFFIG kommt. */
+export function anzeigenLink(link: string, id: string) {
+  try {
+    const u = new URL(link);
+    if (!u.searchParams.has('utm_source')) {
+      u.searchParams.set('utm_source', 'schiffig.ch');
+      u.searchParams.set('utm_medium', 'anzeige');
+      u.searchParams.set('utm_campaign', id);
+    }
+    return u.toString();
+  } catch {
+    return link;
+  }
+}
+
+export function domainVon(link: string) {
+  try { return new URL(link).hostname.replace(/^www\./, ''); } catch { return link; }
+}
