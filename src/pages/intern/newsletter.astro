@@ -10,6 +10,7 @@ import { getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { alleAusgaben, alleArtikel, laufendeAnzeigen, anzeigenLink, domainVon } from '../../lib';
 import { ABO_SHOP, SITE } from '../../site';
+import kanaele from '../../data/kanaele.json';
 
 // Adresse, unter der die Seite gerade läuft (Netlify setzt URL), sonst die Hauptdomain.
 const basis = (process.env.URL ?? SITE.url).replace(/\/$/, '');
@@ -60,6 +61,7 @@ const knopf = (href: string, text: string, hell = false) =>
   `<a href="${esc(href)}" style="display:inline-block;padding:12px 20px;font-family:${SANS};font-size:14px;font-weight:bold;text-decoration:none;${hell ? `color:${BLAU};border:1px solid ${BLAU};` : `color:#ffffff;background:${BLAU};border:1px solid ${BLAU};`}">${esc(text)} &rarr;</a>`;
 const [edName, ...edRolle] = a.editorial.autor.split(',');
 
+const kanalLinks = [['Instagram', kanaele.instagram], ['Facebook', kanaele.facebook]].filter(([, u]) => u?.startsWith('https://'));
 const html = `<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCHIFFIG ${esc(a.label)} – ${esc(a.titel)}</title>
@@ -147,6 +149,7 @@ ${partner && partnerBild ? `
 <tr><td style="padding:24px 32px 32px;font-family:${SANS};font-size:12px;line-height:1.6;color:${GRAU};">
   SCHIFFIG – Das Schweizer Schiffsmagazin · Redaktion, c/o Sekretariat VSD-ASV, Bachstrasse 69, 5436 Würenlos ·
   <a href="mailto:redaktion@schiffig.ch" style="color:${GRAU};">redaktion@schiffig.ch</a><br>
+  ${kanalLinks.length ? `Folgen Sie uns: ${kanalLinks.map(([n, u]) => `<a href="${esc(u)}" style="color:${BLAU};font-weight:bold;">${n}</a>`).join(' · ')}<br>` : ''}
   Sie erhalten diesen Newsletter, weil Sie sich auf <a href="${basis}/" style="color:${GRAU};">schiffig.ch</a> angemeldet haben.
   <a href="{{ unsubscribe }}" style="color:${GRAU};">Abmelden</a> · <a href="{{ mirror }}" style="color:${GRAU};">Im Browser ansehen</a>
 </td></tr>

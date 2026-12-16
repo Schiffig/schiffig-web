@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { NAV, NAV_SERVICE, ABOS, NEWSLETTER_ACTION } from '../site';
+import Kanaele from './Kanaele.astro';
 const herausgeber = (await getCollection('herausgeber')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 const newsletterAction = NEWSLETTER_ACTION || import.meta.env.PUBLIC_NEWSLETTER_ACTION;
 const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
@@ -30,6 +31,7 @@ const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
     </form>
     <nav aria-label="Fussnavigation" class="links">
       <ul>{[...NAV, ...NAV_SERVICE].map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <div class="kanaele-fuss"><Kanaele /></div>
     </nav>
   </div>
 
@@ -113,6 +115,8 @@ const jahresAbo = ABOS.find((a) => a.name.includes('Schweiz'));
   .links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
   .links a { display: inline-block; padding: 4px 0; font-size: 0.95rem; }
   @media (min-width: 900px) { .links ul { justify-content: flex-end; padding-top: 22px; } }
+  .kanaele-fuss { margin-top: 14px; }
+  @media (min-width: 900px) { .kanaele-fuss :global(.kanaele) { justify-content: flex-end; } }
   .unten {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
     border-top: 1px solid rgba(151, 177, 203, 0.25); padding-top: 20px; padding-bottom: 32px;

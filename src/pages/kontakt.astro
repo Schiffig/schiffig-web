@@ -1,4 +1,5 @@
 ---
+import Kanaele from '../components/Kanaele.astro';
 import Base from '../layouts/Base.astro';
 import { MEDIADATEN } from '../site';
 ---
@@ -14,6 +15,7 @@ import { MEDIADATEN } from '../site';
         <address>Sekretariat VSD-ASV<br />Bachstrasse 69<br />5436 Würenlos</address>
         <p><a href="mailto:redaktion@schiffig.ch">redaktion@schiffig.ch</a></p>
         <p class="byline">Themenvorschläge, Leserbriefe, Fragen zum Inhalt.</p>
+        <div class="kanaele-platz"><Kanaele variante="seite" /></div>
       </section>
       <section aria-labelledby="k2">
         <h2 id="k2">Abonnement</h2>
@@ -76,6 +78,7 @@ import { MEDIADATEN } from '../site';
 </Base>
 
 <style>
+  .kanaele-platz:has(ul) { margin-top: 12px; }
   .bloecke { display: grid; gap: 0 40px; grid-template-columns: 1fr; }
   @media (min-width: 820px) { .bloecke { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .bloecke section { border-top: 3px solid var(--blau); padding: 14px 0 32px; }

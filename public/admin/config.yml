@@ -142,6 +142,12 @@ collections:
               - { name: url, label: Webseite, widget: string }
               - { name: reihenfolge, label: Reihenfolge, widget: number, value_type: int }
 
+      - name: kanaele
+        label: "Social Media"
+        file: src/data/kanaele.json
+        fields:
+          - { name: instagram, label: "Instagram-Adresse (https://www.instagram.com/…)", widget: string, required: false, pattern: ['^(https://.*)?$', 'Muss mit https:// beginnen'] }
+          - { name: facebook, label: "Facebook-Adresse (https://www.facebook.com/…)", widget: string, required: false, pattern: ['^(https://.*)?$', 'Muss mit https:// beginnen'] }
   - name: anzeigen
     label: Anzeigen
     label_singular: Anzeige
