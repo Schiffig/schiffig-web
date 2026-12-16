@@ -57,17 +57,28 @@ export const MEDIADATEN = {
   format: '210 × 280 mm',
   termine: '1. April · 1. Juni · 1. September · 1. Dezember',
   formate: [
-    { format: '1/1 Seite hoch', masse: '190 × 257 mm', p1: 700, p2: 1200, p4: 2000 },
-    { format: '1/2 Seite quer', masse: '190 × 125 mm', p1: 380, p2: 620, p4: 1200 },
-    { format: '1/3 Seite quer', masse: '190 × 84 mm', p1: 260, p2: 440, p4: 800 },
-    { format: '1/4 Seite hoch', masse: '93 × 125 mm', p1: 200, p2: 360, p4: 640 },
+    { format: '1/1 Seite hoch', masse: '190 × 257 mm', p1: 700, p2: 1200, p4: 2000, online: 'Startseite, Blog, Ausgaben und Newsletter' },
+    { format: '1/2 Seite quer', masse: '190 × 125 mm', p1: 380, p2: 620, p4: 1200, online: 'Startseite und Blog' },
+    { format: '1/3 Seite quer', masse: '190 × 84 mm', p1: 260, p2: 440, p4: 800, online: 'Blog und Ausgaben' },
+    { format: '1/4 Seite hoch', masse: '93 × 125 mm', p1: 200, p2: 360, p4: 640, online: 'Blog und Ausgaben' },
   ],
   hinweise: [
     'Hintere Umschlagseite: Zuschlag 20 %.',
     'Mitglieder der Herausgeber-Organisationen erhalten 20 % Rabatt.',
     'SCHIFFIG ist nicht MWST-pflichtig, die Preise sind Endpreise.',
-    'Anpassungen am Inserat-Layout: CHF 90.– pro Stunde.',
+    'Pakete mit 2 oder 4 Ausgaben sind frei über das Kalenderjahr verteilbar.',
     'Umschlag 135 g/m², Innenteil 100 g/m², ca. 44 Seiten. Realisation: Weber Verlag AG, Gwatt/Thun.',
   ],
+  /** Online-Plätze: siehe Anzeigen im CMS (startseite, artikel, ausgabe) */
+  plaetze: [
+    { name: 'Startseite', text: 'In der Reihe «Partner von SCHIFFIG», bis zu drei Anzeigen, die Reihenfolge wechselt täglich.' },
+    { name: 'Blog', text: 'Am Ende der Blogartikel – dort, wo gelesen wird.' },
+    { name: 'Ausgaben', text: 'Auf der Seite der aktuellen Ausgabe und im Archiv.' },
+  ],
+  zusatz: [
+    { name: 'Hinweis im Newsletter', text: 'Für 1/2 bis 1/4 Seite, mit Bild und Link. Bei der ganzen Seite inbegriffen.', preis: 150 },
+    { name: 'Partner-Beitrag im Blog', text: 'Gekennzeichneter Beitrag über Ihr Schiff, Ihre Werft oder Ihr Angebot. Bleibt dauerhaft online.', preis: 450 },
+  ],
+  dossier: '/werbedossier-2027.pdf',
   kontakt: 'redaktion@schiffig.ch',
 };

@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import { MEDIADATEN as M } from '../site';
+const chf = (n: number) => `${n.toLocaleString('de-CH')}.–`;
 ---
-<Base titel="Werben" beschreibung="Mediadaten, Formate und Preise für Inserate in SCHIFFIG.">
+<Base titel="Werben" beschreibung="Mediadaten, Formate und Preise für Inserate in SCHIFFIG – jedes Inserat erscheint im Heft und online auf schiffig.ch.">
   <div class="wrap">
     <header class="seitenkopf">
       <span class="kicker">Werben</span>
       <h1>Inserieren in SCHIFFIG</h1>
-      <p class="lead">Erreichen Sie ein engagiertes Publikum aus Schifffahrt, Vereinen und Modellbau.</p>
+      <p class="lead">Erreichen Sie ein engagiertes Publikum aus Schifffahrt, Vereinen und Modellbau – im Heft und auf schiffig.ch.</p>
+      <p class="dossier"><a class="button" href={M.dossier} download>Werbedossier 2027 herunterladen</a><span class="byline">PDF, 4 Seiten</span></p>
     </header>
     <section aria-labelledby="md">
       <div class="abschnitt-titel"><h2 id="md">Mediadaten</h2></div>
@@ -19,12 +21,13 @@ import { MEDIADATEN as M } from '../site';
     </section>
     <section class="abschnitt" aria-labelledby="fp">
       <div class="abschnitt-titel"><h2 id="fp">Formate und Preise</h2></div>
+      <p class="einleitung">Jedes Inserat erscheint im Heft <strong>und</strong> online auf schiffig.ch – ohne Aufpreis.</p>
       <div class="scroll">
         <table class="tabelle">
-          <thead><tr><th scope="col">Format</th><th scope="col">Satzspiegel</th><th scope="col" class="zahl">1 ×</th><th scope="col" class="zahl">2 ×</th><th scope="col" class="zahl">4 × (Jahr)</th></tr></thead>
+          <thead><tr><th scope="col">Format</th><th scope="col">Satzspiegel</th><th scope="col" class="zahl">1 ×</th><th scope="col" class="zahl">2 ×</th><th scope="col" class="zahl">4 × (Jahr)</th><th scope="col">Online inklusive</th></tr></thead>
           <tbody>
             {M.formate.map((f) => (
-              <tr><td class="titel">{f.format}</td><td>{f.masse}</td><td class="zahl">{f.p1.toLocaleString('de-CH')}.–</td><td class="zahl">{f.p2.toLocaleString('de-CH')}.–</td><td class="zahl">{f.p4.toLocaleString('de-CH')}.–</td></tr>
+              <tr><td class="titel">{f.format}</td><td>{f.masse}</td><td class="zahl">{chf(f.p1)}</td><td class="zahl">{chf(f.p2)}</td><td class="zahl">{chf(f.p4)}</td><td>{f.online}</td></tr>
             ))}
           </tbody>
         </table>
@@ -32,21 +35,51 @@ import { MEDIADATEN as M } from '../site';
       <p class="byline">Preise in CHF, Stand 11/2026. Erscheinungstermine: {M.termine}.</p>
       <ul class="hinweise byline">{M.hinweise.map((h) => <li>{h}</li>)}</ul>
     </section>
+    <section class="abschnitt" aria-labelledby="on">
+      <div class="abschnitt-titel"><h2 id="on">Print und online, immer zusammen</h2></div>
+      <p class="einleitung">Ihre Online-Anzeige erscheint im Stil des Magazins: Bild, Firma, eine Zeile, kurzer Text und Link, als «Anzeige» gekennzeichnet. Sie läuft so lange wie die Ausgabe, in der Ihr Inserat erscheint – rund drei Monate. Ohne Werbenetzwerke und ohne Tracking; der Link trägt nur den Zusatz <code>utm_source=schiffig.ch</code>, damit Sie in Ihrer eigenen Statistik sehen, wie viele Besucherinnen und Besucher von SCHIFFIG kommen.</p>
+      <ul class="plaetze">
+        {M.plaetze.map((p) => <li><h3>{p.name}</h3><p>{p.text}</p></li>)}
+      </ul>
+      <h3 class="zwischen">Zusatzleistungen</h3>
+      <ul class="zusatz">
+        {M.zusatz.map((z) => <li><div><h4>{z.name}</h4><p>{z.text}</p></div><span class="preis">CHF {chf(z.preis)}</span></li>)}
+      </ul>
+      <p class="byline">Für die Online-Anzeige brauchen wir ein Bild im Querformat (mindestens 1200 × 800 Pixel, ohne Text im Bild), eine kurze Zeile und den Link.</p>
+    </section>
     <section class="abschnitt kontakt">
       <h2>Mediadaten anfordern</h2>
       <p>Wir senden Ihnen die Preisliste mit Terminen und technischen Angaben. Vermittelnde erhalten eine Provision – fragen Sie uns.</p>
-      <a class="button" href={`mailto:${M.kontakt}?subject=Mediadaten%20SCHIFFIG`}>Mediadaten anfordern</a>
+      <div class="knoepfe">
+        <a class="button" href={`mailto:${M.kontakt}?subject=Mediadaten%20SCHIFFIG`}>Mediadaten anfordern</a>
+        <a href={M.dossier} download>Werbedossier 2027 (PDF)</a>
+      </div>
     </section>
   </div>
 </Base>
 
 <style>
+  .dossier { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 28px; }
   .kennzahlen { display: grid; gap: 24px; grid-template-columns: 1fr; margin: 0; }
   @media (min-width: 640px) { .kennzahlen { grid-template-columns: repeat(3, 1fr); } }
   .kennzahlen dt { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
   .kennzahlen dd { margin: 6px 0 0; font-size: 2rem; font-weight: 700; color: var(--blau); }
+  .einleitung { max-width: 62ch; margin: 0 0 20px; }
   .scroll { overflow-x: auto; }
   .hinweise { padding-left: 1.1em; margin: 8px 0 0; }
+  .plaetze { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .plaetze { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .plaetze li { border-top: 3px solid var(--blau); padding-top: 14px; }
+  .plaetze h3 { font-size: 1.25rem; margin-bottom: 6px; }
+  .plaetze p { margin: 0; color: var(--text-2); }
+  .zwischen { font-size: 1.25rem; margin: 40px 0 0; }
+  .zusatz { list-style: none; padding: 0; margin: 12px 0 16px; max-width: 760px; border-top: 1px solid var(--linie); }
+  .zusatz li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--linie); }
+  .zusatz h4 { font-family: var(--titel); font-size: 1.05rem; margin: 0 0 4px; }
+  .zusatz p { margin: 0; color: var(--text-2); }
+  .zusatz .preis { font-family: var(--sans); font-weight: 700; color: var(--blau); white-space: nowrap; }
   .kontakt { background: var(--papier-dunkel); padding: 32px; max-width: 760px; }
   .kontakt h2 { font-size: 1.5rem; margin-bottom: 10px; }
+  .knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .knoepfe a:not(.button) { font-family: var(--sans); font-size: 0.92rem; }
 </style>
