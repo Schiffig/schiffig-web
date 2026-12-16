@@ -257,3 +257,10 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--b
 .kapitel a { color: inherit; text-decoration: none; text-transform: none; letter-spacing: 0; font-size: 0.86rem; font-weight: 500; }
 .kapitel a::after { content: ' →'; }
 .kapitel a:hover { text-decoration: underline; }
+
+/* «Powered by Netlify»-Abzeichen: Netlify fügt es selbst ein. Im Gratisplan gehört es dazu und bleibt;
+   in bezahlten Plänen darf es ausgeblendet werden (Netlify bietet dort selbst «Hide this badge» an).
+   Darum nur ausblenden, wenn Netlify ein bezahltes Konto meldet (data-account-tier ≠ free). */
+html:has(script[data-account-tier]:not([data-account-tier='free'])) #nl-badge-frame {
+  display: none !important;
+}
