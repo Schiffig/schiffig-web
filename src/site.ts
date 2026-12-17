@@ -90,12 +90,12 @@ export const MEDIADATEN = {
   },
   zusatz: [
     { titel: 'Hinweis im Newsletter', text: 'Für 1/2 bis 1/4 Seite, mit Bild und Link. Bei der ganzen Seite inbegriffen.', preis: 150 },
-    { titel: 'Partner-Beitrag im Blog', text: 'Gekennzeichneter Beitrag über Ihr Schiff, Ihre Werft oder Ihr Angebot. Bleibt dauerhaft online.', preis: 450 },
+    { titel: 'Partner-Beitrag im Blog', text: 'Blogbeitrag auf schiffig.ch über Ihr Schiff, Ihre Werft oder Ihr Angebot, als Partnerinhalt gekennzeichnet. Bleibt wie alle Blogbeiträge online.', preis: 450 },
   ],
   hinweise: [
     'Hintere Umschlagseite: Zuschlag 20 %.',
     'Mitglieder der Herausgeber-Organisationen erhalten 20 % Rabatt.',
-    'Pakete mit 2 oder 4 Ausgaben sind frei über das Kalenderjahr verteilbar.',
+    'Pakete: 2 Ausgaben frei verteilbar über ein Jahr, 4 Ausgaben frei verteilbar über zwei Jahre.',
     'SCHIFFIG ist nicht MWST-pflichtig, die Preise sind Endpreise.',
     'Provision für Agenturen und Vermittelnde, Beilagen und Mediadaten: auf Anfrage.',
     'Umschlag 135 g/m², Innenteil 100 g/m², ca. 44 Seiten. Realisation: Weber Verlag AG, Gwatt/Thun.',
